@@ -1,0 +1,18 @@
+/* NEMPO Feed slide 79 — "Tahun Baruan" neon night poster on the calendar's fixed 1080×1440 stage. Colours live in src/styles.css (.ntb-root). */
+.ncal-root.kmt-root.ntb-root { background:var(--ntb-night); }
+.ntb-root .kmt-header { --kmt-gold:var(--ntb-yellow); }
+.ntb-backdrop { position:absolute; inset:0; width:1080px; height:1440px; object-fit:cover; z-index:1; }
+.ntb-title { position:absolute; z-index:3; top:176px; left:215px; width:650px; mix-blend-mode:screen; }
+.ntb-title img { display:block; width:100%; height:auto; }
+.ntb-options { position:absolute; z-index:4; top:590px; left:70px; right:70px; list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:14px 16px; }
+.ntb-option { display:flex; align-items:center; gap:14px; height:84px; padding:0 20px 0 14px; border-radius:99px; background:var(--ntb-glass); border:3px solid var(--ntb-tone); box-shadow:0 0 18px color-mix(in srgb, var(--ntb-tone) 55%, transparent), inset 0 0 14px color-mix(in srgb, var(--ntb-tone) 22%, transparent); color:var(--ntb-white); }
+.ntb-option--pink { --ntb-tone:var(--ntb-pink); }
+.ntb-option--yellow { --ntb-tone:var(--ntb-yellow); }
+.ntb-option--cyan { --ntb-tone:var(--ntb-cyan); }
+.ntb-option--violet { --ntb-tone:var(--ntb-violet); }
+.ntb-option b { flex:none; display:grid; place-items:center; width:52px; height:52px; border-radius:50%; background:var(--ntb-tone); color:var(--ntb-night); font-family:'Fredoka',sans-serif; font-weight:700; font-size:30px; line-height:1; }
+.ntb-option strong { flex:1; font-family:'Fredoka',sans-serif; font-weight:600; font-size:25px; line-height:1.1; text-shadow:0 0 10px color-mix(in srgb, var(--ntb-tone) 70%, transparent); }
+.ntb-option svg { flex:none; width:34px; height:34px; color:var(--ntb-tone); filter:drop-shadow(0 0 6px var(--ntb-tone)); }
+.ntb-cta { position:absolute; z-index:4; top:808px; left:0; right:0; display:flex; flex-direction:column; align-items:center; gap:2px; text-align:center; color:var(--ntb-moon-ink); }
+.ntb-cta strong { font-family:'Fredoka',sans-serif; font-weight:700; font-size:25px; line-height:1.1; width:270px; }
+.ntb-cta span { font-family:'Fredoka',sans-serif; font-weight:500; font-size:16px; }

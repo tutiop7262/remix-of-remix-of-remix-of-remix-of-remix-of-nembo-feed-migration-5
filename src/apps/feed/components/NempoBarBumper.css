@@ -1,0 +1,293 @@
+/* Nempo Bar Bumper — reusable NEMPO event bumper, portrait 1080×1440, in a 1980s Japanese
+   city-pop billboard cityscape: cobalt sky, stacked signboards, scrolling marquee tapes and a
+   striped pedestrian railing, with the NEMPO mark on the hero billboard. Palette tokens --nbb-*
+   live in src/styles.css; the whole clip is one 8 s CSS loop so the preview is a single artboard. */
+.nbb-tool { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; }
+.nbb-controls { display: flex; gap: 8px; }
+.nbb-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nbb-stage {
+  position: relative; container-type: size; width: min(94vw, 420px); aspect-ratio: 1080 / 1440;
+  overflow: hidden; isolation: isolate; background: var(--nbb-sky-deep); color: var(--nbb-white);
+  font-family: 'DM Sans', sans-serif; box-shadow: var(--nbb-shadow);
+}
+.nbb-stage * { letter-spacing: 0; box-sizing: border-box; margin: 0; padding: 0; }
+.nbb-stage.is-paused, .nbb-stage.is-paused * { animation-play-state: paused; }
+
+/* Clear cobalt sky, the city-pop backdrop. */
+.nbb-sky {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(to bottom, var(--nbb-sky-deep) 0%, var(--nbb-sky) 30%, var(--nbb-sky-hi) 50%, var(--nbb-sky) 76%, var(--nbb-sky-deep) 100%);
+}
+
+/* Flat cel-shaded clouds drifting slowly. */
+.nbb-cloud {
+  position: absolute; z-index: 2; height: 4.4cqh; border-radius: 99px;
+  background: color-mix(in srgb, var(--nbb-white) 82%, transparent);
+}
+.nbb-cloud::before, .nbb-cloud::after { content: ''; position: absolute; background: inherit; border-radius: 99px; }
+.nbb-cloud::before { width: 42%; height: 160%; left: 16%; bottom: 42%; }
+.nbb-cloud::after { width: 30%; height: 115%; right: 14%; bottom: 30%; }
+.nbb-cloud--a { top: 8cqh; left: 6cqw; width: 30cqw; animation: nbb-cloud 8s ease-in-out infinite; }
+.nbb-cloud--b { top: 15cqh; right: 20cqw; width: 22cqw; opacity: .7; animation: nbb-cloud 8s ease-in-out infinite -3.2s; }
+.nbb-cloud--c { top: 4cqh; right: 4cqw; width: 16cqw; opacity: .55; animation: nbb-cloud 8s ease-in-out infinite -5.6s; }
+
+/* Distant architecture: grey balcony tower on the left, emerald monolith on the right. */
+.nbb-tower {
+  position: absolute; z-index: 3; left: -5cqw; top: 3cqh; width: 30cqw; height: 46cqh;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 3.4cqw, color-mix(in srgb, var(--nbb-window) 55%, transparent) 3.4cqw 6.4cqw),
+    repeating-linear-gradient(to bottom, var(--nbb-concrete) 0 2.4cqh, var(--nbb-concrete-deep) 2.4cqh 6cqh);
+  transform: perspective(700px) rotateY(16deg); transform-origin: left center;
+  animation: nbb-tower-drift 8s ease-in-out infinite;
+}
+.nbb-monolith {
+  position: absolute; z-index: 3; right: -4cqw; top: 2cqh; width: 18cqw; height: 56cqh;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 3.4cqh, color-mix(in srgb, var(--nbb-window) 45%, transparent) 3.4cqh 5.4cqh),
+    linear-gradient(to right, var(--nbb-green-hi), var(--nbb-green));
+  transform: perspective(700px) rotateY(-18deg); transform-origin: right center;
+  animation: nbb-monolith-drift 8s ease-in-out infinite;
+}
+
+/* Rooftop sign on a grey pillar: red lettering with layered white/blue offsets, neon flicker. */
+.nbb-roofsign {
+  position: absolute; z-index: 4; right: 19cqw; top: 6cqh; width: 30cqw; height: 10cqh;
+  display: grid; place-items: center;
+  font-family: 'Anton', sans-serif; font-size: 4.6cqw;
+  color: var(--nbb-red);
+  text-shadow: .34cqw .34cqw 0 var(--nbb-white), .68cqw .68cqw 0 var(--nbb-blue-deep);
+  background: linear-gradient(to bottom, var(--nbb-green-hi), var(--nbb-green));
+  border: .5cqw solid var(--nbb-concrete-deep);
+  box-shadow: 0 .9cqh 1.4cqh color-mix(in srgb, var(--nbb-ink) 30%, transparent);
+  animation: nbb-flicker 8s linear infinite;
+}
+.nbb-roofsign::after {
+  content: ''; position: absolute; left: 50%; top: 100%; width: 2.4cqw; height: 9cqh; margin-left: -1.2cqw;
+  background: repeating-linear-gradient(to bottom, var(--nbb-concrete) 0 1.4cqh, var(--nbb-concrete-deep) 1.4cqh 2.8cqh);
+}
+/* Narrow vertical sign bolted to the tower, read top to bottom. */
+.nbb-vsign {
+  position: absolute; z-index: 4; left: 5cqw; top: 12cqh; width: 8cqw; height: 30cqh;
+  display: grid; place-items: center; overflow: hidden; padding: 1cqw 0;
+  writing-mode: vertical-rl; text-orientation: upright;
+  font-family: 'Anton', sans-serif; font-size: 3.9cqw;
+  color: var(--nbb-white); background: var(--nbb-pink);
+  border: .45cqw solid var(--nbb-concrete-deep);
+  box-shadow: 0 .9cqh 1.4cqh color-mix(in srgb, var(--nbb-ink) 28%, transparent);
+  animation: nbb-flicker 8s linear infinite -2.4s;
+}
+
+/* The hero billboard: a slatted royal-blue wall angled away in perspective, NEMPO on it.
+   It stands on two grey legs so the sign reads as built, not floating. */
+.nbb-stand {
+  position: absolute; z-index: 5; left: 14cqw; right: 14cqw; top: 56cqh; height: 32cqh;
+  background:
+    linear-gradient(to bottom, var(--nbb-concrete), var(--nbb-concrete-deep)) left 22% / 5cqw 100% no-repeat,
+    linear-gradient(to bottom, var(--nbb-concrete), var(--nbb-concrete-deep)) right 22% / 5cqw 100% no-repeat;
+}
+.nbb-hero {
+  position: absolute; z-index: 6; left: 6cqw; right: 6cqw; top: 22cqh; height: 40cqh;
+  transform: perspective(1000px) rotateY(-13deg); transform-origin: 50% 50%;
+  animation: nbb-slam 8s linear infinite;
+}
+.nbb-hero-slats {
+  position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--nbb-blue-deep) 90%, black) 0 1.5cqw, var(--nbb-blue) 1.5cqw 3.6cqw);
+  border: .7cqw solid var(--nbb-concrete-deep);
+  box-shadow: 1.4cqw 1.8cqh 0 color-mix(in srgb, var(--nbb-blue-deep) 85%, black), inset 0 0 0 .35cqw color-mix(in srgb, var(--nbb-white) 12%, transparent);
+}
+.nbb-logo {
+  position: absolute; left: 50%; top: 39%; width: 98%; height: 58%; translate: -50% -50%;
+  object-fit: contain; mix-blend-mode: screen; transform-origin: 50% 80%;
+  animation: nbb-bop 2s ease-in-out infinite;
+}
+/* Sundanese ornaments: gold batik (kawung-style dots) bands and two kujang blades flanking the logo. */
+.nbb-batik {
+  position: absolute; left: 3%; right: 3%; height: 8.5%; z-index: 1;
+  background:
+    linear-gradient(to bottom, color-mix(in srgb, var(--nbb-white) 70%, transparent) 0, transparent 30%, transparent 62%, color-mix(in srgb, var(--nbb-ink) 55%, transparent) 100%),
+    radial-gradient(circle at 42% 40%, var(--nbb-white) 0 6%, var(--nbb-yellow) 14% 20%, color-mix(in srgb, var(--nbb-orange) 70%, black) 25%, transparent 27%) 0 0 / 4.2cqw 100%,
+    radial-gradient(ellipse 30% 46% at 0% 50%, var(--nbb-red-hi) 0 25%, var(--nbb-orange) 45%, color-mix(in srgb, var(--nbb-orange) 50%, black) 62%, transparent 65%) 0 0 / 4.2cqw 100%,
+    radial-gradient(ellipse 30% 46% at 100% 50%, var(--nbb-red-hi) 0 25%, var(--nbb-orange) 45%, color-mix(in srgb, var(--nbb-orange) 50%, black) 62%, transparent 65%) 0 0 / 4.2cqw 100%,
+    linear-gradient(to bottom, color-mix(in srgb, var(--nbb-yellow) 55%, black), var(--nbb-blue-deep) 50%, black);
+  border-top: .45cqw solid var(--nbb-yellow);
+  border-bottom: .45cqw solid color-mix(in srgb, var(--nbb-yellow) 55%, black);
+  border-radius: .8cqw;
+  filter: drop-shadow(0 .9cqh 0 color-mix(in srgb, var(--nbb-ink) 60%, transparent));
+  transform: perspective(600px) rotateX(28deg);
+  animation: nbb-batik 4s linear infinite;
+}
+.nbb-batik--top { top: 3%; }
+.nbb-batik--bot { bottom: 28%; animation-direction: reverse; transform: perspective(600px) rotateX(-28deg); }
+.nbb-kujang {
+  position: absolute; top: 18%; width: 9cqw; height: 22cqh; z-index: 2;
+  filter: drop-shadow(.8cqw 1cqh 0 color-mix(in srgb, var(--nbb-ink) 55%, transparent));
+  perspective: 500px;
+}
+.nbb-kujang--l { left: 4%; }
+.nbb-kujang--r { right: 4%; scale: -1 1; }
+.nbb-kujang::before, .nbb-kujang::after {
+  content: ''; position: absolute; inset: 0;
+  clip-path: polygon(48% 0, 70% 12%, 62% 24%, 78% 40%, 60% 52%, 66% 70%, 58% 78%, 62% 100%, 44% 100%, 46% 78%, 30% 62%, 42% 46%, 22% 30%, 40% 18%);
+  animation: nbb-kujang 4s linear infinite;
+}
+/* back face: darker bronze, pushed behind so the turning blade shows thickness */
+.nbb-kujang::before {
+  background: linear-gradient(100deg, var(--nbb-bronze), var(--nbb-bronze-hi) 50%, var(--nbb-bronze-deep));
+  translate: .7cqw .4cqh;
+}
+/* front face: polished gold with a moving specular streak */
+.nbb-kujang::after {
+  background:
+    linear-gradient(115deg, transparent 35%, color-mix(in srgb, var(--nbb-white) 90%, transparent) 46%, transparent 56%) 0 0 / 300% 100%,
+    linear-gradient(100deg, var(--nbb-gold-deep) 0%, var(--nbb-yellow) 30%, var(--nbb-gold-hi) 48%, var(--nbb-yellow) 62%, var(--nbb-gold-deep) 100%);
+  animation: nbb-kujang 4s linear infinite, nbb-shine 2s linear infinite;
+}
+.nbb-kujang--r::before, .nbb-kujang--r::after { animation-delay: -2s; }
+@keyframes nbb-bop {
+  0%, 100% { transform: rotate(-3deg) scale(1); }
+  25% { transform: rotate(0deg) scale(1.07); }
+  50% { transform: rotate(3deg) scale(1); }
+  75% { transform: rotate(0deg) scale(1.07); }
+}
+@keyframes nbb-kujang {
+  0% { transform: rotateY(0deg) rotateZ(-6deg) translateY(0); }
+  25% { transform: rotateY(90deg) rotateZ(0deg) translateY(-1.5cqh); }
+  50% { transform: rotateY(180deg) rotateZ(6deg) translateY(0); }
+  75% { transform: rotateY(270deg) rotateZ(0deg) translateY(-1.5cqh); }
+  100% { transform: rotateY(360deg) rotateZ(-6deg) translateY(0); }
+}
+@keyframes nbb-shine { from { background-position: 150% 0, 0 0; } to { background-position: -150% 0, 0 0; } }
+@keyframes nbb-batik { from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; } to { background-position: 0 0, 8.4cqw 0, 8.4cqw 0, 8.4cqw 0, 0 0; } }
+.nbb-kata {
+  position: absolute; left: 0; right: 0; bottom: 13%; text-align: center; z-index: 3;
+  font-family: 'Anton', sans-serif; font-size: 7.4cqw; line-height: 1;
+  color: var(--nbb-yellow);
+  text-shadow: .42cqw .42cqw 0 var(--nbb-red), .84cqw .84cqw 0 var(--nbb-blue-deep);
+}
+.nbb-badge {
+  position: absolute; z-index: 7; right: -4cqw; top: -6cqh; width: 21cqw; height: 21cqw;
+  display: grid; place-items: center;
+  background: var(--nbb-yellow); color: var(--nbb-red);
+  font-family: 'Anton', sans-serif; font-size: 4.4cqw;
+  clip-path: polygon(50% 0, 60.1% 12.3%, 75% 6.7%, 77.6% 22.4%, 93.3% 25%, 87.7% 39.9%, 100% 50%, 87.7% 60.1%, 93.3% 75%, 77.6% 77.6%, 75% 93.3%, 60.1% 87.7%, 50% 100%, 39.9% 87.7%, 25% 93.3%, 22.4% 77.6%, 6.7% 75%, 12.3% 60.1%, 0 50%, 12.3% 39.9%, 6.7% 25%, 22.4% 22.4%, 25% 6.7%, 39.9% 12.3%);
+  transform: rotate(-12deg);
+  animation: nbb-badge 2s ease-in-out infinite;
+}
+
+/* Brand band: the hero sign's own fascia, attached to its bottom edge. */
+.nbb-tagline {
+  position: absolute; z-index: 8; left: 12cqw; right: 19cqw; top: 59.5cqh;
+  display: flex; justify-content: center; align-items: center; gap: 3.2cqw; padding: 1.6cqh 0;
+  background: var(--nbb-yellow); color: var(--nbb-blue-deep);
+  font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 3.9cqw; letter-spacing: .1em;
+  border: .4cqh solid var(--nbb-blue-deep);
+  box-shadow: .8cqw 1cqh 0 color-mix(in srgb, var(--nbb-blue-deep) 70%, black);
+  transform: rotate(-1.6deg);
+  animation: nbb-tagline 8s linear infinite;
+}
+
+/* One scrolling marquee tape running along the street fascia. */
+.nbb-marquee { position: absolute; z-index: 9; left: -8cqw; right: -8cqw; height: 6.6cqh; overflow: hidden; }
+.nbb-marquee--pink { top: 71cqh; background: var(--nbb-pink); transform: rotate(-3deg); border-block: .35cqh solid var(--nbb-white); }
+.nbb-ticker { display: flex; width: max-content; animation: nbb-tape 8s linear infinite; }
+.nbb-ticker span {
+  font-family: 'Anton', sans-serif; font-weight: 700; font-size: 3.4cqw;
+  color: var(--nbb-white); white-space: nowrap;
+}
+
+/* Foreground pedestrian railing: alternating yellow/black stripes under one dark top rail. */
+.nbb-railing {
+  position: absolute; z-index: 12; left: -6cqw; right: -6cqw; bottom: -1cqh; height: 16cqh;
+  background: repeating-linear-gradient(90deg, var(--nbb-yellow) 0 4.6cqw, var(--nbb-ink) 4.6cqw 9.2cqw);
+  border-top: 3cqh solid var(--nbb-concrete-deep);
+  transform: rotate(-1.6deg);
+}
+.nbb-handle {
+  position: absolute; z-index: 13; left: 50%; bottom: 4.6cqh; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 2cqw; padding: 1.1cqh 3.6cqw;
+  background: var(--nbb-white); color: var(--nbb-blue-deep);
+  border-radius: 99px; border: .45cqh solid var(--nbb-blue-deep);
+  font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 3.5cqw; letter-spacing: .06em;
+  box-shadow: .6cqw .9cqh 0 color-mix(in srgb, var(--nbb-blue-deep) 70%, black);
+  opacity: 0; animation: nbb-handle 8s linear infinite;
+}
+.nbb-handle span { color: var(--nbb-magenta); }
+
+/* Cross-star glints pinging around the city. */
+.nbb-glint {
+  position: absolute; z-index: 14; width: 6.6cqw; height: 6.6cqw; background: var(--nbb-white);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  opacity: 0; animation: nbb-glint 8s linear infinite;
+}
+.nbb-glint--1 { left: 17cqw; top: 29cqh; }
+.nbb-glint--2 { right: 11cqw; top: 50cqh; animation-delay: -2.6s; }
+.nbb-glint--3 { left: 42cqw; top: 76cqh; animation-delay: -5.2s; }
+
+/* Beat flashes, then the fade that makes the loop seam invisible. */
+.nbb-flash { position: absolute; inset: 0; z-index: 15; background: var(--nbb-white); opacity: 0; mix-blend-mode: screen; animation: nbb-flash 8s linear infinite; }
+.nbb-out { position: absolute; inset: 0; z-index: 16; background: var(--nbb-ink); opacity: 0; animation: nbb-out 8s linear infinite; }
+
+@keyframes nbb-slam {
+  0%, 8% { opacity: 0; transform: perspective(1000px) rotateY(-13deg) scale(1.5); }
+  13% { opacity: 1; transform: perspective(1000px) rotateY(-13deg) scale(.94); }
+  17% { opacity: 1; transform: perspective(1000px) rotateY(-13deg) scale(1.03); }
+  21%, 100% { opacity: 1; transform: perspective(1000px) rotateY(-13deg) rotate(0deg) scale(1); }
+  40%, 80% { transform: perspective(1000px) rotateY(-9deg) rotate(-1.5deg) scale(1.01); }
+  60% { transform: perspective(1000px) rotateY(-15deg) rotate(1.5deg) scale(1); }
+}
+@keyframes nbb-tagline {
+  0%, 30% { opacity: 0; transform: rotate(-1.6deg) translateY(2.4cqh) scaleX(.88); }
+  34%, 100% { opacity: 1; transform: rotate(-1.6deg) translateY(0) scaleX(1); }
+}
+@keyframes nbb-handle {
+  0%, 55% { opacity: 0; transform: translateX(-50%) translateY(2.4cqh) scale(.9); }
+  59%, 100% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+}
+@keyframes nbb-badge {
+  0%, 100% { transform: rotate(-12deg) scale(1); }
+  50% { transform: rotate(-5deg) scale(1.09); }
+}
+@keyframes nbb-flicker {
+  0%, 100% { opacity: 1; }
+  6% { opacity: .35; }
+  8% { opacity: 1; }
+  44% { opacity: 1; }
+  46% { opacity: .4; }
+  48% { opacity: 1; }
+  78% { opacity: .55; }
+  80% { opacity: 1; }
+}
+@keyframes nbb-glint {
+  0%, 100% { opacity: 0; transform: scale(.4) rotate(0deg); }
+  4% { opacity: 1; transform: scale(1) rotate(25deg); }
+  9% { opacity: 0; transform: scale(.5) rotate(45deg); }
+}
+@keyframes nbb-cloud { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(8cqw); } }
+@keyframes nbb-tape { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes nbb-tower-drift {
+  0%, 100% { transform: perspective(700px) rotateY(16deg) translateX(0); }
+  50% { transform: perspective(700px) rotateY(16deg) translateX(1.8cqw); }
+}
+@keyframes nbb-monolith-drift {
+  0%, 100% { transform: perspective(700px) rotateY(-18deg) translateX(0); }
+  50% { transform: perspective(700px) rotateY(-18deg) translateX(-1.8cqw); }
+}
+@keyframes nbb-flash {
+  0%, 8%, 100% { opacity: 0; }
+  11% { opacity: .85; }
+  14% { opacity: 0; }
+  32% { opacity: 0; }
+  34% { opacity: .5; }
+  36% { opacity: 0; }
+  57% { opacity: 0; }
+  59% { opacity: .35; }
+  61% { opacity: 0; }
+}
+@keyframes nbb-out {
+  0%, 2% { opacity: 1; }
+  7% { opacity: 0; }
+  93% { opacity: 0; }
+  100% { opacity: 1; }
+}

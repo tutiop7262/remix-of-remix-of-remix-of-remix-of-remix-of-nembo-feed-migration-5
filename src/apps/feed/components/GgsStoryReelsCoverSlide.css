@@ -1,0 +1,156 @@
+/* GGS Story 12: a complete GGS Feed 3:4 cover centred inside the 9:16 story. */
+.ggscr-root {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: var(--ggsp-pink);
+  color: var(--ggpn-ink);
+  font-family: 'DM Sans', sans-serif;
+}
+.ggscr-root * { box-sizing: border-box; letter-spacing: 0; }
+.ggscr-feed {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 22.2222cqw;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--ggpn-paper);
+  border-top: .3cqw solid var(--ggpn-gold);
+  border-bottom: .3cqw solid var(--ggpn-gold);
+}
+.ggscr-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+/* Light veil only where the copy sits, so the photo itself is never cut off. */
+.ggscr-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--ggpn-paper) 40%, transparent) 0%,
+    transparent 26%,
+    transparent 58%,
+    color-mix(in srgb, var(--ggpn-paper) 45%, transparent) 72%,
+    color-mix(in srgb, var(--ggpn-paper) 62%, transparent) 88%,
+    color-mix(in srgb, var(--ggpn-paper) 68%, transparent) 100%
+  );
+}
+.ggscr-feed .ggsp-header { z-index: 2; }
+.ggscr-copy {
+  position: absolute;
+  z-index: 2;
+  left: 6cqw;
+  right: 6cqw;
+  bottom: 20cqw;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 3cqw;
+}
+.ggscr-heading { min-width: 0; }
+.ggscr-kicker {
+  display: inline-block;
+  margin: 0 0 1.7cqw;
+  padding: 1cqw 2.8cqw;
+  border-radius: 99cqw;
+  background: var(--ggpn-primary);
+  color: var(--ggsp-white);
+  font-size: 2.2cqw;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .35cqw;
+}
+.ggscr-title {
+  margin: 0;
+  color: var(--ggpn-primary);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 10.2cqw;
+  font-style: italic;
+  font-weight: 600;
+  line-height: .95;
+  text-shadow: 0 .35cqw 1.4cqw color-mix(in srgb, var(--ggpn-paper) 85%, transparent);
+}
+.ggscr-subtitle {
+  margin: 2.1cqw 0 0;
+  color: var(--ggpn-ink-soft);
+  font-size: 2.8cqw;
+  font-weight: 600;
+  line-height: 1.3;
+  text-shadow: 0 .3cqw 1.1cqw color-mix(in srgb, var(--ggpn-paper) 85%, transparent);
+}
+.ggscr-price {
+  flex: none;
+  width: 31cqw;
+  margin: 0 0 .5cqw;
+  padding: 2.5cqw 2cqw 2.8cqw;
+  border: .22cqw solid var(--ggpn-gold);
+  border-radius: 3.2cqw;
+  background: var(--ggpn-card);
+  box-shadow: var(--ggpn-card-shadow);
+  color: var(--ggpn-primary);
+  text-align: center;
+  transform: rotate(2.5deg);
+}
+.ggscr-price > span {
+  display: block;
+  margin-bottom: .7cqw;
+  color: var(--ggpn-ink-soft);
+  font-size: 2.2cqw;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .45cqw;
+}
+.ggscr-price strong {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: .5cqw;
+  font-size: 6.4cqw;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+.ggscr-price small { margin-top: .65cqw; font-size: 2.4cqw; }
+.ggscr-feed .ggsp-footer { z-index: 3; }
+.ggscr-story-note {
+  position: absolute;
+  left: 8cqw;
+  right: 8cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5cqw;
+  margin: 0;
+  color: var(--ggsp-white);
+  font-size: 2.25cqw;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .45cqw;
+  white-space: nowrap;
+}
+.ggscr-story-note::before,
+.ggscr-story-note::after {
+  content: '';
+  height: .16cqw;
+  flex: 1;
+  background: color-mix(in srgb, var(--ggsp-white) 65%, transparent);
+}
+.ggscr-story-note--top { top: 8.5cqw; }
+.ggscr-story-note--bottom { bottom: 8.5cqw; }
+/* Inset the cover so a 3:4 crop shows it with an even pink margin all round. */
+.ggscr-feed {
+  container-type: inline-size;
+  left: 4cqw;
+  right: 4cqw;
+  top: 27.5556cqw;
+  border: .3cqw solid var(--ggpn-gold);
+  border-radius: 2.5cqw;
+}

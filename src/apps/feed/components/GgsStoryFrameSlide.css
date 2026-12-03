@@ -1,0 +1,38 @@
+.ggsf-root{position:relative;container-type:inline-size;width:100%;aspect-ratio:9/16;overflow:hidden;font-family:'Fredoka',sans-serif;color:var(--ggpn-ink);isolation:isolate}
+.ggsf-root *{box-sizing:border-box;letter-spacing:0}
+.ggsf-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,9% 14.90625%,9% 70.03125%,91% 70.03125%,91% 14.90625%,9% 14.90625%)}
+.ggsf-logo{position:absolute;top:5cqw;left:50%;transform:translateX(-50%);width:12cqw;height:12cqw;border:.4cqw solid var(--ggsp-white);border-radius:50%;object-fit:cover;box-shadow:var(--ggpn-card-shadow)}
+.ggsf-window{position:absolute;top:25cqw;left:7.5cqw;right:7.5cqw;height:101cqw;border:1.5cqw solid var(--ggsp-pink);border-radius:2cqw;box-shadow:0 0 0 .4cqw var(--ggsp-white),0 0 0 .85cqw var(--ggpn-primary),inset 0 0 0 .35cqw var(--ggsp-white)}
+.ggsf-hole{position:absolute;top:26.5cqw;left:9cqw;width:82cqw;height:98cqw;z-index:-1;background:var(--ggpn-paper);overflow:hidden;border-radius:.5cqw}
+.ggsf-hole img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.ggsf-caption{position:absolute;top:128.5cqw;left:7.5cqw;right:7.5cqw;height:15cqw;display:flex;align-items:center;justify-content:space-between;gap:3cqw;padding:1.5cqw 5cqw;border:.45cqw solid var(--ggsp-white);border-radius:3cqw;background:linear-gradient(var(--ggpn-paper),var(--ggsp-line));box-shadow:0 .7cqw 0 var(--ggsp-pink),0 1.1cqw 0 var(--ggpn-primary)}
+.ggsf-caption small{display:block;font-size:2.5cqw;font-weight:500;line-height:1.2;color:var(--ggpn-primary)}
+.ggsf-caption h3{margin:0;font-family:'Playfair Display',Georgia,serif;font-size:6.4cqw;font-weight:700;font-style:normal;line-height:1.1;color:var(--ggpn-primary)}
+.ggsf-caption p{margin:0;padding-left:4cqw;border-left:.2cqw solid var(--ggsp-line);color:var(--ggpn-primary)}
+.ggsf-caption strong{display:block;font-size:5.2cqw;font-weight:600;line-height:1.2;white-space:nowrap}
+.ggsf-contact{position:absolute;top:145.5cqw;left:8cqw;right:8cqw;height:5.8cqw;margin:0;display:flex;align-items:center;justify-content:center;gap:2cqw;border:.25cqw solid var(--ggsp-white);border-radius:3cqw;background:var(--ggsp-pink);color:var(--ggsp-white);box-shadow:0 .5cqw 0 var(--ggpn-primary);font-size:2.6cqw;font-weight:500;white-space:nowrap}
+.ggsf-contact span{display:flex;align-items:center;gap:.6cqw}
+.ggsf-contact svg{width:3cqw;height:3cqw;flex:none}
+
+.ggsf-caption strong span{font-size:3cqw;font-weight:500;margin-left:.4cqw}
+.ggsf-note{position:absolute;top:113.5cqw;left:50%;transform:translateX(-50%);margin:0;padding:1.3cqw 4.2cqw;border:.45cqw solid var(--ggsp-white);border-radius:99cqw;background:var(--ggsp-pink);color:var(--ggsp-white);font-size:3.6cqw;font-weight:600;line-height:1.2;white-space:nowrap;box-shadow:0 .6cqw 0 var(--ggpn-primary)}
+
+/* Slide 15: arched frame with a title-only plaque. */
+.ggsf-root--arch .ggsf-bg{clip-path:none}
+.ggsf-root--arch .ggsf-window{border-radius:42.5cqw 42.5cqw 2cqw 2cqw}
+.ggsf-root--arch .ggsf-hole{z-index:0;border-radius:41cqw 41cqw .5cqw .5cqw}
+.ggsf-caption--title{left:16cqw;right:16cqw;justify-content:center;gap:3cqw;padding:1.5cqw 6cqw}
+.ggsf-caption--title::before,.ggsf-caption--title::after{content:'';flex:1;height:.35cqw;border-radius:1cqw;background:var(--ggpn-gold)}
+.ggsf-caption--title h3{font-size:8cqw;font-style:italic;white-space:nowrap}
+
+/* Slide 16: the background artwork carries a slim hair-braid arch with a transparent opening; the photo sits behind it.
+   Everything is the artwork layout enlarged 1.17x from the top edge, so braid + title plaque sit inside the central 3:4 crop (22.2cqw-155.6cqw). */
+.ggsf-root--hair .ggsf-bg{clip-path:none;transform:scale(1.17);transform-origin:50% 0}
+.ggsf-root--hair .ggsf-hole{top:28.96cqw;left:9.08cqw;width:82.32cqw;height:112.96cqw;z-index:-2;border-radius:0}
+.ggsf-root--hair .ggsf-caption{top:134cqw;left:10.2cqw;right:10.2cqw;height:19cqw}
+/* Title as botanical lettering artwork (flower rises above the plaque); the real word stays as screen-reader text. */
+.ggsf-caption--art::before,.ggsf-caption--art::after{content:none}
+.ggsf-caption--art h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ggsf-title-art{position:absolute;left:50%;top:-5.6cqw;width:56cqw;height:auto;transform:translateX(-50%);display:block}
+/* Slide 17: the Nail Art lettering has tall ascenders, so it sits a little smaller and lower. */
+.ggsf-title-art--nail{top:-3.6cqw;width:52cqw}

@@ -1,156 +1,3099 @@
-/*
- * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
- * - Keep every @import in this top block, above @theme and the rest of the file. Install an
- *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
- *   build resolves @import from the filesystem. Load those with a <link> in the head() of
- *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
- */
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Design system definition.
- *
- * The design lives in this file: oklch color tokens on the shadcn variables
- * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
- * new tokens as needed, font tokens, and custom styles and animations.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
- */
+/* GGS annual calendar: print-safe editorial composition and local brand tokens. */
+.ggcal-root {
+  --ggcal-paper: oklch(0.74 0.19 350);
+  --ggcal-date-paper: oklch(1 0 0);
+  --ggcal-ink: #342730;
+  --ggcal-primary: #c2185b;
+  --ggcal-muted: #68505c;
+  --ggcal-line: #ce9cb1;
+  --ggcal-soft: #efb9cf;
+  --ggcal-secondary: #41685e;
+  --ggcal-shadow: 0 20px 60px color-mix(in srgb, var(--ggcal-ink) 16%, transparent);
+  --ggcal-background-wash: transparent;
+  position: relative; isolation: isolate; container-type: inline-size;
+  aspect-ratio: 5 / 7; height: min(92vh, 900px); width: auto; max-width: 100%;
+  display: flex; flex-direction: column; overflow: hidden;
+  padding: 4cqi; background: var(--ggcal-paper); color: var(--ggcal-ink);
+  font-family: 'DM Sans', sans-serif; box-shadow: var(--ggcal-shadow);
+}
+.ggcal-root * { letter-spacing: 0; box-sizing: border-box; }
+.ggcal-background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(1.3); mix-blend-mode: multiply; z-index: -2; }
+.ggcal-background-wash { position: absolute; inset: 0; background: var(--ggcal-background-wash); z-index: -1; }
+.ggcal-header { height: 15cqi; flex-shrink: 0; display: grid; grid-template-columns: 1fr 1.2fr 1fr; align-items: center; padding-bottom: 2.2cqi; }
+.ggcal-brand img { display: block; width: 12cqi; height: 12cqi; object-fit: contain; }
+.ggcal-year { text-align: center; }
+.ggcal-year h1 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 12.5cqi; line-height: .95; font-weight: 600; }
+.ggcal-year > span { display: block; margin-top: .8cqi; font-size: 1.4cqi; text-transform: uppercase; font-weight: 600; color: var(--ggcal-muted); }
+.ggcal-motto { margin: 0; text-align: right; font-family: 'Playfair Display', Georgia, serif; font-size: 3cqi; line-height: 1.25; color: var(--ggcal-secondary); }
+.ggcal-photos { height: 12cqi; flex-shrink: 0; display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: .7cqi; }
+.ggcal-photo { margin: 0; min-width: 0; height: 100%; overflow: hidden; background: var(--ggcal-soft); }
+.ggcal-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ggcal-photo-main img { object-position: 50% 62%; }
+.ggcal-photo-spa img { object-position: 60% 65%; }
+.ggcal-photo-salon img { object-position: 50% 78%; }
+.ggcal-photo-caption { display: flex; justify-content: space-between; padding: 1.1cqi 0 1.5cqi; font-size: 1.2cqi; text-transform: uppercase; color: var(--ggcal-muted); border-bottom: .18cqi solid var(--ggcal-primary); }
+.ggcal-months { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 1.3cqi 3cqi; margin-top: 1.5cqi; padding: 1.5cqi; background: var(--ggcal-date-paper); }
+.ggcal-month { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.ggcal-month-heading { display: flex; align-items: center; justify-content: space-between; border-bottom: .12cqi solid var(--ggcal-line); padding-bottom: .7cqi; }
+.ggcal-month-heading h2 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 2.7cqi; line-height: 1.2; font-weight: 600; }
+.ggcal-month-heading > span { font-size: 1.65cqi; font-weight: 500; color: var(--ggcal-secondary); font-variant-numeric: tabular-nums; }
+.ggcal-weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: .85cqi 0 .4cqi; font-size: 1.2cqi; font-weight: 600; color: var(--ggcal-muted); text-align: center; }
+.ggcal-dates { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(0, 1fr)); }
+.ggcal-dates span { display: grid; place-items: center; font-size: 1.95cqi; line-height: 1; font-weight: 500; font-variant-numeric: tabular-nums; }
+.ggcal-sunday { color: var(--ggcal-primary); font-weight: 700 !important; }
+.ggcal-commemoration { text-decoration: underline; text-decoration-color: var(--ggcal-secondary); text-underline-offset: .35cqi; }
+.ggcal-events { display: flex; flex-wrap: wrap; align-content: flex-start; gap: .15cqi .7cqi; min-height: 3.3cqi; margin-top: .35cqi; font-size: 1.1cqi; line-height: 1.3; }
+.ggcal-event-holiday { color: var(--ggcal-primary); }
+.ggcal-event-note { color: var(--ggcal-secondary); }
+.ggcal-legend { display: flex; gap: 3cqi; font-size: 1.15cqi; color: var(--ggcal-muted); }
+.ggcal-legend span:first-child { color: var(--ggcal-primary); }
+.ggcal-source { font-size: .95cqi; text-align: center; color: var(--ggcal-muted); line-height: 1.4; }
+.ggcal-footer { display: flex; flex-direction: column; align-items: center; gap: .75cqi; padding: 1.3cqi .5cqi .8cqi; margin-top: 1.6cqi; border-top: .18cqi solid var(--ggcal-primary); background: var(--ggcal-date-paper); flex-shrink: 0; }
+.ggcal-contact-row { display: flex; align-items: center; justify-content: center; gap: 5cqi; }
+.ggcal-contact-row a { display: flex; align-items: center; gap: .75cqi; color: var(--ggcal-ink); text-decoration: none; font-size: 1.9cqi; font-weight: 600; }
+.ggcal-contact-row a:first-child svg { color: var(--ggcal-secondary); }
+.ggcal-contact-row a:last-child svg { color: var(--ggcal-primary); }
+.ggcal-footer svg { width: 2.1cqi; height: 2.1cqi; flex-shrink: 0; }
+.ggcal-footer address { display: flex; align-items: center; gap: .6cqi; font-style: normal; font-size: 1.65cqi; color: var(--ggcal-muted); }
+.ggcal-contact-row a:focus-visible { outline: 2px solid var(--ggcal-primary); outline-offset: 3px; }
+.ggcal-footer p { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 2cqi; font-style: italic; color: var(--ggcal-primary); }
+@media (max-width: 640px) { .ggcal-root { height: auto; width: 100%; } }
+
+/* GGS open slide: shared brand palette, separate from other feeds. */
+.ggl-root {
+  --ggl-ink: #4a0e33;
+  --ggl-primary: #a51d5d;
+  --ggl-paper: #fff5fa;
+  --ggl-line: #dbaabe;
+  --ggl-photo-shade: linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--ggl-paper) 88%, transparent) 61%, var(--ggl-paper) 75%);
+}
+/* GGS Feed slide 20 (3:4): feed version of the story cover, same palette. */
+.ggk-root {
+  --ggk-ink: #3d0b2a;
+  --ggk-light: #fff5fa;
+  --ggk-accent: #ffc9df;
+  --ggk-shade: linear-gradient(180deg, color-mix(in srgb, var(--ggk-light) 78%, transparent) 0%, color-mix(in srgb, var(--ggk-light) 40%, transparent) 9%, transparent 17%, transparent 52%, color-mix(in srgb, var(--ggk-ink) 62%, transparent) 70%, color-mix(in srgb, var(--ggk-ink) 88%, transparent) 88%, var(--ggk-ink) 100%);
+}
+/* GGS Feed slide 23 (3:4): "We are open" opening-hours palette. */
+.ggh-root {
+  --ggh-ink: #3d0b2a;
+  --ggh-paper: #fff5fa;
+  --ggh-primary: #a51d5d;
+  --ggh-accent: #c2457f;
+  --ggh-accent-light: #ffc9df;
+  --ggh-card: color-mix(in srgb, #ffffff 92%, transparent);
+  --ggh-card-shadow: 0 1.2cqw 3.4cqw color-mix(in srgb, #3d0b2a 35%, transparent);
+  --ggh-fade: linear-gradient(180deg, color-mix(in srgb, var(--ggh-ink) 35%, transparent) 0%, transparent 18%, transparent 42%, color-mix(in srgb, var(--ggh-ink) 70%, transparent) 64%, color-mix(in srgb, var(--ggh-ink) 92%, transparent) 100%);
+  --ggh-glow: 0 .6cqw 3cqw color-mix(in srgb, var(--ggh-ink) 70%, transparent);
+}
+/* GGS Feed slide 24 (3:4): customer service contacts palette. */
+.ggx-root {
+  --ggx-ink: #3d0b2a;
+  --ggx-ink-soft: #7a3a5c;
+  --ggx-paper: #fff5fa;
+  --ggx-primary: #a51d5d;
+  --ggx-card: color-mix(in srgb, #ffffff 92%, transparent);
+  --ggx-card-shadow: 0 1.2cqw 3.4cqw color-mix(in srgb, #7a1f4f 22%, transparent);
+  --ggx-shade: linear-gradient(180deg, color-mix(in srgb, #fff5fa 88%, transparent) 0%, color-mix(in srgb, #fff5fa 90%, transparent) 38%, color-mix(in srgb, #fff5fa 55%, transparent) 54%, transparent 70%);
+}
+/* GGS Feed slide 25 (3:4): nail art promo palette. */
+.ggdn-root {
+  --ggdn-ring: #ffffff;
+}
+.ggsp-root, .ggsf-root {
+  --ggsp-white: #ffffff;
+  --ggsp-pink: #f33e83;
+  --ggsp-line: #ebc2d3;
+  --ggsp-package-line: color-mix(in srgb, #ffffff 30%, transparent);
+  --ggsp-gold-light: #ffe3a0;
+  --ggsp-photo-wash: linear-gradient(180deg, color-mix(in srgb, var(--ggpn-paper) 18%, transparent) 0%, color-mix(in srgb, var(--ggpn-paper) 38%, transparent) 24%, color-mix(in srgb, var(--ggpn-paper) 72%, transparent) 62%, var(--ggpn-paper) 100%);
+}
+.ggpn-root, .ggpp-root, .ggnp-root, .ggsp-root, .ggsf-root {
+  --ggpn-ink: #3d0b2a;
+  --ggpn-ink-soft: #7a3a5c;
+  --ggpn-paper: #fff5fa;
+  --ggpn-primary: #c2185b;
+  --ggpn-gold: #d4a63c;
+  --ggpn-card: color-mix(in srgb, #ffffff 94%, transparent);
+  --ggpn-card-shadow: 0 1.6cqw 4.4cqw color-mix(in srgb, #5a0f36 30%, transparent);
+  --ggpn-shade: radial-gradient(ellipse 60% 40% at 82% 26%, color-mix(in srgb, #fff5fa 45%, transparent) 0%, transparent 70%);
+}
+/* GGS Feed slide 26 (3:4): kids hair treatment palette. */
+.ggkt-root {
+  --ggkt-ink: #3d0b2a;
+  --ggkt-ink-soft: #7a3a5c;
+  --ggkt-paper: #fbf3f6;
+  --ggkt-primary: #b0185a;
+  --ggkt-line: color-mix(in srgb, #3d0b2a 16%, transparent);
+}
+/* GGS Feed slide 30 (3:4): Hari Pahlawan "hari ini" reminder, night + flashlight palette. */
+/* GGS Feed slide 32 (3:4): plain nail colors promo palette. */
+.ggna-root {
+  --ggna-ink: #3d0b2a;
+  --ggna-ink-soft: #7a3a5c;
+  --ggna-paper: #fff5fa;
+  --ggna-primary: #c2185b;
+  --ggna-card: color-mix(in srgb, #ffffff 94%, transparent);
+  --ggna-card-shadow: 0 1.4cqw 3.6cqw color-mix(in srgb, #5a0f36 26%, transparent);
+  --ggna-fade: linear-gradient(180deg, color-mix(in srgb, #fff5fa 78%, transparent) 0%, color-mix(in srgb, #fff5fa 55%, transparent) 26%, transparent 38%), radial-gradient(ellipse 34% 10% at 22% 82%, color-mix(in srgb, #fff5fa 70%, transparent) 0%, transparent 100%);
+  --ggna-chip-off: 0 .35cqw .8cqw color-mix(in srgb, #5a0f36 22%, transparent), inset 0 0 0 .18cqw color-mix(in srgb, #ffffff 55%, transparent);
+  --ggna-chip-on: 0 0 0 .45cqw #ffffff, 0 0 0 .8cqw #c2185b, 0 1.2cqw 1.8cqw color-mix(in srgb, #5a0f36 32%, transparent);
+  --ggna-chip-gloss: linear-gradient(115deg, color-mix(in srgb, #ffffff 42%, transparent) 0%, color-mix(in srgb, #ffffff 0%, transparent) 38%);
+}
+
+/* GGS Feed slide 33 (cat-eye nail art) shares slide 32's palette. */
+.ggce-root {
+  --ggce-ink: #3d0b2a;
+  --ggce-ink-soft: #7a3a5c;
+  --ggce-paper: #fff5fa;
+  --ggce-primary: #c2185b;
+  --ggce-card: color-mix(in srgb, #ffffff 94%, transparent);
+  --ggce-card-shadow: 0 1.4cqw 3.6cqw color-mix(in srgb, #5a0f36 26%, transparent);
+  --ggce-fade: linear-gradient(180deg, color-mix(in srgb, #fff5fa 78%, transparent) 0%, color-mix(in srgb, #fff5fa 55%, transparent) 26%, transparent 38%), radial-gradient(ellipse 34% 10% at 22% 82%, color-mix(in srgb, #fff5fa 70%, transparent) 0%, transparent 100%);
+  --ggce-chip-off: 0 .35cqw .8cqw color-mix(in srgb, #5a0f36 22%, transparent), inset 0 0 0 .18cqw color-mix(in srgb, #ffffff 55%, transparent);
+  --ggce-chip-on: 0 0 0 .45cqw #ffffff, 0 0 0 .8cqw #c2185b, 0 1.2cqw 1.8cqw color-mix(in srgb, #5a0f36 32%, transparent);
+  --ggce-chip-gloss: linear-gradient(115deg, color-mix(in srgb, #ffffff 42%, transparent) 0%, color-mix(in srgb, #ffffff 0%, transparent) 38%);
+}
+/* GGS Feed slide 34 (3:4): nail art promo over the owner's retouched lamp photo. */
+.ggnl-root {
+  --ggnl-ink: #3d0b2a;
+  --ggnl-ink-soft: #7a3a5c;
+  --ggnl-paper: #fff5fa;
+  --ggnl-primary: #c2185b;
+  --ggnl-card: rgba(255, 255, 255, .94);
+  --ggnl-card-shadow: 0 1.4cqw 3.6cqw rgba(90, 15, 54, .26);
+  --ggnl-gold: #d4a63c;
+  --ggnl-wash: linear-gradient(180deg, #fff5fa 0%, #fff5fa 36%, rgba(255, 245, 250, .7) 40%, rgba(255, 245, 250, 0) 47%);
+  --ggnl-glow: 0 0 2cqw var(--ggnl-paper), 0 0 .8cqw var(--ggnl-paper), 0 0 .3cqw var(--ggnl-paper);
+  --ggnl-badge-ring: inset 0 0 0 1.3cqw var(--ggnl-primary), inset 0 0 0 1.6cqw var(--ggnl-gold), 0 0 0 .6cqw var(--ggnl-paper);
+}
+/* GGS Feed slide 35 (3:4): Red Mahogany title set directly on the client photo. */
+.ggrm-root {
+  --ggrm-ink: #1f0f0b;
+  --ggrm-cream: #fff4e8;
+  --ggrm-copper: #f0a585;
+  --ggrm-shade: linear-gradient(180deg, rgba(24, 10, 8, .5) 0%, rgba(24, 10, 8, .5) 14%, rgba(24, 10, 8, .42) 26%, rgba(24, 10, 8, 0) 40%);
+  --ggrm-glow: 0 .3cqw 1.2cqw rgba(20, 6, 4, .55), 0 0 3cqw rgba(20, 6, 4, .35);
+}
+/* GGS Feed slide 36 (3:4): "POV: dapat customer judes" set directly on the salon photo. */
+.ggpov-root {
+  --ggpov-ink: #1c1210;
+  --ggpov-cream: #fff6ee;
+  --ggpov-rose: #ffb3c4;
+  --ggpov-shade: linear-gradient(180deg, rgba(20, 10, 10, .55) 0%, rgba(20, 10, 10, .52) 18%, rgba(20, 10, 10, .4) 30%, rgba(20, 10, 10, 0) 42%);
+  --ggpov-glow: 0 .3cqw 1.2cqw rgba(16, 6, 6, .6), 0 0 3cqw rgba(16, 6, 6, .4);
+}
+/* GGS Feed slide 49 (3:4): "POV: tetap tersenyum" sticker card in GGS pink over the therapist photo. */
+.ggmm-root {
+  --ggmm-blush: #f6d9dc;
+  --ggmm-ink: #3a1027;
+  --ggmm-muted: #7a5566;
+  --ggmm-rose: #b8325f;
+  --ggmm-brass: #a8742e;
+  --ggmm-paper: #fffaf3;
+  --ggmm-rule: color-mix(in srgb, #3a1027 45%, transparent);
+  --ggmm-ticket-shadow: 0 1cqw 2.6cqw color-mix(in srgb, #3a1027 24%, transparent);
+}
+/* GGS Feed slide 51 (3:4): "Undangan" invitation card held by red nail-art hands. */
+.ggmi-root {
+  --ggmi-background: #777969;
+  --ggmi-ink: #242d28;
+  --ggmi-green: #29483a;
+  --ggmi-brass: #947341;
+  --ggmi-light: #fffaf0;
+}
+.ggin-root {
+  --ggin-blush: #f2c3c0;
+  --ggin-ink: #3a1027;
+  --ggin-rose: #a8213f;
+  --ggin-brass: #9a6a2a;
+}
+
+.ggps-root {
+  --ggps-ink: #3a1027;
+  --ggps-plum: #4a1730;
+  --ggps-paper: #f3e6dc;
+  --ggps-pink: #e0457b;
+  --ggps-pink-light: #ffb3c9;
+  --ggps-card: #ffffff;
+  --ggps-card-shadow: 0 1.4cqw 3.6cqw color-mix(in srgb, #3a1027 34%, transparent);
+  --ggps-heart-shadow: drop-shadow(0 .4cqw .8cqw color-mix(in srgb, #3a1027 40%, transparent));
+  --ggps-arrow: #ffffff;
+  --ggps-arrow-shadow: drop-shadow(0 .4cqw .8cqw color-mix(in srgb, #1d1a12 55%, transparent));
+  --ggps-wash: linear-gradient(0deg, color-mix(in srgb, #2a0f1c 30%, transparent) 0%, transparent 16%);
+}
+/* GGS Feed slide 53 (3:4, transparent): slide 49's POV sticker + arrow only. */
+.ggpx-root {
+  --ggpx-ink: #3a1027;
+  --ggpx-plum: #4a1730;
+  --ggpx-pink: #e0457b;
+  --ggpx-pink-light: #ffb3c9;
+  --ggpx-card: #ffffff;
+  --ggpx-card-shadow: 0 1.4cqw 3.6cqw color-mix(in srgb, #3a1027 34%, transparent);
+  --ggpx-spark-shadow: drop-shadow(0 .4cqw .8cqw color-mix(in srgb, #3a1027 40%, transparent));
+  --ggpx-arrow: #ffffff;
+  --ggpx-arrow-shadow: drop-shadow(0 .4cqw .8cqw color-mix(in srgb, #1d1a12 55%, transparent));
+  --ggpx-check-a: #8a8088;
+  --ggpx-check-b: #a59ca3;
+}
+/* GGS Feed slide 60 (3:4, transparent): slide 53's sticker style carrying the year-end nail-art promo. */
+.ggpa-root {
+  --ggpa-ink: #3a1027;
+  --ggpa-plum: #4a1730;
+  --ggpa-pink: #e0457b;
+  --ggpa-pink-light: #ffb3c9;
+  --ggpa-card: #ffffff;
+  --ggpa-was: #9c7d8c;
+  --ggpa-card-shadow: 0 1.4cqw 3.6cqw color-mix(in srgb, #3a1027 34%, transparent);
+  --ggpa-spark-shadow: drop-shadow(0 .4cqw .8cqw color-mix(in srgb, #3a1027 40%, transparent));
+  --ggpa-arrow: #ffffff;
+  --ggpa-arrow-shadow: drop-shadow(0 .4cqw .8cqw color-mix(in srgb, #1d1a12 55%, transparent));
+  --ggpa-check-a: #8a8088;
+  --ggpa-check-b: #a59ca3;
+}
+/* GGS Feed slide 61 (3:4): tomorrow's special customer teaser. */
+.ggts-root {
+  --ggts-bg: #fff5f7;
+  --ggts-plum: #48152e;
+  --ggts-ink: #42152b;
+  --ggts-ink-soft: #865169;
+  --ggts-pink: #df3f78;
+  --ggts-pink-deep: #c72d64;
+  --ggts-card: color-mix(in srgb, #ffffff 94%, transparent);
+  --ggts-card-line: color-mix(in srgb, #df3f78 16%, #ffffff);
+  --ggts-divider: color-mix(in srgb, #df3f78 13%, #ffffff);
+  --ggts-icon-bg: #ffedf3;
+  --ggts-line: color-mix(in srgb, #df3f78 18%, transparent);
+  --ggts-glow: radial-gradient(circle at 8% 23%, color-mix(in srgb, #ffc6d9 48%, transparent), transparent 29%), radial-gradient(circle at 95% 72%, color-mix(in srgb, #f9bed2 40%, transparent), transparent 31%);
+  --ggts-title-shadow: 0 .3cqw 0 #ffffff;
+  --ggts-card-shadow: 0 1.6cqw 4cqw color-mix(in srgb, #8e2c52 13%, transparent);
+  --ggts-white: #ffffff;
+  --ggts-cream: #fffafb;
+  --ggts-bezel: #2c0d1c;
+  --ggts-bezel-edge: #6b2a49;
+  --ggts-bar: #f6e9ee;
+  --ggts-muted: #b99aa8;
+  --ggts-full: #efe5e9;
+  --ggts-device-shadow: 0 2.4cqw 5cqw color-mix(in srgb, #5b1532 26%, transparent), 0 .5cqw 1.2cqw color-mix(in srgb, #5b1532 18%, transparent);
+  --ggts-photo-fade: linear-gradient(180deg, transparent 45%, color-mix(in srgb, #2c0d1c 55%, transparent));
+}
+/* GGS Feed slide 63 (3:4): head-to-toe treatment package over a spa still life. */
+.ggur-root {
+  --ggur-bg: linear-gradient(160deg, #3a1729 0%, #241019 48%, #14080d 100%);
+  --ggur-plum: #4a1631;
+  --ggur-cream: #fff4ee;
+  --ggur-cream-dim: #e9cfd9;
+  --ggur-pink: #f2669b;
+  --ggur-pink-soft: #f7a8c4;
+  --ggur-rule: color-mix(in srgb, #fff4ee 34%, transparent);
+  --ggur-veil: radial-gradient(ellipse 62% 38% at 84% 26%, color-mix(in srgb, #1c0b13 82%, transparent) 0%, color-mix(in srgb, #1c0b13 40%, transparent) 60%, transparent 100%), linear-gradient(180deg, transparent 72%, color-mix(in srgb, #14080d 55%, transparent) 100%);
+  --ggur-title-fill: linear-gradient(100deg, #fff8f3 15%, #f3d3df 55%, #b98a9c 100%);
+  --ggur-price-fill: linear-gradient(100deg, #ffd3e2 0%, #f2669b 55%, #ffb8d1 100%);
+  --ggur-tab: linear-gradient(90deg, #140a0f 0%, color-mix(in srgb, #3a1729 80%, transparent) 100%);
+  --ggur-glass: linear-gradient(100deg, color-mix(in srgb, #fff4ee 92%, transparent) 0%, color-mix(in srgb, #f6d6e2 78%, transparent) 55%, color-mix(in srgb, #e3a9c0 72%, transparent) 100%);
+  --ggur-glass-edge: color-mix(in srgb, #fff4ee 55%, transparent);
+  --ggur-glass-shadow: 0 1.6cqw 4cqw color-mix(in srgb, #000 35%, transparent);
+}
+/* GGS Feed slide 64 (3:4): Hari Guru one-day promo over a blush still life. */
+.gghg-root {
+  --gghg-wall: #ecc7b8;
+  --gghg-plum: #4a1631;
+  --gghg-plum-soft: #7a3a55;
+  --gghg-cream: #fff4ee;
+  --gghg-pink: #d63f78;
+  --gghg-pink-soft: #f7a8c4;
+  --gghg-veil: linear-gradient(180deg, color-mix(in srgb, #fbe6dd 80%, transparent) 0%, color-mix(in srgb, #fbe6dd 45%, transparent) 22%, transparent 40%);
+  --gghg-pill-shadow: 0 .6cqw 1.6cqw color-mix(in srgb, #4a1631 30%, transparent);
+  --gghg-card: linear-gradient(150deg, color-mix(in srgb, #5a1b3c 94%, transparent) 0%, color-mix(in srgb, #32101f 94%, transparent) 100%);
+  --gghg-card-edge: color-mix(in srgb, #fff4ee 40%, transparent);
+  --gghg-card-shadow: 0 1.6cqw 4cqw color-mix(in srgb, #4a1631 34%, transparent);
+}
+/* GGS Feed slide 62 (3:4): "We are open" over the owner's treatment photo. */
+.ggop-root {
+  --ggop-bg: #2b1a14;
+  --ggop-plum: #48152e;
+  --ggop-ink: #42152b;
+  --ggop-pink: #df3f78;
+  --ggop-pink-deep: #c72d64;
+  --ggop-pink-soft: #ffb8cf;
+  --ggop-cream: #fff6f0;
+  --ggop-cream-soft: color-mix(in srgb, #fff6f0 86%, transparent);
+  --ggop-veil-strong: color-mix(in srgb, #fff3ec 96%, transparent);
+  --ggop-veil-mid: color-mix(in srgb, #fff3ec 72%, transparent);
+  --ggop-shade-strong: color-mix(in srgb, #241109 82%, transparent);
+  --ggop-shade-mid: color-mix(in srgb, #241109 42%, transparent);
+  --ggop-title-fill: linear-gradient(110deg, var(--ggop-pink-deep) 25%, var(--ggop-pink-soft) 48%, var(--ggop-pink-deep) 70%);
+}
+/* GGS Feed slide 39 (3:4): "Kuku bagus menawan dengan Nail Art" over the owner's pink-nails photo. */
+.ggkm-root {
+  --ggkm-plum: #4a1730;
+  --ggkm-cream: #4a1730;
+  --ggkm-blush: #b8365f;
+  --ggkm-shade: linear-gradient(180deg, rgba(255, 248, 245, .9) 0%, rgba(255, 248, 245, .84) 20%, rgba(255, 248, 245, .55) 27%, rgba(255, 248, 245, 0) 34%);
+  --ggkm-glow: 0 0 2.4cqw rgba(255, 250, 247, .95), 0 .2cqw .8cqw rgba(255, 250, 247, .8);
+}
+/* GGS Feed slide 42 (3:4): therapists Anggi & Deni ask "apa itu ratus?" in a warm ratus room. */
+.ggrq-root {
+  --ggrq-bg: #2a160c;
+  --ggrq-ink: #fff4e6;
+  --ggrq-pop: #f6a9c0;
+  --ggrq-accent: #f0c27a;
+  --ggrq-glow: 0 .3cqw 1.6cqw rgba(30, 12, 4, .65);
+  --ggrq-shade: linear-gradient(180deg, rgba(30, 14, 6, .35) 0%, rgba(30, 14, 6, .1) 22%, rgba(30, 14, 6, 0) 45%, rgba(30, 14, 6, 0) 70%, rgba(30, 14, 6, .45) 100%);
+  --ggrq-bubble-bg: #fff4e6;
+  --ggrq-bubble-ink: #5a1d36;
+  --ggrq-bubble-shadow: 0 .6cqw 2cqw rgba(20, 8, 2, .45);
+  --ggrq-tag-bg: linear-gradient(135deg, #f25b95 0%, #d93a78 100%);
+  --ggrq-tag-line: rgba(255, 233, 204, .85);
+  --ggrq-tag-ink: #ffffff;
+  --ggrq-tag-sub: #ffe9cc;
+  --ggrq-tag-shadow: 0 .6cqw 2.2cqw rgba(60, 10, 30, .45);
+  --ggrq-next-bg: rgba(30, 14, 6, .55);
+}
+
+/* GGS Feed slide 47 (3:4): meet therapists Teh Siti & Teh Anggi in pink blazers + massage promo. */
+/* GGS Feed slide 48 (3:4): "We are open" over swaying glossy hair. */
+.ggwo-root {
+  --ggwo-bg: #2b0d16;
+  --ggwo-ink: #fff6ef;
+  --ggwo-pop: #ffc2d6;
+  --ggwo-glow: 0 .4cqw 2.4cqw rgba(38, 6, 18, .75);
+  --ggwo-shade: linear-gradient(180deg, rgba(38, 8, 20, .32) 0%, rgba(38, 8, 20, 0) 18%, rgba(38, 8, 20, 0) 52%, rgba(52, 10, 26, .4) 70%, rgba(44, 8, 22, .82) 100%);
+  --ggwo-card: rgba(255, 247, 242, .95);
+  --ggwo-card-sub: #8a1f48;
+  --ggwo-card-shadow: 0 1.2cqw 3.4cqw rgba(38, 6, 18, .45);
+  --ggwo-chip: #a51d5d;
+  --ggwo-chip-ink: #fff6ef;
+}
+/* GGS Feed slide 52 (3:4): "We are open" over retouched nail-art hands on the GGS coaster. */
+.ggno-root {
+  --ggno-bg: #2b0d16;
+  --ggno-ink: #fff6ef;
+  --ggno-pop: #ffc2d6;
+  --ggno-glow: 0 .3cqw 2cqw rgba(30, 6, 16, .8);
+  --ggno-shade: radial-gradient(ellipse 52% 15% at 80% 25%, rgba(24, 6, 14, .55) 0%, rgba(24, 6, 14, 0) 100%), radial-gradient(ellipse 46% 20% at 82% 104%, rgba(16, 4, 10, .78) 0%, rgba(16, 4, 10, .45) 55%, rgba(16, 4, 10, 0) 100%);
+  --ggno-chip: #a51d5d;
+  --ggno-chip-ink: #fff6ef;
+  --ggno-chip-shadow: 0 1cqw 3cqw rgba(30, 6, 16, .5);
+}
+/* GGS Feed slide 59 (3:4): one client, six hairstyles. */
+.ggpm-root {
+  --ggpm-bg: #1a0d0c;
+  --ggpm-ink: #fff6ef;
+  --ggpm-pop: #ffb3cf;
+  --ggpm-gold: #ffe2a3;
+  --ggpm-glow: 0 .3cqw 1.8cqw rgba(12, 4, 6, .85), 0 0 .6cqw rgba(12, 4, 6, .6);
+  --ggpm-shade: linear-gradient(180deg, rgba(12, 4, 6, 0) 66%, rgba(12, 4, 6, .5) 82%, rgba(12, 4, 6, .62) 100%);
+  --ggpm-card: #fff8f0;
+  --ggpm-card-line: #e9c27a;
+  --ggpm-card-ink: #8a1145;
+  --ggpm-card-sub: #6b3a2a;
+  --ggpm-card-shadow: 0 1cqw 3cqw rgba(30, 8, 6, .45);
+  --ggpm-chip: #e8317e;
+  --ggpm-chip-ink: #fff6ef;
+  --ggpm-dot-on: #ff5fa2;
+  --ggpm-dot-off: rgba(255, 246, 239, .55);
+}
+/* GGS Feed slide 54 (3:4): glossy long hair with miniature Santa stylists. */
+.ggsn-root {
+  --ggsn-bg: #1a0d0c;
+  --ggsn-ink: #fff6ef;
+  --ggsn-pop: #ffc2d6;
+  --ggsn-gold: #ffe2a3;
+  --ggsn-glow: 0 .3cqw 1.8cqw rgba(12, 4, 6, .85), 0 0 .6cqw rgba(12, 4, 6, .6);
+  --ggsn-shade: radial-gradient(ellipse 30% 14% at 17% 63%, rgba(10, 4, 6, .6) 0%, rgba(10, 4, 6, 0) 100%);
+  --ggsn-chip: #c8102e;
+  --ggsn-chip-ink: #fff6ef;
+  --ggsn-chip-shadow: 0 .6cqw 2cqw rgba(12, 4, 6, .5);
+  --ggsn-glint: #fffaf0;
+  --ggsn-glint-glow: rgba(255, 236, 200, .95);
+  --ggsn-card: #fff8f0;
+  --ggsn-card-line: #e9c27a;
+  --ggsn-card-ink: #7a1424;
+  --ggsn-card-pop: #c8102e;
+  --ggsn-card-sub: #6b3a2a;
+  --ggsn-card-shadow: 0 1cqw 3cqw rgba(30, 8, 6, .45);
+}
+.ggth-root {
+  --ggth-bg: #f6e4e6;
+  --ggth-ink: #5a1530;
+  --ggth-pop: #d23d74;
+  --ggth-glow: 0 0 2.2cqw rgba(255, 248, 246, .95), 0 .2cqw .8cqw rgba(255, 248, 246, .85);
+  --ggth-photo-filter: brightness(1.04) saturate(1.04);
+  --ggth-shade: radial-gradient(ellipse 60% 17% at 24% 23.5%, rgba(255, 246, 244, .9) 0%, rgba(255, 246, 244, .72) 55%, rgba(255, 246, 244, 0) 100%), linear-gradient(180deg, rgba(60, 14, 32, 0) 62%, rgba(60, 14, 32, .4) 100%);
+  --ggth-tag-bg: rgba(255, 247, 246, .94);
+  --ggth-tag-bg-solid: #fff7f4;
+  --ggth-tag-line: #d23d74;
+  --ggth-tag-ink: #5a1530;
+  --ggth-tag-sub: #b0466e;
+  --ggth-tag-shadow: 0 .6cqw 2cqw rgba(70, 12, 34, .32);
+  --ggth-card: linear-gradient(160deg, #fffaf6 0%, #ffeef0 100%);
+  --ggth-card-line: rgba(210, 61, 116, .55);
+  --ggth-card-ink: #6d1233;
+  --ggth-card-shadow: 0 1.4cqw 3.2cqw rgba(60, 10, 30, .38);
+}
+
+/* GGS Feed slide 46 (3:4): bekam full body promo on a transparent canvas, for dropping onto a video frame. */
+.ggbk-root {
+  --ggbk-ink: #4a1220;
+  --ggbk-pop: #d93a78;
+  --ggbk-card: linear-gradient(168deg, #fffaf3 0%, #fff1e2 62%, #ffe6d4 100%);
+  --ggbk-card-line: rgba(217, 58, 120, .5);
+  --ggbk-card-shadow: 0 1.6cqw 3.4cqw rgba(48, 8, 24, .34);
+  --ggbk-kicker-ink: #fff8f0;
+  --ggbk-kicker-shadow: 0 .5cqw 1.2cqw rgba(120, 18, 58, .35);
+  --ggbk-old-ink: #9b7a86;
+  --ggbk-save-bg: linear-gradient(135deg, #f25b95 0%, #b21652 100%);
+  --ggbk-save-ink: #fff6ee;
+  --ggbk-title-lead: #fff3e8;
+  --ggbk-title-main: #fff3e8;
+  --ggbk-stroke: #6d1233;
+  --ggbk-plate: linear-gradient(158deg, #7d1436 0%, #a81b4e 54%, #5c0d28 100%);
+  --ggbk-plate-line: rgba(255, 214, 228, .55);
+  --ggbk-head-ink: #fff4e8;
+}
+
+/* GGS Feed slides 42–44 (3:4): ratus education — 42 dark spice still life, 43 plum benefits, 44 warm blush ratus room. */
+.ggre-root.ggre--one {
+  --ggre-bg: #1d130d;
+  --ggre-ink: #fbf1e4;
+  --ggre-soft: rgba(251, 241, 228, .8);
+  --ggre-accent: #e3b46a;
+  --ggre-pop: #f4a7bd;
+  --ggre-chip: rgba(29, 19, 13, .72);
+  --ggre-line: rgba(227, 180, 106, .45);
+  --ggre-pin-glow: 0 0 0 .8cqw rgba(227, 180, 106, .18), 0 .4cqw 1.4cqw rgba(0, 0, 0, .55);
+  --ggre-shade: linear-gradient(100deg, rgba(20, 12, 8, .82) 0%, rgba(20, 12, 8, .55) 38%, rgba(20, 12, 8, 0) 62%), linear-gradient(180deg, rgba(20, 12, 8, .35) 0%, rgba(20, 12, 8, 0) 30%);
+}
+.ggre-root.ggre--two {
+  --ggre-bg: #3a1424;
+  --ggre-ink: #fbf1e4;
+  --ggre-soft: rgba(251, 241, 228, .8);
+  --ggre-accent: #e8bf7a;
+  --ggre-pop: #f6a9c0;
+  --ggre-chip: rgba(58, 20, 36, .7);
+  --ggre-line: rgba(232, 191, 122, .45);
+  --ggre-pin-glow: none;
+  --ggre-shade: linear-gradient(100deg, rgba(30, 9, 18, .6) 0%, rgba(30, 9, 18, .3) 50%, rgba(30, 9, 18, 0) 72%), linear-gradient(0deg, rgba(30, 9, 18, .55) 0%, rgba(30, 9, 18, 0) 32%);
+}
+.ggre-root.ggre--three {
+  --ggre-bg: #efd2bf;
+  --ggre-ink: #4a1730;
+  --ggre-soft: rgba(74, 23, 48, .78);
+  --ggre-accent: #a4632a;
+  --ggre-pop: #c2406b;
+  --ggre-chip: rgba(255, 248, 242, .8);
+  --ggre-line: rgba(74, 23, 48, .22);
+  --ggre-pin-glow: none;
+  --ggre-seal-bg: #4a1730;
+  --ggre-seal-ink: #fbf1e4;
+  --ggre-seal-ring: rgba(244, 199, 140, .7);
+  --ggre-seal-shadow: 0 1.6cqw 4cqw rgba(74, 23, 48, .35);
+  --ggre-shade: linear-gradient(100deg, rgba(255, 246, 238, .7) 0%, rgba(255, 246, 238, .45) 45%, rgba(255, 246, 238, 0) 70%);
+}
+/* GGS Feed slide 41 (3:4): "Merah mempesona" over the owner's red-nails photo on the GGS Studio coaster. */
+.ggmr-root {
+  --ggmr-plum: #4a1730;
+  --ggmr-cream: #4a1730;
+  --ggmr-blush: #b8365f;
+  --ggmr-shade: radial-gradient(ellipse 50% 22% at 76% 17%, rgba(255, 248, 245, .78) 0%, rgba(255, 248, 245, .55) 55%, rgba(255, 248, 245, 0) 100%);
+  --ggmr-glow: 0 0 2.4cqw rgba(255, 250, 247, .95), 0 .2cqw .8cqw rgba(255, 250, 247, .8);
+}
+
+.ggnw-root {
+  --ggnw-paper: #fbeef0;
+  --ggnw-plum: #4a1730;
+  --ggnw-rose: #b8365f;
+  --ggnw-gold: #9a6a1c;
+  --ggnw-fade: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, .12) 5%, rgba(0, 0, 0, .45) 12%, rgba(0, 0, 0, .82) 18%, #000 22%);
+  --ggnw-glow: 0 0 1.4cqw rgba(251, 238, 240, .95), 0 0 3.2cqw rgba(251, 238, 240, .75);
+}
+/* GGS Feed slide 38 (3:4): "Dibalik Rambut Berkilau" over the owner's marble-wall salon photo. */
+.ggsh-root {
+  --ggsh-paper: #f4efe8;
+  --ggsh-ink: #2a1a10;
+  --ggsh-gold: #9a6a1c;
+  --ggsh-shade: linear-gradient(180deg, rgba(250, 246, 240, .9) 0%, rgba(250, 246, 240, .84) 22%, rgba(250, 246, 240, .62) 33%, rgba(250, 246, 240, 0) 44%);
+  --ggsh-glow: 0 0 1.4cqw rgba(252, 249, 244, .9), 0 0 3.2cqw rgba(252, 249, 244, .7);
+}
+/* GGS Feed slide 37 (3:4): Ratus price promo over the owner's smoking-burner photo. */
+.ggrt-root {
+  --ggrt-ink: #21170f;
+  --ggrt-cream: #fff7e9;
+  --ggrt-peach: #ffc09d;
+  --ggrt-shade: linear-gradient(180deg, rgba(22, 14, 9, .7) 0%, rgba(22, 14, 9, .62) 18%, rgba(22, 14, 9, .42) 31%, rgba(22, 14, 9, 0) 46%);
+  --ggrt-glow: 0 .3cqw 1.2cqw rgba(15, 8, 4, .72), 0 0 3cqw rgba(15, 8, 4, .48);
+}
+.gg11-root {
+  --gg11-sky: #bcd9f3;
+  --gg11-white: #ffffff;
+  --gg11-ink: #4a1630;
+  --gg11-ink-soft: #8a4a66;
+  --gg11-pink: #f0679a;
+  --gg11-pink-deep: #d6336f;
+  --gg11-pink-soft: #f6a9c6;
+  --gg11-pink-wash: #ffe4ef;
+  --gg11-card: color-mix(in srgb, #ffffff 90%, transparent);
+  --gg11-shadow: color-mix(in srgb, #a0285a 26%, transparent);
+  --gg11-halo: radial-gradient(closest-side, color-mix(in srgb, #ffffff 55%, transparent), color-mix(in srgb, #ffffff 0%, transparent));
+  --gg11-script-shadow: 0 0 .5cqw #ffffff, 0 0 1.2cqw #ffffff, 0 .3cqw 1.6cqw color-mix(in srgb, #ffffff 90%, transparent);
+  --gg11-date-shadow: .3cqw .3cqw 0 #f0679a, .6cqw .6cqw 0 #e85a8f, .9cqw .9cqw 0 #df4d84, 1.2cqw 1.2cqw 0 #d6336f, 1.5cqw 1.5cqw 0 #c92a64, 0 0 5cqw color-mix(in srgb, #ff7eb0 55%, transparent), 2cqw 2.6cqw 3cqw color-mix(in srgb, #a0285a 30%, transparent);
+}
+
+/* GGS Cowok slide 3 (3:4): 11.11 Paket GP Ganteng Pisan, cream studio wall + navy/brass palette (pairs with GGS Feed slide 31). */
+.ggm11-root {
+  --ggm11-cream: #efe0c8;
+  --ggm11-ink: #15202c;
+  --ggm11-white: #ffffff;
+  --ggm11-brass: #c69a4a;
+  --ggm11-brass-deep: #8e6424;
+  --ggm11-brass-light: #e2c38a;
+  --ggm11-card: color-mix(in srgb, #fbf6ee 92%, transparent);
+  --ggm11-card-line: color-mix(in srgb, #c69a4a 45%, #ffffff);
+  --ggm11-shadow: color-mix(in srgb, #2a1a08 30%, transparent);
+  --ggm11-halo: radial-gradient(closest-side, color-mix(in srgb, #fff8ec 60%, transparent), color-mix(in srgb, #fff8ec 0%, transparent));
+  --ggm11-date-shadow: .3cqw .3cqw 0 #c69a4a, .6cqw .6cqw 0 #ba8e40, .9cqw .9cqw 0 #ae8237, 1.2cqw 1.2cqw 0 #a1762f, 1.5cqw 1.5cqw 0 #8e6424, 2cqw 2.8cqw 3.4cqw color-mix(in srgb, #2a1a08 28%, transparent);
+}
+
+/* GGS Cowok slide 11 (3:4): slide 61's website teaser in the men's navy and brass. */
+.ggmt-root {
+  --ggmt-bg: #efe0c8;
+  --ggmt-ink: #15202c;
+  --ggmt-ink-soft: #5a4a33;
+  --ggmt-white: #ffffff;
+  --ggmt-cream: #fbf6ee;
+  --ggmt-brass: #c69a4a;
+  --ggmt-brass-deep: #8e6424;
+  --ggmt-brass-light: #e2c38a;
+  --ggmt-card: color-mix(in srgb, #fbf6ee 94%, transparent);
+  --ggmt-card-line: color-mix(in srgb, #c69a4a 45%, #ffffff);
+  --ggmt-line: color-mix(in srgb, #8e6424 22%, transparent);
+  --ggmt-glow: radial-gradient(circle at 50% 22%, color-mix(in srgb, #fff8ec 70%, transparent), transparent 46%), radial-gradient(circle at 92% 74%, color-mix(in srgb, #fff8ec 40%, transparent), transparent 30%);
+  --ggmt-title-shadow: .3cqw .3cqw 0 #c69a4a, .6cqw .6cqw 0 #a1762f;
+  --ggmt-card-shadow: 0 1.2cqw 2.8cqw color-mix(in srgb, #2a1a08 22%, transparent);
+  --ggmt-bezel: #15202c;
+  --ggmt-bezel-edge: #3b4a5c;
+  --ggmt-device-shadow: 0 2.4cqw 5cqw color-mix(in srgb, #2a1a08 30%, transparent), 0 .5cqw 1.2cqw color-mix(in srgb, #2a1a08 20%, transparent);
+}
+
+.ggmc-root {
+  --ggmc-paper: #f5eee2;
+  --ggmc-ink: #17150f;
+  --ggmc-brass: #b88a3e;
+  --ggmc-brass-deep: #84602a;
+  --ggmc-glow: radial-gradient(120% 70% at 50% 18%, color-mix(in srgb, #fffaf1 90%, transparent) 0%, color-mix(in srgb, #fffaf1 0%, transparent) 60%), linear-gradient(180deg, #f6efe3 0%, #efe4d1 100%);
+  --ggmc-photo-shadow: 0 2cqw 5cqw color-mix(in srgb, #3a2810 26%, transparent);
+  --ggmc-seal-shadow: 0 1cqw 2.6cqw color-mix(in srgb, #3a2810 28%, transparent);
+}
+
+.ggmp-root {
+  --ggmp-paper: #f5eee2;
+  --ggmp-ink: #17150f;
+  --ggmp-ink-soft: #4a3f30;
+  --ggmp-brass: #b88a3e;
+  --ggmp-brass-deep: #84602a;
+  --ggmp-fade: linear-gradient(180deg, color-mix(in srgb, #f5eee2 80%, transparent) 0%, color-mix(in srgb, #f5eee2 60%, transparent) 22%, color-mix(in srgb, #f5eee2 0%, transparent) 33%, color-mix(in srgb, #f5eee2 0%, transparent) 100%);
+  --ggmp-price-shadow: 0 1.2cqw 3.2cqw color-mix(in srgb, #1a1006 38%, transparent);
+  --ggmh-floor: linear-gradient(180deg, transparent 62%, color-mix(in srgb, #0c0a08 55%, transparent) 76%, color-mix(in srgb, #0c0a08 35%, transparent) 100%);
+  --ggmh-tray-edge: color-mix(in srgb, #b88a3e 60%, transparent);
+  --ggmh-chip-off: 0 0 0 .11cqw color-mix(in srgb, #f5eee2 58%, transparent), 0 0 0 .21cqw color-mix(in srgb, #0c0a08 45%, transparent);
+  --ggmh-chip-on: 0 0 0 .16cqw #f5eee2, 0 0 0 .28cqw color-mix(in srgb, #b88a3e 85%, transparent);
+}
+
+.ggpi-root {
+  --ggpi-night: #0b0709;
+  --ggpi-ink: #fff6f0;
+  --ggpi-ink-soft: #f1d9d4;
+  --ggpi-primary: #e8467c;
+  --ggpi-gold: #f6c96b;
+  --ggpi-photo-top: 0cqw;
+  --ggpi-shade: linear-gradient(180deg, color-mix(in srgb, #0b0709 72%, transparent) 0%, color-mix(in srgb, #0b0709 30%, transparent) 30%, color-mix(in srgb, #0b0709 0%, transparent) 46%, color-mix(in srgb, #0b0709 0%, transparent) 64%, color-mix(in srgb, #0b0709 72%, transparent) 76%, #0b0709 90%);
+  --ggpi-text-shadow: 0 .3cqw 1.8cqw color-mix(in srgb, #000000 80%, transparent);
+  --ggpi-badge-glow: 0 0 6cqw color-mix(in srgb, #f6c96b 38%, transparent), 0 0 0 .5cqw color-mix(in srgb, #f6c96b 85%, transparent);
+}
+/* GGS Feed slide 29 (3:4): hair treatment self-care palette. */
+.gghb-root {
+  --gghb-ink: #3d0b2a;
+  --gghb-ink-soft: #6e2f50;
+  --gghb-primary: #a8124f;
+  --gghb-backdrop: #f6dde4;
+  --gghb-shade: radial-gradient(48cqw 22cqw at 78% 8%, color-mix(in srgb, #fdf1f4 88%, transparent) 0%, color-mix(in srgb, #fdf1f4 0%, transparent) 100%), linear-gradient(90deg, color-mix(in srgb, #fdf1f4 82%, transparent) 0%, color-mix(in srgb, #fdf1f4 55%, transparent) 38%, color-mix(in srgb, #fdf1f4 0%, transparent) 62%);
+  --gghb-people-shadow: drop-shadow(-1.2cqw 1.2cqw 3cqw color-mix(in srgb, #5a0f36 28%, transparent));
+  --gghb-text-glow: 0 0 1.6cqw color-mix(in srgb, #fdf1f4 85%, transparent);
+}
+/* GGS Feed slide 28 (3:4): pedicure before/after palette. */
+.ggpd-root {
+  --ggpd-ink: #3d0b2a;
+  --ggpd-ink-soft: #7a3a5c;
+  --ggpd-paper: #fadee8;
+  --ggpd-primary: #c2185b;
+  --ggpd-before: #6e5a52;
+  --ggpd-on-primary: #ffffff;
+  --ggpd-on-primary-soft: color-mix(in srgb, #ffffff 85%, transparent);
+  --ggpd-card: #ffffff;
+  --ggpd-shadow: 0 1.6cqw 4.4cqw color-mix(in srgb, #5a0f36 28%, transparent);
+  --ggpd-label-shadow: 0 .6cqw 1.8cqw color-mix(in srgb, #5a0f36 18%, transparent);
+}
+/* GGS A4 printed price list: colours sampled from the owner's Canva print file. */
+.ggpr-root {
+  --ggpr-page: #f6b8cd;
+  --ggpr-text: #ffffff;
+  --ggpr-label: color-mix(in srgb, #ffffff 88%, #f48fb3);
+  --ggpr-rule: color-mix(in srgb, #ffffff 70%, transparent);
+  --ggpr-accent: #b03060;
+  --ggpr-ornament: #8f2149;
+  --ggpr-desk: #2a1520;
+  --ggpr-desk-text: #fbe3ec;
+  --ggpr-desk-muted: color-mix(in srgb, #fbe3ec 65%, transparent);
+  --ggpr-button: #ec4f85;
+  --ggpr-button-text: #ffffff;
+  --ggpr-shadow: 0 18px 50px color-mix(in srgb, #000000 45%, transparent);
+}
+/* GGS Feed slide 27 (3:4): Hari Pahlawan promo palette (cream to match the painted still life). */
+.ggph-root {
+  --ggph-ink: #3a0d1c;
+  --ggph-ink-soft: #6e3a44;
+  --ggph-paper: #f0e1cc;
+  --ggph-primary: #b3122f;
+  --ggph-line: color-mix(in srgb, #3a0d1c 18%, transparent);
+  --ggph-shadow: color-mix(in srgb, #3a0d1c 45%, transparent);
+  --ggph-flag: linear-gradient(180deg, #d71920 0 50%, #ffffff 50% 100%);
+  --ggph-glow: radial-gradient(ellipse 70% 50% at 20% 45%, color-mix(in srgb, #fbf3e8 70%, transparent) 0%, transparent 70%);
+}
+/* GGS Feed slide 21 (3:4 video): nail art card deck palette. */
+.ggn-root {
+  --ggn-ink: #3d0b2a;
+  --ggn-ink-soft: #7a3a5c;
+  --ggn-accent: #c2457f;
+  --ggn-paper: #fff5fa;
+  --ggn-card: #ffffff;
+  --ggn-bg: linear-gradient(180deg, #fff7fb 0%, #fbe3ee 55%, #f5cfe0 100%);
+  --ggn-glow: radial-gradient(circle at 50% 66%, color-mix(in srgb, #ffffff 85%, transparent) 0%, transparent 46%);
+  --ggn-card-shadow: 0 2.4cqw 6cqw color-mix(in srgb, #7a1f4f 26%, transparent), 0 .4cqw 1.2cqw color-mix(in srgb, #7a1f4f 14%, transparent);
+  --ggn-sheen: linear-gradient(105deg, transparent 30%, color-mix(in srgb, #ffffff 55%, transparent) 50%, transparent 70%);
+}
+/* GGS Cowok slide 2: customer service palette (charcoal + barber gold). */
+.ggmx-root {
+  --ggmx-ink: #161716;
+  --ggmx-ink-soft: #53574f;
+  --ggmx-paper: #f0f1ed;
+  --ggmx-gold: #947126;
+  --ggmx-gold-light: #e4bd61;
+  --ggmx-card: color-mix(in srgb, #ffffff 94%, transparent);
+  --ggmx-card-shadow: 0 1.2cqw 3.4cqw color-mix(in srgb, #252c22 24%, transparent);
+  --ggmx-shade: linear-gradient(180deg, color-mix(in srgb, #f0f1ed 92%, transparent) 0%, color-mix(in srgb, #f0f1ed 92%, transparent) 36%, color-mix(in srgb, #f0f1ed 60%, transparent) 50%, transparent 64%);
+}
+/* GGS Cowok slide 8: POV sticker palette (charcoal + barber gold on white card). */
+.ggmv-root {
+  --ggmv-ink: #161716;
+  --ggmv-paper: #efe7d6;
+  --ggmv-gold: #947126;
+  --ggmv-gold-light: #e4bd61;
+  --ggmv-card: #ffffff;
+  --ggmv-card-shadow: 0 1.4cqw 3.6cqw color-mix(in srgb, #1d1a12 34%, transparent);
+  --ggmv-arrow: #ffffff;
+  --ggmv-arrow-shadow: drop-shadow(0 .4cqw .8cqw color-mix(in srgb, #1d1a12 55%, transparent));
+  --ggmv-wash: radial-gradient(60% 22% at 14% 6%, color-mix(in srgb, #f3ead8 70%, transparent) 0%, transparent 100%), radial-gradient(40% 16% at 88% 7%, color-mix(in srgb, #f3ead8 60%, transparent) 0%, transparent 100%), linear-gradient(0deg, color-mix(in srgb, #1d1a12 32%, transparent) 0%, transparent 16%);
+}
+/* GGS Cowok slide 9: Give Away Day 5 palette (barber gold seal, cream headline on a dark lower fade). */
+.ggmg-root {
+  --ggmg-ink: #161716;
+  --ggmg-paper: #2a211b;
+  --ggmg-cream: #fbf3e2;
+  --ggmg-gold: #e4bd61;
+  --ggmg-gold-deep: #8a6420;
+  --ggmg-seal: radial-gradient(circle at 34% 28%, #fbe3a2 0%, #e4bd61 45%, #b8892f 100%);
+  --ggmg-seal-shadow: 0 1.2cqw 3cqw color-mix(in srgb, #0d0a06 55%, transparent);
+  --ggmg-title-shadow: 0 .6cqw 2.4cqw color-mix(in srgb, #0d0a06 70%, transparent);
+  --ggmg-wash: radial-gradient(58% 22% at 14% 6%, color-mix(in srgb, #f3ead8 82%, transparent) 0%, transparent 100%), radial-gradient(40% 16% at 88% 7%, color-mix(in srgb, #f3ead8 55%, transparent) 0%, transparent 100%), linear-gradient(0deg, color-mix(in srgb, #0d0a06 88%, transparent) 0%, color-mix(in srgb, #0d0a06 62%, transparent) 26%, transparent 46%);
+}
+/* Garut Beans feed: palette taken from the Garut Beans logo (dark roast, rust, honey orange, cream). */
+.garut-beans-tab { --gbt-tab-ink: #ffffff; --gbt-tab-active: #cf843b; --gbt-ink: #3b1a0e; }
+.gbf-root {
+  --gbf-ink: #3b1a0e;
+  --gbf-ink-soft: #5b3522;
+  --gbf-muted: #8a5a3c;
+  --gbf-brown: #652d19;
+  --gbf-rust: #ae4826;
+  --gbf-orange: #cf843b;
+  --gbf-orange-deep: #b8621f;
+  --gbf-gold: #f2c477;
+  --gbf-paper: #fbf5ea;
+  --gbf-card-edge: #fffaf1;
+  --gbf-paper-wash: radial-gradient(90% 46% at 50% 8%, #fffaf1 0%, #f7ecdb 62%, #f1e1c8 100%);
+  --gbf-mountain-mask: linear-gradient(180deg, transparent 0%, #000 24%, #000 58%, transparent 96%);
+  --gbf-vignette: radial-gradient(120% 80% at 50% 40%, transparent 60%, color-mix(in srgb, #652d19 14%, transparent) 100%);
+  --gbf-logo-shadow: drop-shadow(0 1cqw 1.6cqw color-mix(in srgb, #652d19 28%, transparent));
+  --gbf-headline-glow: 0 0 2.4cqw #fbf5ea, 0 0 1cqw #fbf5ea, 0 0 .4cqw #fbf5ea;
+  --gbf-copy-wash: radial-gradient(56% 50% at 50% 54%, color-mix(in srgb, #fbf5ea 78%, transparent) 0%, color-mix(in srgb, #fbf5ea 40%, transparent) 60%, transparent 100%);
+  --gbf-card-shadow: 0 1.4cqw 3.2cqw color-mix(in srgb, #3b1a0e 30%, transparent);
+  --gbf-band: linear-gradient(180deg, #652d19 0%, #4f2213 100%);
+  --gbf-band-ridge: #652d19;
+  --gbf-rule: linear-gradient(90deg, #ae4826 0%, #cf843b 50%, #f2c477 100%);
+  --gbf-pill-bg: color-mix(in srgb, #fbf5ea 10%, transparent);
+  --gbf-pill-edge: color-mix(in srgb, #f2c477 60%, transparent);
+}
+/* Nempo Feed slides 35–36 (3:4 video): Kala Muda recruitment palette. */
+.ggs-men-tab { --ggm-tab-ink: #ffffff; --ggm-tab-active: #e4bd61; --ggm-ink: #161716; }
+.ggn-root.ggn-men {
+  --ggn-ink: #161716;
+  --ggn-ink-soft: #53574f;
+  --ggn-accent: #947126;
+  --ggn-paper: #e9eae6;
+  --ggn-card: #ffffff;
+  --ggn-bg: #f0f1ed;
+  --ggn-card-shadow: 0 2.4cqw 6cqw color-mix(in srgb, #252c22 22%, transparent), 0 .4cqw 1.2cqw color-mix(in srgb, #252c22 12%, transparent);
+}
+.kmr-root {
+  --kmr-ink: #062f4d;
+  --kmr-accent: #ffdd00;
+  --kmr-accent-soft: #ffe97a;
+  --kmr-accent-deep: #0b6fb8;
+  --kmr-paper: #e8f4fd;
+  --kmr-card: #ffffff;
+  --kmr-bg: linear-gradient(160deg, #12a8f8 0%, #058fe7 42%, #006daf 78%, #065a8c 100%);
+  --kmr-glow: radial-gradient(circle at 50% 64%, color-mix(in srgb, #ffffff 22%, transparent) 0%, transparent 48%);
+  --kmr-card-shadow: 0 2.4cqw 6cqw color-mix(in srgb, #022038 40%, transparent), 0 .4cqw 1.2cqw color-mix(in srgb, #022038 24%, transparent);
+  --kmr-sheen: linear-gradient(105deg, transparent 30%, color-mix(in srgb, #ffffff 55%, transparent) 50%, transparent 70%);
+}
+.ncal-root {
+  --ncal-paper: oklch(0.985 0.008 150);
+  --ncal-ink: oklch(0.25 0.025 165);
+  --ncal-green: oklch(0.38 0.075 168);
+  --ncal-green-lift: oklch(0.46 0.08 168);
+  --ncal-deep: oklch(0.22 0.05 168);
+  --ncal-gold: oklch(0.86 0.11 92);
+  --ncal-panel: color-mix(in srgb, #ffffff 7%, transparent);
+  --ncal-hair: color-mix(in srgb, #ffffff 18%, transparent);
+  --ncal-stage: #12462a;
+  --ncal-outline: #0a2416;
+  --ncal-sun: #ffdd00;
+  --ncal-red: oklch(0.57 0.19 28);
+  --ncal-yellow: oklch(0.91 0.16 94);
+  --ncal-leave: oklch(0.89 0.075 160);
+  --ncal-line: oklch(0.87 0.017 160);
+  --ncal-cover-line: oklch(0.55 0.055 168);
+  --ncal-cover-soft: oklch(0.90 0.03 160);
+}
+/* Nempo Feed slide 35: designed backdrop + Nempo header/footer. */
+.kmt-root {
+  --kmt-bg: radial-gradient(circle at 50% 58%, #1a7fd6 0%, #0b4f93 42%, #062f4d 100%);
+  --kmt-grid: linear-gradient(color-mix(in srgb, #ffffff 7%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, #ffffff 7%, transparent) 1px, transparent 1px);
+  --kmt-line: color-mix(in srgb, #ffffff 14%, transparent);
+  --kmt-line-strong: color-mix(in srgb, #ffffff 28%, transparent);
+  --kmt-band: linear-gradient(90deg, transparent 0%, color-mix(in srgb, #ffdd00 22%, transparent) 30%, color-mix(in srgb, #ffdd00 34%, transparent) 50%, color-mix(in srgb, #ffdd00 22%, transparent) 70%, transparent 100%);
+  --kmt-dots: radial-gradient(circle, color-mix(in srgb, #ffdd00 70%, transparent) 22%, transparent 26%);
+  --kmt-text: #ffffff;
+  --kmt-gold: #f2d1a2;
+  --kmt-logo-bg: color-mix(in srgb, #ffffff 95%, transparent);
+  --kmt-logo-shadow: 0 1.4cqw 3.2cqw color-mix(in srgb, #000000 20%, transparent);
+  --kmt-pill: color-mix(in srgb, #062f4d 30%, transparent);
+  --kmt-pill-strong: color-mix(in srgb, #062f4d 80%, transparent);
+}
+/* NEMPO slide 46: natural cafe photography and restrained concert typography. */
+.nbr-root {
+  --nbr-night: #162d26;
+  --nbr-cream: #f7f5ed;
+  --nbr-accent: #d9ef8b;
+  --nbr-ink: #162d26;
+  --nbr-ink-soft: #506158;
+  --nbr-perf: #a0b0a5;
+  --nbr-text-shadow: 0 .3cqw 1.8cqw color-mix(in srgb, #0b1a15 75%, transparent);
+  --nbr-shade: linear-gradient(180deg, color-mix(in srgb, #0b1a15 70%, transparent) 0%, color-mix(in srgb, #0b1a15 35%, transparent) 16%, transparent 27%, transparent 66%, color-mix(in srgb, #0b1a15 55%, transparent) 80%, color-mix(in srgb, #0b1a15 80%, transparent) 100%);
+}
+.nbd-root {
+  --nbd-night: #162d26;
+  --nbd-cream: #f7f5ed;
+  --nbd-soft: #d4dfd7;
+  --nbd-accent: #d9ef8b;
+  --nbd-ink: #162d26;
+  --nbd-ink-soft: #506158;
+  --nbd-perf: #a0b0a5;
+  --nbd-shade: linear-gradient(180deg, #162d26 0%, #162d26 40%, color-mix(in srgb, #162d26 95%, transparent) 51%, color-mix(in srgb, #162d26 15%, transparent) 74%, color-mix(in srgb, #162d26 40%, transparent) 100%);
+}
+/* Nempo Feed slide 53: after-event "Hatur Nuhun!" on the event stage frame, transparent PNG (shares the nsd-/nar- tokens). */
+.nte-root {
+  --nte-pink: #ff6fc8;
+  --nte-check-a: #2a2633;
+  --nte-check-b: #3a3545;
+  --nte-headline-extrude: 0 .35cqw 0 #0a1a66, 0 .7cqw 0 #0a1a66, 0 1.05cqw 0 #0a1a66, 0 1.4cqw 0 #071250, 0 2.2cqw 2.6cqw color-mix(in srgb, #04140a 60%, transparent);
+  --nte-soft-shadow: 0 .4cqw 1.2cqw color-mix(in srgb, #07124e 80%, transparent);
+}
+/* Nempo Feed slide 54: "Malam Minggu" engagement post in the basic NEMPO blue + yellow look (slide 45). */
+.nmm-root {
+  --nmm-bg: radial-gradient(circle at 76% 30%, #1a7fd6 0%, #0b4f93 45%, #062f4d 100%);
+  --nmm-glow: radial-gradient(circle, color-mix(in srgb, #ffdd00 24%, transparent) 0%, color-mix(in srgb, #5fb4ff 18%, transparent) 38%, transparent 68%);
+  --nmm-yellow: #ffdd00;
+  --nmm-navy: #062f4d;
+  --nmm-navy-soft: color-mix(in srgb, #062f4d 62%, transparent);
+  --nmm-soft: color-mix(in srgb, #ffffff 80%, transparent);
+  --nmm-card: #ffffff;
+  --nmm-card-shadow: 0 2.4cqw 6cqw color-mix(in srgb, #021a2e 45%, transparent);
+  --nmm-icon-shadow: 0 .6cqw 1.4cqw color-mix(in srgb, #062f4d 30%, transparent);
+  --nmm-text-shadow: 0 .5cqw 2cqw color-mix(in srgb, #021a2e 40%, transparent);
+  --nmm-moon: linear-gradient(160deg, #fff6c2 0%, #ffe45c 55%, #ffd000 100%);
+  --nmm-moon-halo: drop-shadow(0 0 1.6cqw color-mix(in srgb, #ffe45c 70%, transparent)) drop-shadow(0 0 5cqw color-mix(in srgb, #ffdd00 40%, transparent));
+  --nmm-star: #fff6c2;
+  --nmm-tile-yellow: linear-gradient(150deg, #ffe94d 0%, #ffd000 100%);
+  --nmm-tile-white: linear-gradient(150deg, #ffffff 0%, #e8f2ff 100%);
+  --nmm-tile-blue: linear-gradient(150deg, #8fd0ff 0%, #4fa8f5 100%);
+  --nmm-tile-shine: color-mix(in srgb, #ffffff 30%, transparent);
+}
+/* Nempo Feed slide 79: "Tahun Baruan" neon night poster after the owner's Happy New Year reference. */
+.ntb-root {
+  --ntb-night: #120a3a;
+  --ntb-glass: color-mix(in srgb, #120a3a 62%, transparent);
+  --ntb-white: #ffffff;
+  --ntb-pink: #ff5fc4;
+  --ntb-yellow: #ffe14d;
+  --ntb-cyan: #4de3ff;
+  --ntb-violet: #b98bff;
+  --ntb-moon-ink: #5a2a12;
+}
+/* Nempo Feed slide 64: Hari Guru Nasional poster after the owner's red reference — deep red grunge wall, distressed white type. */
+.nhg-root {
+  --nhg-red-deep: #4a0608;
+  --nhg-paper: #f5efe6;
+  --nhg-cream: color-mix(in srgb, #f5efe6 92%, transparent);
+  --nhg-gold: #f2d1a2;
+  --nhg-shade: linear-gradient(180deg, color-mix(in srgb, #2a0203 55%, transparent) 0%, transparent 22%, transparent 62%, color-mix(in srgb, #2a0203 62%, transparent) 100%);
+  --nhg-text-shadow: 0 .4cqw 1.6cqw color-mix(in srgb, #1a0102 60%, transparent);
+  --nhg-title-shadow: .6cqw .8cqw 0 color-mix(in srgb, #1a0102 55%, transparent), 0 1.6cqw 3cqw color-mix(in srgb, #1a0102 45%, transparent);
+  --nhg-art-shadow: drop-shadow(-1.2cqw 2cqw 2.4cqw color-mix(in srgb, #1a0102 55%, transparent));
+  --nhg-grunge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.4' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 4.0 -0.6'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+/* Nempo Feed slides 55–56: collab call for cafes & tourist spots, basic NEMPO blue + yellow (slide 45). */
+.nko-root {
+  --nko-bg: radial-gradient(circle at 74% 30%, #1a7fd6 0%, #0b4f93 45%, #062f4d 100%);
+  --nko-glow: radial-gradient(circle, color-mix(in srgb, #ffdd00 26%, transparent) 0%, color-mix(in srgb, #5fb4ff 18%, transparent) 38%, transparent 68%);
+  --nko-yellow: #ffdd00;
+  --nko-navy: #062f4d;
+  --nko-navy-soft: color-mix(in srgb, #062f4d 62%, transparent);
+  --nko-soft: color-mix(in srgb, #ffffff 80%, transparent);
+  --nko-card: #ffffff;
+  --nko-card-shadow: 0 2.4cqw 6cqw color-mix(in srgb, #021a2e 45%, transparent);
+  --nko-icon-shadow: 0 .6cqw 1.4cqw color-mix(in srgb, #062f4d 30%, transparent);
+  --nko-glass: color-mix(in srgb, #062f4d 48%, transparent);
+  --nko-text-shadow: 0 .5cqw 2cqw color-mix(in srgb, #021a2e 40%, transparent);
+  --nko-wa: #25d366;
+  --nko-ig: linear-gradient(135deg, #f9a43b 0%, #e1306c 50%, #8a3ab9 100%);
+  --nko-tt: #111111;
+  --nko-tile-yellow: linear-gradient(150deg, #ffe94d 0%, #ffd000 100%);
+  --nko-tile-white: linear-gradient(150deg, #ffffff 0%, #e8f2ff 100%);
+  --nko-tile-blue: linear-gradient(150deg, #8fd0ff 0%, #4fa8f5 100%);
+  --nko-tile-shine: color-mix(in srgb, #ffffff 30%, transparent);
+}
+/* Nempo Feed slide 56: movie one-sheet collab poster over a night stage scene (gold title, billing block). */
+.nkp-root {
+  --nkp-sky: linear-gradient(180deg, #0a7fe8 0%, #1b98fb 22%, #2aa6fd 30%);
+  --nkp-white: #ffffff;
+  --nkp-navy: #15386f;
+  --nkp-blue-deep: #1453b8;
+  --nkp-sun: #ffd23f;
+  --nkp-sun-deep: #e8901c;
+  --nkp-pink: #ff7fb4;
+  --nkp-mint: #5fe0b0;
+  --nkp-lilac: #b79cff;
+  --nkp-card: color-mix(in srgb, #ffffff 92%, transparent);
+  --nkp-pop: 0 .7cqw 0 #1453b8;
+  --nkp-text-pop: 0 .3cqw 0 #1453b8, 0 .6cqw 1.4cqw color-mix(in srgb, #0b2f74 45%, transparent);
+}
+/* Nempo Feed slide 57: Car Free Day poster in slide 56's bright playful palette. */
+.ncfd-root {
+  --ncfd-sky: linear-gradient(180deg, #0a7fe8 0%, #1b98fb 22%, #2aa6fd 30%);
+  --ncfd-sky-tint: linear-gradient(180deg, color-mix(in srgb, #0a62cc 82%, transparent) 0%, color-mix(in srgb, #0f7ae6 62%, transparent) 50%, transparent 100%);
+  --ncfd-title-pop: drop-shadow(0 .55cqw 0 #1453b8) drop-shadow(0 0 1.6cqw color-mix(in srgb, #0b3f9a 60%, transparent));
+  --ncfd-white: #ffffff;
+  --ncfd-navy: #15386f;
+  --ncfd-sun: #ffd23f;
+  --ncfd-sun-deep: #e8901c;
+  --ncfd-pink: #ff7fb4;
+  --ncfd-pink-deep: #e2457f;
+  --ncfd-mint: #5fe0b0;
+  --ncfd-lilac: #b79cff;
+  --ncfd-card: color-mix(in srgb, #ffffff 92%, transparent);
+  --ncfd-pop: 0 .7cqw 0 #1453b8;
+  --ncfd-text-pop: 0 .3cqw 0 #1453b8, 0 .6cqw 1.4cqw color-mix(in srgb, #0b2f74 45%, transparent);
+}
+/* Nempo Feed slides 59–62: Momen Digital series in slide 57's bright poster look, with the Year Book web palette. */
+.nmd-root {
+  --nmd-sky: linear-gradient(180deg, #0a7fe8 0%, #1b98fb 22%, #2aa6fd 30%);
+  --nmd-sky-tint: linear-gradient(180deg, color-mix(in srgb, #0a62cc 82%, transparent) 0%, color-mix(in srgb, #0f7ae6 62%, transparent) 50%, transparent 100%);
+  --nmd-title-pop: drop-shadow(0 .55cqw 0 #1453b8) drop-shadow(0 0 1.6cqw color-mix(in srgb, #0b3f9a 60%, transparent));
+  --nmd-white: #ffffff;
+  --nmd-navy: #15386f;
+  --nmd-blue-deep: #1453b8;
+  --nmd-sun: #ffd23f;
+  --nmd-sun-deep: #e8901c;
+  --nmd-pink: #ff7fb4;
+  --nmd-pink-deep: #e2457f;
+  --nmd-mint: #5fe0b0;
+  --nmd-lilac: #b79cff;
+  --nmd-card-glass: color-mix(in srgb, #ffffff 93%, transparent);
+  --nmd-pop: 0 .7cqw 0 #1453b8;
+  --nmd-text-pop: 0 .3cqw 0 #1453b8, 0 .6cqw 1.4cqw color-mix(in srgb, #0b2f74 45%, transparent);
+  --nmd-device: #1b2240;
+  --nmd-device-edge: #39436e;
+  --nmd-device-shadow: 0 1cqw 0 #1453b8, 0 2.4cqw 4cqw color-mix(in srgb, #0b2f74 50%, transparent);
+  /* Year Book web palette (github.com/nempocreative/nempo-web-20) */
+  --nmd-paper: #f4f6ff;
+  --nmd-card: #ffffff;
+  --nmd-ink: #141c3f;
+  --nmd-ink-soft: #565f88;
+  --nmd-line: #dbe1f6;
+  --nmd-accent: #2b3fd8;
+  --nmd-gold: #f2a007;
+  --nmd-cream: #fff6dc;
+  --nmd-cover: radial-gradient(ellipse at 50% 0%, #2a3a7a 0%, #141c3f 70%);
+  --nmd-note-yellow: #fff1a8;
+  --nmd-note-pink: #ffd6e7;
+  --nmd-note-mint: #c9f5e4;
+  --nmd-note-lilac: #e3d8ff;
+}
+/* Nempo Feed slide 58: informative Car Free Day poster with real news photos — same palette as slide 57. */
+.nci-root {
+  --nci-sky: linear-gradient(180deg, #0a7fe8 0%, #1b98fb 22%, #2aa6fd 30%);
+  --nci-sky-tint: linear-gradient(180deg, color-mix(in srgb, #0a62cc 82%, transparent) 0%, color-mix(in srgb, #0f7ae6 62%, transparent) 50%, transparent 100%);
+  --nci-title-pop: 0 .55cqw 0 #1453b8, 0 0 1.6cqw color-mix(in srgb, #0b3f9a 60%, transparent);
+  --nci-white: #ffffff;
+  --nci-navy: #15386f;
+  --nci-sun: #ffd23f;
+  --nci-sun-deep: #e8901c;
+  --nci-pink: #ff7fb4;
+  --nci-pink-deep: #e2457f;
+  --nci-mint: #5fe0b0;
+  --nci-lilac: #b79cff;
+  --nci-tape: color-mix(in srgb, #fff3b0 80%, transparent);
+  --nci-sun-glow: radial-gradient(circle, color-mix(in srgb, #ffe27a 55%, transparent) 0%, transparent 65%);
+  --nci-card: color-mix(in srgb, #ffffff 92%, transparent);
+  --nci-pop: 0 .7cqw 0 #1453b8;
+  --nci-text-pop: 0 .3cqw 0 #1453b8, 0 .6cqw 1.4cqw color-mix(in srgb, #0b2f74 45%, transparent);
+}
+/* Nempo Feed slide 48: 3:4 sawer clip — same natural palette as slides 46 and 47. */
+.nbf-root {
+  --nbf-night: #162d26;
+  --nbf-cream: #f7f5ed;
+  --nbf-soft: #d4dfd7;
+  --nbf-accent: #d9ef8b;
+  --nbf-ink: #162d26;
+  --nbf-ink-soft: #506158;
+  --nbf-perf: #a0b0a5;
+  --nbf-text-shadow: 0 .3cqw 1.8cqw color-mix(in srgb, #0b1a15 75%, transparent);
+  --nbf-shade: linear-gradient(180deg, color-mix(in srgb, #0b1a15 70%, transparent) 0%, color-mix(in srgb, #0b1a15 35%, transparent) 16%, transparent 27%, transparent 66%, color-mix(in srgb, #0b1a15 55%, transparent) 80%, color-mix(in srgb, #0b1a15 80%, transparent) 100%);
+}
+/* Nempo Feed slide 50: slide-31-style poster, Saduli Ragap dancers × DJ Dityar. */
+.nsd-root, .nar-root {
+  --nsd-stage: #0e3a1c;
+  --nsd-white: #ffffff;
+  --nsd-cream: #fff7e3;
+  --nsd-yellow: #ffe03a;
+  --nsd-blue: #1335b8;
+  --nsd-gold: #f2b100;
+  --nsd-red: #8f1408;
+  --nsd-pink: #d23f86;
+  --nsd-ink-dark: #1a0b05;
+  --nsd-beams: conic-gradient(from 160deg at 6% -4%, transparent 0deg, color-mix(in srgb, #ffd54d 26%, transparent) 6deg, transparent 12deg, transparent 22deg, color-mix(in srgb, #c06bff 22%, transparent) 27deg, transparent 33deg, transparent 360deg), conic-gradient(from 168deg at 94% -4%, transparent 0deg, color-mix(in srgb, #c06bff 22%, transparent) 6deg, transparent 12deg, transparent 20deg, color-mix(in srgb, #ffd54d 24%, transparent) 25deg, transparent 31deg, transparent 360deg);
+  --nsd-glow: radial-gradient(ellipse 50% 52% at 50% 46%, color-mix(in srgb, #ffd68c 58%, transparent), color-mix(in srgb, #ffa046 20%, transparent) 56%, transparent 76%);
+  --nsd-photo-filter: saturate(1.06) contrast(1.04) drop-shadow(0 0 .25cqw color-mix(in srgb, #ffc878 90%, transparent)) drop-shadow(0 0 1.6cqw color-mix(in srgb, #ffaa50 45%, transparent)) drop-shadow(0 1.4cqw 1.8cqw color-mix(in srgb, #1e0500 45%, transparent));
+  --nsd-dj-filter: contrast(1.03);
+  --nsd-title-shadow: 0 .9cqw 0 #0a1a66, 0 1.6cqw 2.4cqw color-mix(in srgb, #1e0500 55%, transparent);
+  --nsd-pill-shadow: 0 .6cqw 1.6cqw color-mix(in srgb, #1e0500 40%, transparent);
+  --nsd-banner-shadow: 0 0 0 .5cqw #8f1408, 0 1.4cqw 3cqw color-mix(in srgb, #1e0500 50%, transparent);
+  --nsd-title-drop: drop-shadow(0 1.2cqw 1.6cqw color-mix(in srgb, #04140a 55%, transparent));
+  --nsd-ribbon-drop: drop-shadow(0 .7cqw 1cqw color-mix(in srgb, #04140a 55%, transparent));
+  --nsd-gold-edge: linear-gradient(180deg, #fff3a6 0%, #ffd23a 40%, #d98e00 100%);
+  --nsd-blue-fill: linear-gradient(180deg, #3d6bff 0%, #1335b8 55%, #0a1f7a 100%);
+  --nsd-red-fill: linear-gradient(180deg, #d8321c 0%, #a5170a 55%, #6e0d04 100%);
+  --nsd-pink-fill: linear-gradient(180deg, #ff6fb0 0%, #d23f86 55%, #9c1f5c 100%);
+  --nsd-yellow-fill: linear-gradient(180deg, #fff59a 0%, #ffe03a 50%, #f2b100 100%);
+  --nsd-shine: linear-gradient(180deg, color-mix(in srgb, #ffffff 45%, transparent) 0%, transparent 100%);
+  --nsd-card-fill: linear-gradient(180deg, #fffdf4 0%, #fff3d2 100%);
+  --nsd-date-fill: linear-gradient(180deg, #c42410 0%, #8f1408 60%, #5c0b03 100%);
+  --nsd-dash: color-mix(in srgb, #c98a00 70%, transparent);
+  --nsd-violet-fill: linear-gradient(180deg, #8a4dff 0%, #5a1fd1 55%, #34107f 100%);
+  --nsd-pink-ink: #7a1446;
+  --nsd-violet-ink: #22085a;
+  --nsd-tag-shadow: 0 1cqw 1.8cqw color-mix(in srgb, #04140a 55%, transparent);
+}
+/* Nempo Feed slide 45: layanan pelanggan (NEMPO blue + yellow). */
+.ncs-root {
+  --ncs-bg: radial-gradient(circle at 74% 30%, #1a7fd6 0%, #0b4f93 45%, #062f4d 100%);
+  --ncs-glow: radial-gradient(circle, color-mix(in srgb, #ffdd00 26%, transparent) 0%, color-mix(in srgb, #5fb4ff 18%, transparent) 38%, transparent 68%);
+  --ncs-yellow: #ffdd00;
+  --ncs-navy: #062f4d;
+  --ncs-navy-soft: color-mix(in srgb, #062f4d 62%, transparent);
+  --ncs-soft: color-mix(in srgb, #ffffff 80%, transparent);
+  --ncs-card: #ffffff;
+  --ncs-card-shadow: 0 2.4cqw 6cqw color-mix(in srgb, #021a2e 45%, transparent);
+  --ncs-glass: color-mix(in srgb, #062f4d 48%, transparent);
+  --ncs-chip: color-mix(in srgb, #ffffff 16%, transparent);
+  --ncs-text-shadow: 0 .5cqw 2cqw color-mix(in srgb, #021a2e 40%, transparent);
+  --ncs-wa: #25d366;
+  --ncs-ig: linear-gradient(135deg, #f9a43b 0%, #e1306c 50%, #8a3ab9 100%);
+  --ncs-tt: #111111;
+  --ncs-tile-eo: linear-gradient(150deg, #ffe94d 0%, #ffd000 100%);
+  --ncs-tile-wo: linear-gradient(150deg, #ffffff 0%, #e8f2ff 100%);
+  --ncs-tile-creative: linear-gradient(150deg, #8fd0ff 0%, #4fa8f5 100%);
+  --ncs-tile-shine: color-mix(in srgb, #ffffff 30%, transparent);
+}
+/* Nempo Feed slide 44: Hari Pahlawan (crimson dawn + gold). */
+.nphl-root {
+  --nphl-night: #140406;
+  --nphl-gold: #ffd36a;
+  --nphl-gold-soft: #f6dca4;
+  --nphl-cream: #fff3dd;
+  --nphl-drop: color-mix(in srgb, #1a0204 75%, transparent);
+  --nphl-text-shadow: 0 .4cqw 1.6cqw color-mix(in srgb, #1a0204 85%, transparent), 0 0 .5cqw color-mix(in srgb, #1a0204 60%, transparent);
+  --nphl-flag-red: #d7262e;
+  --nphl-flag-white: #fff7ec;
+  --nphl-shade: linear-gradient(180deg, color-mix(in srgb, #140406 78%, transparent) 0%, color-mix(in srgb, #140406 35%, transparent) 30%, transparent 45%, transparent 62%, color-mix(in srgb, #140406 55%, transparent) 76%, color-mix(in srgb, #140406 92%, transparent) 100%);
+  --nphl-sun-glow: radial-gradient(circle, color-mix(in srgb, #ffc65a 45%, transparent) 0%, color-mix(in srgb, #ff7a2a 18%, transparent) 40%, transparent 70%);
+  --nphl-ember: #ffc768;
+  --nphl-ember-glow: color-mix(in srgb, #ff8a2a 70%, transparent);
+  --nphl-chip: color-mix(in srgb, #8e0f16 62%, transparent);
+  --nphl-chip-line: color-mix(in srgb, #ffd36a 55%, transparent);
+  --kmt-text: #ffffff;
+  --kmt-gold: #ffd36a;
+  --kmt-line-strong: color-mix(in srgb, #ffffff 28%, transparent);
+  --kmt-logo-bg: color-mix(in srgb, #ffffff 95%, transparent);
+  --kmt-logo-shadow: 0 1.4cqw 3.2cqw color-mix(in srgb, #000000 30%, transparent);
+  --kmt-pill: color-mix(in srgb, #1a0507 45%, transparent);
+  --kmt-pill-strong: color-mix(in srgb, #1a0507 78%, transparent);
+}
+/* Nempo Feed slides 38–43: editorial division posters. */
+.kmd-root {
+  --kmd-bg: #04233b;
+  --kmd-glow: radial-gradient(ellipse 70% 45% at 85% 22%, color-mix(in srgb, #1a7fd6 38%, transparent) 0%, transparent 70%), radial-gradient(ellipse 60% 40% at 0% 100%, color-mix(in srgb, #0b4f93 45%, transparent) 0%, transparent 70%);
+  --kmd-scrim: linear-gradient(90deg, color-mix(in srgb, #04233b 40%, transparent) 0%, color-mix(in srgb, #04233b 15%, transparent) 55%, transparent 100%);
+  --kmd-chalk: color-mix(in srgb, #fdf3d8 72%, transparent);
+  --kmd-text: #ffffff;
+  --kmd-muted: color-mix(in srgb, #ffffff 68%, transparent);
+  --kmd-faint: color-mix(in srgb, #ffffff 16%, transparent);
+  --kmd-accent: #ffdd00;
+  --kmd-ink: #04233b;
+  --kmd-photo-shade: linear-gradient(180deg, transparent 55%, color-mix(in srgb, #04233b 85%, transparent) 100%);
+  --kmd-photo-shadow: 0 3cqw 8cqw color-mix(in srgb, #000000 40%, transparent);
+}
+/* GGS Story cover (reels 9:16): brand palette for the cover slide. */
+.ggc-root {
+  --ggc-ink: #3d0b2a;
+  --ggc-light: #fff5fa;
+  --ggc-accent: #ffc9df;
+  --ggc-top-shade: linear-gradient(180deg, color-mix(in srgb, var(--ggc-ink) 62%, transparent) 0%, transparent 16%);
+  --ggc-bottom-shade: linear-gradient(180deg, transparent 66%, color-mix(in srgb, var(--ggc-ink) 66%, transparent) 78%, color-mix(in srgb, var(--ggc-ink) 88%, transparent) 100%);
+  --ggc-centered-shade: linear-gradient(180deg, transparent 58%, color-mix(in srgb, var(--ggc-ink) 66%, transparent) 72%, color-mix(in srgb, var(--ggc-ink) 84%, transparent) 86%, color-mix(in srgb, var(--ggc-ink) 92%, transparent) 100%);
+}
+/* GGS Story slide 06 (9:16): story version of feed slide 50 "Himbauan untuk warga Garut". */
+.ggsth-root {
+  --ggsth-blush: #f4d6d9;
+  --ggsth-ink: #3a1027;
+  --ggsth-muted: #7a5566;
+  --ggsth-rose: #b8325f;
+  --ggsth-brass: #a8742e;
+  --ggsth-paper: #fffaf3;
+  --ggsth-rule: color-mix(in srgb, #3a1027 45%, transparent);
+  --ggsth-ticket-shadow: 0 1cqw 2.6cqw color-mix(in srgb, #3a1027 24%, transparent);
+  --ggsth-top-shade: linear-gradient(180deg, color-mix(in srgb, #b8325f 55%, transparent) 0%, color-mix(in srgb, #b8325f 18%, transparent) 12%, transparent 22%);
+}
+.ggsk-root {
+  --ggsk-blush: #f4d6d9;
+  --ggsk-ink: #3a1027;
+  --ggsk-cream: #fff7ef;
+  --ggsk-gold: #f1cf8a;
+  --ggsk-pill: color-mix(in srgb, #3a1027 55%, transparent);
+  --ggsk-text-shadow: 0 .3cqw 1.6cqw color-mix(in srgb, #3a1027 70%, transparent);
+  --ggsk-shade: linear-gradient(180deg, transparent 52%, color-mix(in srgb, #3a1027 35%, transparent) 66%, color-mix(in srgb, #3a1027 78%, transparent) 84%, color-mix(in srgb, #3a1027 85%, transparent) 100%);
+}
+.ggsm-root {
+  --ggsm-taupe: #8a7a70;
+  --ggsm-ink: #2b1d18;
+  --ggsm-cream: #fff8f0;
+  --ggsm-text-shadow: 0 .25cqw 2.4cqw color-mix(in srgb, #2b1d18 65%, transparent);
+  --ggsm-shade: radial-gradient(ellipse 85% 22% at 50% 50%, color-mix(in srgb, #2b1d18 30%, transparent) 0%, transparent 100%);
+}
+.ggo-root {
+  --ggo-ink: #4a0e33;
+  --ggo-pink: #c2186b;
+  --ggo-paper: #fff5fa;
+  --ggo-accent: #ffb9d8;
+  --ggo-shade: linear-gradient(180deg, color-mix(in srgb, var(--ggo-paper) 95%, transparent) 0%, color-mix(in srgb, var(--ggo-paper) 90%, transparent) 24%, transparent 39%, transparent 64%, color-mix(in srgb, var(--ggo-ink) 85%, transparent) 83%, var(--ggo-ink) 100%);
+  --ggo-title-fill: linear-gradient(110deg, var(--ggo-pink) 25%, var(--ggo-accent) 48%, var(--ggo-pink) 70%);
+}
+
+.bracelet-display {
+  position: relative;
+  --bracelet-band: #101d37;
+  --bracelet-letter: #ffffff;
+  --bracelet-blue: #2695f2;
+  --bracelet-violet: #8452e5;
+}
+.bracelet-display > button { position: absolute; inset: auto 20px 20px auto; z-index: 2; }
+.lanyard-display {
+  position: relative;
+  --lanyard-band: #101d37;
+  --lanyard-deep: #0a1228;
+  --lanyard-letter: #ffffff;
+  --lanyard-blue: #2695f2;
+  --lanyard-violet: #8452e5;
+  --lanyard-metal: #c9ced8;
+  --lanyard-paper: #f7f8fc;
+}
+.lanyard-display > button { position: absolute; inset: auto 20px 20px auto; z-index: 2; }
+.notebook-display {
+  position: relative;
+  --notebook-cover: #101d37;
+  --notebook-deep: #0a1228;
+  --notebook-letter: #ffffff;
+  --notebook-blue: #2695f2;
+  --notebook-violet: #8452e5;
+  --notebook-paper: #f4efe3;
+  --notebook-paper-edge: #d9d1bf;
+}
+.notebook-display > button { position: absolute; inset: auto 20px 20px auto; z-index: 2; }
+.tumbler-display {
+  position: relative;
+  --tumbler-body: #101d37;
+  --tumbler-lid: #0a1228;
+  --tumbler-letter: #ffffff;
+  --tumbler-blue: #2695f2;
+  --tumbler-violet: #8452e5;
+  --tumbler-metal: #c9ced8;
+  --tumbler-shadow: rgba(10, 18, 40, 0.35);
+}
+.tumbler-display > button { position: absolute; inset: auto 20px 20px auto; z-index: 2; }
+
+/* MusiComedy opening film: palette scoped to the feed's bumper. */
+.mc-bumper-tool, .mc-bumper-tab {
+  --bumper-paper: oklch(0.97 0.03 85);
+  --bumper-red: oklch(0.48 0.16 25);
+  --bumper-gold: oklch(0.84 0.14 85);
+  --bumper-ink: oklch(0.24 0.03 25);
+  --bumper-shadow: 0 12px 35px color-mix(in oklab, var(--bumper-ink) 30%, transparent);
+  --color-primary: var(--bumper-red);
+  --color-primary-foreground: var(--bumper-paper);
+  --color-primary-border: var(--bumper-red);
+  --button-outline: var(--bumper-red);
+}
+.mc-bumper-tab { color: var(--bumper-paper); flex-shrink: 0; }
+.mc-bumper-tab[aria-selected="true"] { background: var(--bumper-red); }
+.mc-bumper-tool { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; }
+.mc-bumper-controls { display: flex; gap: 8px; color: var(--bumper-red); }
+.mc-bumper-stage { position: relative; container-type: size; width: min(94vw, 800px); aspect-ratio: 4 / 3; overflow: hidden; background: var(--bumper-ink); box-shadow: var(--bumper-shadow); isolation: isolate; font-family: 'DM Sans', sans-serif; color: var(--bumper-paper); }
+.mc-bumper-stage * { letter-spacing: 0; }
+.mc-bumper-nempo { position: absolute; top: 11%; left: 41%; width: 18%; z-index: 6; animation: mc-nempo-reveal 24s cubic-bezier(.22,1,.36,1) infinite; }
+.mc-bumper-nempo img { display: block; width: 100%; height: auto; }
+.mc-bumper-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mc-bumper-backdrop { animation: mc-bumper-back 24s linear infinite; }
+
+.mc-bumper-event { position: absolute; left: 25%; right: 25%; bottom: 4%; display: flex; flex-direction: column; align-items: center; gap: 0.75cqh; text-align: center; z-index: 6; animation: mc-instrument-enter 24s ease-in-out infinite; }
+.mc-bumper-event strong { color: var(--bumper-gold); font-size: 2.55cqh; }
+.mc-bumper-event span { font-size: 2.25cqh; font-weight: 800; }
+.mc-bumper-event small { font-size: 1.8cqh; }
+@keyframes mc-instrument-enter { 0%,19.5% { opacity: 0; transform: translateY(12px); } 22.5%,30% { opacity: 1; transform: translateY(0); } 32.25%,75%,100% { opacity: 0; transform: translateY(0); } }
+.mc-bumper-brand { position: absolute; left: 35%; top: 15%; width: 30%; z-index: 6; animation: mc-bumper-logo 24s ease-in-out infinite; }
+.mc-bumper-brand img { width: 100%; display: block; }
+.mc-bumper-intro, .mc-bumper-welcome { position: absolute; inset: 37% 25% 16%; display: flex; flex-direction: column; align-items: center; text-align: center; z-index: 3; }
+.mc-bumper-intro > span, .mc-bumper-welcome > span, .mc-bumper-performers > span { color: var(--bumper-gold); font-weight: 900; font-size: 1.95cqh; }
+.mc-bumper-intro strong, .mc-bumper-welcome strong { margin-top: 1.875cqh; font-size: 8.25cqh; line-height: 1.03; font-weight: 900; text-shadow: 0 3px 0 var(--bumper-red); }
+.mc-bumper-stage em { font-style: normal; color: var(--bumper-gold); }
+.mc-bumper-intro { animation: mc-bumper-intro 24s ease-in-out infinite; }
+.mc-bumper-performers { position: absolute; inset: 9% 4% 2.5%; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.mc-bumper-performers > span { position: absolute; top: -4%; left: 0; right: 0; text-align: center; font-size: 2.4cqh; animation: mc-talent-heading 24s cubic-bezier(.22,1,.36,1) infinite; }
+.mc-bumper-performers img { width: 100%; height: 82%; object-fit: contain; object-position: bottom; transform-origin: center bottom; animation: mc-talent-photo 24s cubic-bezier(.22,1,.36,1) infinite; }
+.mc-bumper-performers strong { font-size: 6.6cqh; font-weight: 900; color: var(--bumper-gold); text-shadow: 0 2px 0 var(--bumper-red); margin-top: 0.6cqh; animation: mc-talent-name 24s cubic-bezier(.22,1,.36,1) infinite; }
+.mc-bumper-welcome { animation: mc-bumper-end 24s ease-in-out infinite; }
+.mc-bumper-welcome strong { font-size: 6.975cqh; }
+.mc-bumper-welcome p { font-size: 2.25cqh; font-weight: 900; color: var(--bumper-gold); margin-top: 3.0cqh; }
+.mc-bumper-progress { position: absolute; bottom: 0; left: 0; height: 0.8%; background: var(--bumper-gold); width: 100%; transform-origin: left; animation: mc-bumper-progress 24s linear infinite; z-index: 8; }
+.mc-bumper-stage.is-paused *, .mc-bumper-stage.is-paused { animation-play-state: paused; }
+.mc-bumper-curtain { position: absolute; top: 0; bottom: 0; width: 51%; z-index: 7; background: repeating-linear-gradient(90deg, var(--bumper-red), color-mix(in oklab, var(--bumper-red) 55%, var(--bumper-ink)) 12%, var(--bumper-red) 24%); border-bottom: 2.25cqh solid var(--bumper-gold); will-change: transform; }
+.mc-bumper-curtain-left { left: 0; animation: mc-curtain-left 24s ease-in-out infinite; }
+.mc-bumper-curtain-right { right: 0; animation: mc-curtain-right 24s ease-in-out infinite; }
+.mc-bumper-puppet { position: absolute; top: 28%; width: 34%; height: 62%; z-index: 8; transform-origin: 50% 90%; will-change: transform; }
+.mc-bumper-puppet img { width: 100%; height: 100%; object-fit: contain; }
+.mc-bumper-puppet-left { left: -2%; animation: mc-puppet-left 24s ease-in-out infinite; }
+.mc-bumper-puppet-right { right: -2%; animation: mc-puppet-right 24s ease-in-out infinite; }
+.mc-bumper-puppet-right img { transform: scaleX(-1); }
+.mc-bumper-title-reveal { position: absolute; left: 29%; right: 29%; top: 32%; height: 46%; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3.45cqh; text-align: center; animation: mc-title-reveal 24s cubic-bezier(.16,1,.3,1) infinite; }
+.mc-bumper-menu { position: absolute; inset: 14% 8%; z-index: 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.2cqh; text-align: center; opacity: 0; animation: mc-menu-reveal 24s cubic-bezier(.22,1,.36,1) infinite; }
+.mc-bumper-menu span { font-size: 2.6cqh; font-weight: 900; color: var(--bumper-gold); }
+.mc-bumper-menu strong { font-size: 7.6cqh; line-height: 1.02; font-weight: 900; color: var(--bumper-paper); text-shadow: 0 3px 0 color-mix(in oklab, var(--bumper-ink) 70%, transparent); }
+.mc-bumper-menu p { margin: 0; max-width: 34em; font-size: 3cqh; line-height: 1.35; font-weight: 700; color: var(--bumper-paper); }
+.mc-bumper-menu small { padding: 1cqh 3cqh; border-radius: 999px; background: var(--bumper-gold); color: var(--bumper-red); font-size: 2.6cqh; font-weight: 900; }
+@keyframes mc-menu-reveal { 0%,76% { opacity: 0; transform: translateY(14px) scale(.96); } 80%,96% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(0) scale(1); } }
+.mc-bumper-title-reveal img { width: 100%; height: auto; }
+.mc-bumper-title-reveal span { font-size: 2.025cqh; color: var(--bumper-gold); font-weight: 900; }
+.mc-bumper-title-reveal strong { font-size: 1.95cqh; color: var(--bumper-paper); font-weight: 900; }
+/* Both reveals take 1.8s, with a fully closed pause before SADULI. */
+@keyframes mc-curtain-left { 0%,5% { transform: translateX(0); } 12.5%,25% { transform: translateX(-100%); } 30%,32.5% { transform: translateX(0); } 40%,67.5% { transform: translateX(-100%); } 75%,100% { transform: translateX(0); } }
+@keyframes mc-curtain-right { 0%,5% { transform: translateX(0); } 12.5%,25% { transform: translateX(100%); } 30%,32.5% { transform: translateX(0); } 40%,67.5% { transform: translateX(100%); } 75%,100% { transform: translateX(0); } }
+@keyframes mc-puppet-left { 0%,30% { transform: translateX(12%) rotate(-8deg); } 5%,32.5% { transform: translateX(10%) rotate(5deg); } 12.5%,40% { transform: translateX(-125%) rotate(-14deg); } 18%,25%,46.5%,67.5%,100% { transform: translateX(-125%) rotate(-8deg); } }
+@keyframes mc-puppet-right { 0%,30% { transform: translateX(-12%) rotate(8deg); } 5%,32.5% { transform: translateX(-10%) rotate(-5deg); } 12.5%,40% { transform: translateX(125%) rotate(14deg); } 18%,25%,46.5%,67.5%,100% { transform: translateX(125%) rotate(8deg); } }
+@keyframes mc-nempo-reveal { 0%,12.5% { opacity: 0; transform: translateY(10px) scale(.92); } 15%,30% { opacity: 1; transform: translateY(0) scale(1); } 32.25%,75%,100% { opacity: 0; transform: translateY(0) scale(1); } }
+@keyframes mc-title-reveal { 0%,15.75% { opacity: 0; transform: scale(.88) translateY(12px); } 18.75%,30% { opacity: 1; transform: scale(1) translateY(0); } 32.25%,75%,100% { opacity: 0; transform: scale(1) translateY(0); } }
+@keyframes mc-bumper-back { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes mc-bumper-logo { 0% { opacity: 0; transform: scale(.75); } 5.25%,70.5% { opacity: 1; transform: scale(1); } 75%,100% { opacity: 0; transform: scale(1.04); } }
+@keyframes mc-bumper-intro { 0%,3.75% { opacity: 0; transform: translateY(20px); } 9%,18.75% { opacity: 1; transform: translateY(0); } 24%,75%,100% { opacity: 0; transform: translateY(-15px); } }
+/* Separate entrances keep the title readable before the photograph and name. */
+@keyframes mc-talent-heading { 0%,40.5% { opacity: 0; transform: translateY(16px); } 43.5%,75%,100% { opacity: 1; transform: translateY(0); } }
+@keyframes mc-talent-photo { 0%,45.75% { opacity: 0; transform: scale(.72); } 51.75% { opacity: 1; transform: scale(1); } 67.5%,75%,100% { opacity: 1; transform: scale(1.035); } }
+@keyframes mc-talent-name { 0%,54% { opacity: 0; transform: translateY(18px) scale(.92); } 57%,75%,100% { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes mc-bumper-end { 0%,51% { opacity: 0; transform: translateY(20px); } 56.25%,70.5% { opacity: 1; transform: translateY(0); } 75%,100% { opacity: 0; transform: translateY(-15px); } }
+@keyframes mc-bumper-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .mc-bumper-stage *, .mc-bumper-stage { animation: none; }
+  .mc-bumper-intro { display: none; }
+  .mc-bumper-curtain, .mc-bumper-puppet { display: none; }
+  .mc-bumper-nempo { top: 18%; }
+}
+
+/* Bumper 2: logo-only opening on one 12s timeline shared with the gamelan track. */
+.nlo-stage { position: relative; container-type: size; width: min(94vw, 800px); aspect-ratio: 4 / 3; overflow: hidden; isolation: isolate; color: var(--bumper-paper); box-shadow: var(--bumper-shadow); background: radial-gradient(circle at 50% 48%, color-mix(in oklab, var(--bumper-red) 55%, var(--bumper-ink)) 0%, var(--bumper-ink) 48%, color-mix(in oklab, var(--bumper-ink) 60%, black) 100%); font-family: 'DM Sans', sans-serif; }
+.nlo-stage.is-paused, .nlo-stage.is-paused * { animation-play-state: paused !important; }
+.nlo-stage > * { position: absolute; will-change: transform, opacity; }
+.nlo-glow { inset: 10% 20%; border-radius: 50%; background: radial-gradient(circle, color-mix(in oklab, var(--bumper-gold) 70%, transparent) 0%, transparent 65%); filter: blur(3cqh); animation: nlo-glow 12s ease-in-out infinite; }
+.nlo-rays { left: 50%; top: 50%; width: 160cqw; height: 160cqw; margin: -80cqw 0 0 -80cqw; background: repeating-conic-gradient(from 0deg, color-mix(in oklab, var(--bumper-gold) 26%, transparent) 0deg 4deg, transparent 4deg 15deg); -webkit-mask: radial-gradient(circle, black 0%, transparent 42%); mask: radial-gradient(circle, black 0%, transparent 42%); animation: nlo-rays 12s linear infinite; }
+.nlo-ring { left: 50%; top: 50%; fill: none; stroke: var(--bumper-gold); }
+.nlo-ring-outer { width: 78cqh; height: 78cqh; margin: -39cqh 0 0 -39cqh; stroke-width: 0.9; animation: nlo-ring-outer 12s cubic-bezier(.22,1,.36,1) infinite; }
+.nlo-ring-inner { width: 60cqh; height: 60cqh; margin: -30cqh 0 0 -30cqh; stroke-width: 1.1; animation: nlo-ring-inner 12s cubic-bezier(.22,1,.36,1) infinite; }
+.nlo-ring-inner path { fill: color-mix(in oklab, var(--bumper-gold) 35%, transparent); }
+.nlo-dash { stroke-dasharray: 3 5; }
+.nlo-sparks { inset: 0; }
+.nlo-sparks i { position: absolute; bottom: -4%; left: calc(6% + var(--i) * 6.6%); width: 0.9cqh; height: 0.9cqh; border-radius: 50%; background: var(--bumper-gold); box-shadow: 0 0 1.6cqh var(--bumper-gold); opacity: 0; animation: nlo-spark 4s ease-out infinite; animation-delay: calc(var(--i) * -0.57s); }
+.nlo-flash { inset: 0; background: radial-gradient(circle, var(--bumper-paper) 0%, color-mix(in oklab, var(--bumper-gold) 60%, transparent) 40%, transparent 75%); opacity: 0; animation: nlo-flash 12s ease-out infinite; }
+.nlo-sr { left: 48%; top: 50%; width: 36%; height: auto; translate: -50% -50%; filter: drop-shadow(0 0 2.5cqh color-mix(in oklab, var(--bumper-gold) 70%, transparent)); animation: nlo-sr 12s cubic-bezier(.16,1,.3,1) infinite; }
+.nlo-logo { left: 50%; top: 50%; width: 46%; height: auto; translate: -50% -50%; filter: drop-shadow(0 0 2.5cqh color-mix(in oklab, var(--bumper-gold) 70%, transparent)); animation: nlo-logo 12s cubic-bezier(.16,1,.3,1) infinite; }
+.nlo-presents { left: 50%; top: 69%; translate: -50% 0; z-index: 5; padding: 0.8cqh 2.4cqh; border-radius: 99px; background: color-mix(in oklab, var(--bumper-ink) 88%, transparent); border: 1px solid color-mix(in oklab, var(--bumper-gold) 60%, transparent); box-shadow: 0 0 3cqh var(--bumper-ink); white-space: nowrap; text-align: center; font-size: 3cqh; font-weight: 800; letter-spacing: 0.6cqh !important; text-transform: uppercase; color: var(--bumper-gold); animation: nlo-presents 12s ease-in-out infinite; }
+.nlo-event { left: 50%; top: 50%; width: 62%; height: auto; translate: -50% -50%; filter: drop-shadow(0 0 2cqh color-mix(in oklab, var(--bumper-gold) 55%, transparent)); animation: nlo-event 12s cubic-bezier(.16,1,.3,1) infinite; }
+.nlo-tagline { left: 50%; top: 50%; width: 72%; height: auto; translate: -50% -50%; filter: drop-shadow(0 0 1.6cqh color-mix(in oklab, var(--bumper-gold) 60%, transparent)); animation-duration: 12s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.nlo-tagline-stay { width: 58%; animation-name: nlo-stay; }
+.nlo-tagline-tonight { width: 64%; animation-name: nlo-tonight; }
+.nlo-tagline-dance { animation-name: nlo-dance; }
+.nlo-fade { inset: 0; background: color-mix(in oklab, var(--bumper-ink) 40%, black); animation: nlo-fade 12s linear infinite; z-index: 9; }
+@keyframes nlo-glow { 0%,6% { opacity: 0; transform: scale(.6); } 40% { opacity: .45; transform: scale(.9); } 49.5% { opacity: .55; } 51% { opacity: 1; transform: scale(1.25); } 72% { opacity: .7; transform: scale(1.05); } 76% { opacity: 1; transform: scale(1.2); } 95%,100% { opacity: .6; transform: scale(1.1); } }
+@keyframes nlo-rays { 0% { opacity: 0; transform: rotate(0deg) scale(.8); } 10% { opacity: .2; } 45% { opacity: .45; } 51% { opacity: 1; transform: rotate(40deg) scale(1.05); } 72% { opacity: .55; } 76% { opacity: 1; } 100% { opacity: .5; transform: rotate(90deg) scale(1); } }
+@keyframes nlo-ring-outer { 0%,6% { opacity: 0; transform: scale(.35) rotate(-90deg); } 40% { opacity: 1; transform: scale(1) rotate(30deg); } 49.5% { transform: scale(.97) rotate(55deg); } 52% { transform: scale(1.1) rotate(64deg); } 72% { opacity: 1; transform: scale(1.04) rotate(110deg); } 76% { opacity: .9; transform: scale(1.22) rotate(122deg); } 100% { opacity: .55; transform: scale(1.18) rotate(170deg); } }
+@keyframes nlo-ring-inner { 0%,12% { opacity: 0; transform: scale(.2) rotate(120deg); } 44% { opacity: 1; transform: scale(1) rotate(0deg); } 49.5% { transform: scale(.94) rotate(-12deg); } 52% { transform: scale(1.12) rotate(-20deg); } 72% { opacity: 1; transform: scale(1.06) rotate(-70deg); } 76% { opacity: .6; transform: scale(1.5) rotate(-84deg); } 100% { opacity: .35; transform: scale(1.45) rotate(-130deg); } }
+@keyframes nlo-spark { 0% { opacity: 0; transform: translateY(0) scale(.6); } 15% { opacity: .9; } 100% { opacity: 0; transform: translateY(-95cqh) scale(1.2); } }
+@keyframes nlo-flash { 0%,49.5% { opacity: 0; } 50.5% { opacity: .95; } 56% { opacity: 0; } 74.5% { opacity: 0; } 75.5% { opacity: .8; } 81%,100% { opacity: 0; } }
+@keyframes nlo-sr { 0%,4% { opacity: 0; transform: scale(.7); filter: blur(1.5cqh) brightness(1.8); } 8% { opacity: 1; transform: scale(1.05); filter: blur(0) brightness(1.3); } 10% { transform: scale(1); filter: blur(0) brightness(1); } 14% { opacity: 1; transform: scale(1.03); filter: blur(0) brightness(1); } 17%,100% { opacity: 0; transform: scale(1.18) translateY(-3cqh); filter: blur(1.5cqh); } }
+.nlo-km { left: 50%; top: 50%; width: 42%; height: auto; translate: -50% -50%; filter: drop-shadow(0 0 1.5cqh color-mix(in oklab, var(--bumper-paper) 35%, transparent)); animation: nlo-km 12s cubic-bezier(.16,1,.3,1) infinite; }
+@keyframes nlo-km { 0%,21% { opacity: 0; transform: scale(.7); filter: blur(1.5cqh); } 26% { opacity: 1; transform: scale(1.03); filter: blur(0); } 28%,31% { opacity: 1; transform: scale(1); filter: blur(0); } 34%,100% { opacity: 0; transform: scale(1.15) translateY(-3cqh); filter: blur(1.5cqh); } }
+@keyframes nlo-logo { 0%,28% { opacity: 0; transform: scale(1.7); filter: blur(2cqh) brightness(2); } 42% { opacity: .22; transform: scale(1.18); filter: blur(1cqh) brightness(2); } 45% { opacity: 1; transform: scale(.94); filter: blur(0) brightness(1.6) drop-shadow(0 0 4cqh var(--bumper-gold)); } 48% { transform: scale(1); filter: blur(0) brightness(1) drop-shadow(0 0 2.5cqh color-mix(in oklab, var(--bumper-gold) 70%, transparent)); } 55% { opacity: 1; transform: scale(1.04) translateY(0); filter: blur(0) brightness(1) drop-shadow(0 0 2.5cqh color-mix(in oklab, var(--bumper-gold) 70%, transparent)); } 58%,100% { opacity: 0; transform: scale(1.25) translateY(-4cqh); filter: blur(1.5cqh); } }
+@keyframes nlo-presents { 0%,60% { opacity: 0; transform: translateY(2cqh); } 64%,70% { opacity: 1; transform: translateY(0); } 74%,100% { opacity: 0; transform: translateY(-1cqh); } }
+@keyframes nlo-event { 0%,59% { opacity: 0; transform: scale(.6); filter: blur(1.5cqh) brightness(1.8); } 62%,69% { opacity: 1; transform: scale(1); filter: blur(0) brightness(1); } 72%,100% { opacity: 0; transform: scale(1.08); filter: blur(1cqh); } }
+@keyframes nlo-stay { 0%,73% { opacity: 0; transform: scale(.85); } 75%,79% { opacity: 1; transform: scale(1); } 81%,100% { opacity: 0; transform: scale(1.05); } }
+@keyframes nlo-tonight { 0%,82% { opacity: 0; transform: scale(.85); } 84%,87% { opacity: 1; transform: scale(1); } 89%,100% { opacity: 0; transform: scale(1.05); } }
+@keyframes nlo-dance { 0%,90% { opacity: 0; transform: scale(.85); } 92%,96% { opacity: 1; transform: scale(1); } 99%,100% { opacity: 0; transform: scale(1.05); } }
+@keyframes nlo-tagline { 0%,82% { opacity: 0; transform: translateY(3cqh) scale(.92); filter: blur(1cqh) drop-shadow(0 0 1.6cqh color-mix(in oklab, var(--bumper-gold) 60%, transparent)) drop-shadow(0 0.4cqh 0.9cqh color-mix(in oklab, var(--bumper-ink) 80%, transparent)); } 87% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0) drop-shadow(0 0 1.6cqh color-mix(in oklab, var(--bumper-gold) 60%, transparent)) drop-shadow(0 0.4cqh 0.9cqh color-mix(in oklab, var(--bumper-ink) 80%, transparent)); } 93% { opacity: 1; transform: translateY(0) scale(1.02); filter: blur(0) drop-shadow(0 0 2cqh color-mix(in oklab, var(--bumper-gold) 75%, transparent)) drop-shadow(0 0.4cqh 0.9cqh color-mix(in oklab, var(--bumper-ink) 80%, transparent)); } 97%,100% { opacity: 0; transform: translateY(-1.5cqh) scale(1.05); filter: blur(1cqh) drop-shadow(0 0 2cqh color-mix(in oklab, var(--bumper-gold) 75%, transparent)) drop-shadow(0 0.4cqh 0.9cqh color-mix(in oklab, var(--bumper-ink) 80%, transparent)); } }
+@keyframes nlo-fade { 0% { opacity: 1; } 5%,93% { opacity: 0; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .nlo-stage, .nlo-stage * { animation: none !important; }
+  .nlo-logo, .nlo-sr, .nlo-km, .nlo-presents, .nlo-event, .nlo-tagline, .nlo-flash, .nlo-fade, .nlo-sparks { opacity: 0; }
+  .nlo-logo { opacity: 1; }
+}
+
+/* The venue reservation tool keeps its palette local to the event page. */
+.cafe-reservation, .event-location, .event-saweran {
+  --color-background: oklch(0.985 0.003 160);
+  --color-foreground: oklch(0.25 0.018 160);
+  --color-card: oklch(1 0 0);
+  --color-muted: oklch(0.96 0.008 160);
+  --color-muted-foreground: oklch(0.48 0.015 160);
+  --color-border: oklch(0.88 0.012 160);
+  --color-primary: oklch(0.38 0.055 160);
+  --color-primary-foreground: oklch(0.99 0.002 160);
+  --color-primary-border: var(--color-primary);
+  --color-ring: var(--color-primary);
+  --button-outline: var(--color-border);
+  letter-spacing: 0;
+}
+
+/* Design Creative uses a local editorial palette; other services retain their themes. */
+.design-creative {
+  --color-background: oklch(0.985 0.002 155);
+  --color-foreground: oklch(0.25 0.012 155);
+  --color-card: oklch(1 0 0);
+  --color-card-foreground: var(--color-foreground);
+  --color-muted: oklch(0.95 0.007 155);
+  --color-muted-foreground: oklch(0.48 0.016 155);
+  --color-border: oklch(0.87 0.008 155);
+  --color-primary: oklch(0.4 0.065 165);
+  --color-primary-foreground: oklch(0.99 0.002 155);
+  --color-secondary: oklch(0.94 0.012 155);
+  --color-secondary-foreground: oklch(0.3 0.04 165);
+  --color-primary-border: var(--color-primary);
+  --color-secondary-border: var(--color-border);
+  --color-ring: var(--color-primary);
+  --button-outline: var(--color-border);
+}
+.design-creative :is(h1, h2, h3, p, a, button) { letter-spacing: 0; }
+.dark .design-creative {
+  --color-background: oklch(0.19 0.008 155);
+  --color-foreground: oklch(0.95 0.004 155);
+  --color-card: oklch(0.23 0.009 155);
+  --color-muted: oklch(0.27 0.012 155);
+  --color-muted-foreground: oklch(0.73 0.012 155);
+  --color-border: oklch(0.37 0.014 155);
+  --color-primary: oklch(0.8 0.065 165);
+  --color-primary-foreground: oklch(0.22 0.02 165);
+  --color-secondary: oklch(0.32 0.024 165);
+  --color-secondary-foreground: oklch(0.94 0.009 155);
+}
+
+/* NEMPO 04 — scoped vintage garden palette */
+.nempo-one.nempo-five {
+  --n05-paper: oklch(0.98 0.004 250);
+  --n05-navy: oklch(0.29 0.065 265);
+  --n05-gold: oklch(0.72 0.09 85);
+  --n05-line: oklch(0.84 0.017 255);
+  --n05-soft: oklch(0.94 0.012 250);
+  --n05-on-dark: oklch(0.98 0.005 90);
+  --n05-muted: oklch(0.49 0.025 260);
+  --n05-shade: linear-gradient(180deg, color-mix(in oklab, var(--n05-navy) 25%, transparent), transparent 40%, color-mix(in oklab, var(--n05-navy) 85%, transparent));
+  --n05-shadow: 0 8px 30px color-mix(in oklab, var(--n05-navy) 12%, transparent);
+  --background: var(--n05-paper);
+  --foreground: var(--n05-navy);
+  --primary: var(--n05-navy);
+  --primary-foreground: var(--n05-on-dark);
+  --primary-border: var(--n05-navy);
+  --border: var(--n05-line);
+  --inv-soft: var(--n05-soft);
+  --color-background: var(--n05-paper);
+  --color-foreground: var(--n05-navy);
+  --color-primary: var(--n05-navy);
+  --color-primary-foreground: var(--n05-on-dark);
+  --color-border: var(--n05-line);
+  --color-input: var(--n05-line);
+  --color-ring: var(--n05-gold);
+  --color-muted: var(--n05-soft);
+  --color-muted-foreground: var(--n05-muted);
+  --color-accent: var(--n05-soft);
+  --color-accent-foreground: var(--n05-navy);
+}
+
+.nempo-one.nempo-twelve {
+  --n12-ink: oklch(0.33 0.06 260);
+  --n12-paper: oklch(0.99 0.003 250);
+  --n12-rose: oklch(0.52 0.12 10);
+  --n12-line: oklch(0.84 0.03 250);
+  --n12-soft: oklch(0.94 0.025 250);
+  --n12-shade: linear-gradient(90deg,color-mix(in oklab,var(--n12-paper) 94%,transparent),color-mix(in oklab,var(--n12-paper) 12%,transparent) 70%);
+  --n12-shadow: 0 8px 30px color-mix(in oklab,var(--n12-ink) 15%,transparent);
+  --background: var(--n12-paper);
+  --foreground: var(--n12-ink);
+  --primary: var(--n12-rose);
+  --primary-foreground: var(--n12-paper);
+  --primary-border: var(--n12-rose);
+  --border: var(--n12-line);
+  --inv-soft: var(--n12-soft);
+  --color-background: var(--n12-paper);
+  --color-foreground: var(--n12-ink);
+  --color-primary: var(--n12-rose);
+  --color-primary-foreground: var(--n12-paper);
+  --color-border: var(--n12-line);
+  --color-input: var(--n12-line);
+  --color-ring: var(--n12-rose);
+  --color-muted: var(--n12-soft);
+  --color-muted-foreground: var(--n12-ink);
+  --color-accent: var(--n12-soft);
+  --color-accent-foreground: var(--n12-ink);
+}
+.nempo-one.nempo-fourteen {
+  --n14-sage: oklch(0.42 0.045 150);
+  --n14-ink: oklch(0.34 0.045 12);
+  --n14-paper: oklch(0.99 0.006 10);
+  --n14-rose: oklch(0.49 0.09 15);
+  --n14-line: oklch(0.83 0.023 15);
+  --n14-soft: oklch(0.95 0.018 10);
+  --n14-shade: linear-gradient(90deg,color-mix(in oklab,var(--n14-paper) 94%,transparent),color-mix(in oklab,var(--n14-paper) 12%,transparent) 70%);
+  --n14-shadow: 0 8px 30px color-mix(in oklab,var(--n14-ink) 15%,transparent);
+  --background: var(--n14-paper);
+  --foreground: var(--n14-ink);
+  --primary: var(--n14-rose);
+  --primary-foreground: var(--n14-paper);
+  --primary-border: var(--n14-rose);
+  --border: var(--n14-line);
+  --inv-soft: var(--n14-soft);
+  --color-background: var(--n14-paper);
+  --color-foreground: var(--n14-ink);
+  --color-primary: var(--n14-rose);
+  --color-primary-foreground: var(--n14-paper);
+  --color-border: var(--n14-line);
+  --color-input: var(--n14-line);
+  --color-ring: var(--n14-rose);
+  --color-muted: var(--n14-soft);
+  --color-muted-foreground: var(--n14-ink);
+  --color-accent: var(--n14-soft);
+  --color-accent-foreground: var(--n14-ink);
+}
+.nempo-one.nempo-sixteen {
+  --n16-gold: oklch(0.82 0.07 85);
+  --n16-mobile-shade: linear-gradient(180deg, color-mix(in oklab, var(--n16-paper) 90%, transparent), color-mix(in oklab, var(--n16-paper) 80%, transparent) 27%, transparent 45%, transparent 72%, color-mix(in oklab, var(--n16-paper) 95%, transparent));
+  --n16-sage: oklch(0.42 0.045 150);
+  --n16-ink: oklch(0.29 0.055 12);
+  --n16-paper: oklch(0.985 0.004 90);
+  --n16-rose: oklch(0.35 0.115 15);
+  --n16-line: oklch(0.83 0.023 15);
+  --n16-soft: oklch(0.95 0.018 10);
+  --n16-shade: linear-gradient(90deg,color-mix(in oklab,var(--n16-paper) 94%,transparent),color-mix(in oklab,var(--n16-paper) 12%,transparent) 70%);
+  --n16-shadow: 0 8px 30px color-mix(in oklab,var(--n16-ink) 15%,transparent);
+  --background: var(--n16-paper);
+  --foreground: var(--n16-ink);
+  --primary: var(--n16-rose);
+  --primary-foreground: var(--n16-paper);
+  --primary-border: var(--n16-rose);
+  --border: var(--n16-line);
+  --inv-soft: var(--n16-soft);
+  --color-background: var(--n16-paper);
+  --color-foreground: var(--n16-ink);
+  --color-primary: var(--n16-rose);
+  --color-primary-foreground: var(--n16-paper);
+  --color-border: var(--n16-line);
+  --color-input: var(--n16-line);
+  --color-ring: var(--n16-rose);
+  --color-muted: var(--n16-soft);
+  --color-muted-foreground: var(--n16-ink);
+  --color-accent: var(--n16-soft);
+  --color-accent-foreground: var(--n16-ink);
+}
+.nempo-one.nempo-fifteen {
+  --n15-gold: oklch(0.82 0.07 85);
+  --n15-mobile-shade: linear-gradient(180deg, color-mix(in oklab, var(--n15-paper) 90%, transparent), color-mix(in oklab, var(--n15-paper) 80%, transparent) 27%, transparent 45%, transparent 72%, color-mix(in oklab, var(--n15-paper) 95%, transparent));
+  --n15-sage: oklch(0.42 0.045 150);
+  --n15-ink: oklch(0.29 0.055 12);
+  --n15-paper: oklch(0.985 0.004 90);
+  --n15-rose: oklch(0.35 0.115 15);
+  --n15-line: oklch(0.83 0.023 15);
+  --n15-soft: oklch(0.95 0.018 10);
+  --n15-shade: linear-gradient(90deg,color-mix(in oklab,var(--n15-paper) 94%,transparent),color-mix(in oklab,var(--n15-paper) 12%,transparent) 70%);
+  --n15-shadow: 0 8px 30px color-mix(in oklab,var(--n15-ink) 15%,transparent);
+  --background: var(--n15-paper);
+  --foreground: var(--n15-ink);
+  --primary: var(--n15-rose);
+  --primary-foreground: var(--n15-paper);
+  --primary-border: var(--n15-rose);
+  --border: var(--n15-line);
+  --inv-soft: var(--n15-soft);
+  --color-background: var(--n15-paper);
+  --color-foreground: var(--n15-ink);
+  --color-primary: var(--n15-rose);
+  --color-primary-foreground: var(--n15-paper);
+  --color-border: var(--n15-line);
+  --color-input: var(--n15-line);
+  --color-ring: var(--n15-rose);
+  --color-muted: var(--n15-soft);
+  --color-muted-foreground: var(--n15-ink);
+  --color-accent: var(--n15-soft);
+  --color-accent-foreground: var(--n15-ink);
+}
+.nempo-one.nempo-thirteen {
+  --n13-sage: oklch(0.42 0.045 150);
+  --n13-ink: oklch(0.34 0.045 12);
+  --n13-paper: oklch(0.99 0.006 10);
+  --n13-rose: oklch(0.49 0.09 15);
+  --n13-line: oklch(0.83 0.023 15);
+  --n13-soft: oklch(0.95 0.018 10);
+  --n13-shade: linear-gradient(90deg,color-mix(in oklab,var(--n13-paper) 94%,transparent),color-mix(in oklab,var(--n13-paper) 12%,transparent) 70%);
+  --n13-shadow: 0 8px 30px color-mix(in oklab,var(--n13-ink) 15%,transparent);
+  --background: var(--n13-paper);
+  --foreground: var(--n13-ink);
+  --primary: var(--n13-rose);
+  --primary-foreground: var(--n13-paper);
+  --primary-border: var(--n13-rose);
+  --border: var(--n13-line);
+  --inv-soft: var(--n13-soft);
+  --color-background: var(--n13-paper);
+  --color-foreground: var(--n13-ink);
+  --color-primary: var(--n13-rose);
+  --color-primary-foreground: var(--n13-paper);
+  --color-border: var(--n13-line);
+  --color-input: var(--n13-line);
+  --color-ring: var(--n13-rose);
+  --color-muted: var(--n13-soft);
+  --color-muted-foreground: var(--n13-ink);
+  --color-accent: var(--n13-soft);
+  --color-accent-foreground: var(--n13-ink);
+}
+.nempo-one.nempo-eleven {
+  --n11-ink: oklch(0.33 0.06 260);
+  --n11-paper: oklch(0.99 0.003 250);
+  --n11-rose: oklch(0.52 0.12 10);
+  --n11-line: oklch(0.84 0.03 250);
+  --n11-soft: oklch(0.94 0.025 250);
+  --n11-shade: linear-gradient(90deg,color-mix(in oklab,var(--n11-paper) 94%,transparent),color-mix(in oklab,var(--n11-paper) 12%,transparent) 70%);
+  --n11-shadow: 0 8px 30px color-mix(in oklab,var(--n11-ink) 15%,transparent);
+  --background: var(--n11-paper);
+  --foreground: var(--n11-ink);
+  --primary: var(--n11-rose);
+  --primary-foreground: var(--n11-paper);
+  --primary-border: var(--n11-rose);
+  --border: var(--n11-line);
+  --inv-soft: var(--n11-soft);
+  --color-background: var(--n11-paper);
+  --color-foreground: var(--n11-ink);
+  --color-primary: var(--n11-rose);
+  --color-primary-foreground: var(--n11-paper);
+  --color-border: var(--n11-line);
+  --color-input: var(--n11-line);
+  --color-ring: var(--n11-rose);
+  --color-muted: var(--n11-soft);
+  --color-muted-foreground: var(--n11-ink);
+  --color-accent: var(--n11-soft);
+  --color-accent-foreground: var(--n11-ink);
+}
+.nempo-one.nempo-ten {
+  --n10-ink: oklch(0.20 0.005 90);
+  --n10-paper: oklch(0.95 0.015 90);
+  --n10-gold: oklch(0.78 0.10 85);
+  --n10-line: oklch(0.43 0.035 85);
+  --n10-soft: oklch(0.25 0.006 90);
+  --n10-shadow: 0 8px 30px color-mix(in oklab,var(--n10-ink) 35%,transparent);
+  --background: var(--n10-ink);
+  --foreground: var(--n10-paper);
+  --primary: var(--n10-gold);
+  --primary-foreground: var(--n10-ink);
+  --primary-border: var(--n10-gold);
+  --border: var(--n10-line);
+  --inv-soft: var(--n10-soft);
+  --color-background: var(--n10-ink);
+  --color-foreground: var(--n10-paper);
+  --color-primary: var(--n10-gold);
+  --color-primary-foreground: var(--n10-ink);
+  --color-border: var(--n10-line);
+  --color-input: var(--n10-line);
+  --color-ring: var(--n10-gold);
+  --color-muted: var(--n10-soft);
+  --color-muted-foreground: var(--n10-paper);
+  --color-accent: var(--n10-soft);
+  --color-accent-foreground: var(--n10-paper);
+}
+.nempo-one.nempo-nine {
+  --n09-ink: oklch(0.20 0.005 90);
+  --n09-paper: oklch(0.95 0.015 90);
+  --n09-gold: oklch(0.78 0.10 85);
+  --n09-line: oklch(0.43 0.035 85);
+  --n09-soft: oklch(0.25 0.006 90);
+  --n09-shade: linear-gradient(180deg,color-mix(in oklab,var(--n09-ink) 72%,transparent),transparent 45%,color-mix(in oklab,var(--n09-ink) 90%,transparent));
+  --n09-shadow: 0 8px 30px color-mix(in oklab,var(--n09-ink) 35%,transparent);
+  --background: var(--n09-ink);
+  --foreground: var(--n09-paper);
+  --primary: var(--n09-gold);
+  --primary-foreground: var(--n09-ink);
+  --primary-border: var(--n09-gold);
+  --border: var(--n09-line);
+  --inv-soft: var(--n09-soft);
+  --color-background: var(--n09-ink);
+  --color-foreground: var(--n09-paper);
+  --color-primary: var(--n09-gold);
+  --color-primary-foreground: var(--n09-ink);
+  --color-border: var(--n09-line);
+  --color-input: var(--n09-line);
+  --color-ring: var(--n09-gold);
+  --color-muted: var(--n09-soft);
+  --color-muted-foreground: var(--n09-paper);
+  --color-accent: var(--n09-soft);
+  --color-accent-foreground: var(--n09-paper);
+}
+.nempo-one.nempo-seven {
+  --n07-paper: oklch(0.985 0.008 85);
+  --n07-ink: oklch(0.32 0.025 65);
+  --n07-sage: oklch(0.43 0.035 145);
+  --n07-line: oklch(0.82 0.025 75);
+  --n07-soft: oklch(0.95 0.015 85);
+  --n07-shade: linear-gradient(180deg, color-mix(in oklab,var(--n07-ink) 65%,transparent), transparent 48%, color-mix(in oklab,var(--n07-ink) 85%,transparent));
+  --n07-shadow: 0 8px 30px color-mix(in oklab,var(--n07-ink) 14%,transparent);
+  --background: var(--n07-paper);
+  --foreground: var(--n07-ink);
+  --primary: var(--n07-sage);
+  --primary-foreground: var(--n07-paper);
+  --primary-border: var(--n07-sage);
+  --border: var(--n07-line);
+  --inv-soft: var(--n07-soft);
+  --color-background: var(--n07-paper);
+  --color-foreground: var(--n07-ink);
+  --color-primary: var(--n07-sage);
+  --color-primary-foreground: var(--n07-paper);
+  --color-border: var(--n07-line);
+  --color-input: var(--n07-line);
+  --color-ring: var(--n07-sage);
+  --color-muted: var(--n07-soft);
+  --color-muted-foreground: var(--n07-sage);
+  --color-accent: var(--n07-soft);
+  --color-accent-foreground: var(--n07-ink);
+}
+.nempo-one.nempo-eight {
+  --n08-paper: oklch(0.985 0.008 85);
+  --n08-ink: oklch(0.32 0.025 65);
+  --n08-gold: oklch(0.43 0.035 145);
+  --n08-line: oklch(0.82 0.025 75);
+  --n08-soft: oklch(0.95 0.015 85);
+  --n08-shadow: 0 8px 28px color-mix(in oklab,var(--n08-ink) 12%,transparent);
+  --background: var(--n08-paper);
+  --foreground: var(--n08-ink);
+  --primary: var(--n08-gold);
+  --primary-foreground: var(--n08-paper);
+  --primary-border: var(--n08-gold);
+  --border: var(--n08-line);
+  --inv-soft: var(--n08-soft);
+  --color-background: var(--n08-paper);
+  --color-foreground: var(--n08-ink);
+  --color-primary: var(--n08-gold);
+  --color-primary-foreground: var(--n08-paper);
+  --color-border: var(--n08-line);
+  --color-input: var(--n08-line);
+  --color-ring: var(--n08-gold);
+  --color-muted: var(--n08-soft);
+  --color-muted-foreground: var(--n08-gold);
+  --color-accent: var(--n08-soft);
+  --color-accent-foreground: var(--n08-ink);
+}
+.nempo-one.nempo-six {
+  --n06-paper: oklch(0.985 0.003 250);
+  --n06-navy: oklch(0.29 0.065 265);
+  --n06-gold: oklch(0.57 0.08 85);
+  --n06-line: oklch(0.82 0.025 250);
+  --n06-soft: oklch(0.95 0.012 250);
+  --n06-sky: oklch(0.88 0.03 240);
+  --n06-shadow: 0 8px 28px color-mix(in oklab,var(--n06-navy) 12%,transparent);
+  --background: var(--n06-paper);
+  --foreground: var(--n06-navy);
+  --primary: var(--n06-navy);
+  --primary-border: var(--n06-navy);
+  --border: var(--n06-line);
+  --inv-soft: var(--n06-soft);
+  --color-background: var(--n06-paper);
+  --color-foreground: var(--n06-navy);
+  --color-primary: var(--n06-navy);
+  --color-primary-foreground: var(--n06-paper);
+  --color-border: var(--n06-line);
+  --color-input: var(--n06-line);
+  --color-ring: var(--n06-gold);
+  --color-muted: var(--n06-soft);
+  --color-muted-foreground: var(--n06-navy);
+  --color-accent: var(--n06-soft);
+  --color-accent-foreground: var(--n06-navy);
+}
+.nempo-four {
+  --n04-paper: #fff9f6;
+  --n04-peach: #f4d7ce;
+  --n04-ink: #38483d;
+  --n04-sage: #526852;
+  --n04-rose: #995a59;
+  --n04-line: #d5c2b7;
+  --n04-white: #ffffff;
+  --n04-shadow: 0 8px 28px -16px #38483d;
+  --background: 20 100% 98%;
+  --foreground: 139 13% 25%;
+  --primary: 120 12% 36%;
+  --primary-foreground: 0 0% 100%;
+  --primary-border: var(--n04-sage);
+  --border: 23 26% 78%;
+  --input: 23 26% 78%;
+  --ring: 120 12% 36%;
+  --muted-foreground: 120 8% 40%;
+  --inv-soft: var(--n04-peach);
+}
+
+/* ── PAYMENT MARQUEE ── */
+@keyframes payment-marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.payment-marquee {
+  animation: payment-marquee 18s linear infinite;
+}
+.payment-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* ── WEDDING PAGE PLAYFUL DECOR ── */
+@keyframes wed-float {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50%      { transform: translateY(-14px) rotate(6deg); }
+}
+@keyframes wed-wiggle {
+  0%, 100% { transform: rotate(-3deg); }
+  50%      { transform: rotate(3deg); }
+}
+@keyframes wed-marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes wed-pulse-heart {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.18); }
+}
+.wed-float { animation: wed-float 5s ease-in-out infinite; }
+.wed-float-slow { animation: wed-float 7.5s ease-in-out infinite; }
+.wed-wiggle { animation: wed-wiggle 3.2s ease-in-out infinite; }
+.wed-marquee { animation: wed-marquee 24s linear infinite; }
+.wed-pulse-heart { animation: wed-pulse-heart 1.6s ease-in-out infinite; }
+.wed-mood-enter { animation: wed-mood-enter 0.4s ease-out; }
+@keyframes wed-mood-enter {
+  from { opacity: 0.6; transform: scale(1.025); }
+  to { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wed-mood-enter { animation: none; }
+}
+.wed-hero-bg {
+  background:
+    radial-gradient(42rem 26rem at 12% 8%, rgba(180, 70, 106, 0.20), transparent 60%),
+    radial-gradient(36rem 24rem at 88% 18%, rgba(199, 154, 74, 0.22), transparent 60%),
+    radial-gradient(30rem 22rem at 50% 100%, rgba(180, 70, 106, 0.14), transparent 65%),
+    #fbeef1;
+}
+.dev-grid-bg {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--color-dev-sky) 14%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--color-dev-sky) 14%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.wed-sticker {
+  box-shadow: 0 3px 0 rgba(58, 31, 43, 0.18);
+}
+.wed-card-pop {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.wed-card-pop:hover {
+  transform: translateY(-4px) rotate(-0.5deg);
+  box-shadow: 0 14px 30px -12px rgba(180, 70, 106, 0.35);
+}
+
+/* ── GLOBAL OVERFLOW FIX ── */
+html,
+body,
+#root {
+  overflow-x: clip !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
 
 @theme inline {
+  --color-brand: #0194f3;
+  --color-brand-on: #ffffff;
+  --color-brand-navy: #17314a;
+  --color-brand-sky: #e8f5ff;
+  --color-brand-paper: #f3faff;
+  --color-cake: #e11d48;
+  --color-cake-deep: #9f1239;
+  --color-cake-soft: #ffe4e6;
+  --color-cake-paper: #fff5f7;
+  --color-brand-orange: #f97316;
+  --color-wed-rose: #b4466a;
+  --color-wed-dust: #d98ba1;
+  --color-wed-blush: #fbeef1;
+  --color-wed-gold: #c79a4a;
+  --color-wed-ink: #3a1f2b;
+  --color-wed-sage: oklch(0.68 0.065 145);
+  --color-wed-ivory: oklch(0.96 0.02 90);
+  --color-wed-champagne: oklch(0.83 0.055 75);
+  --color-wed-burgundy: oklch(0.39 0.12 15);
+  --color-wed-sky: oklch(0.76 0.065 230);
+  --color-wed-pearl: oklch(0.94 0.008 230);
+  --color-sos-pink: #ef5da8;
+  --color-sos-blush: #fdeef2;
+  --color-sos-lilac: #3eb489;
+  --color-sos-ink: #46271f;
+  --color-sos-cherry: #e64f6b;
+  --color-dot-red: #e11d48;
+  --color-dev-ink: #0b2138;
+  --color-dev-sky: #0ea5e9;
+  --color-dev-lime: #c6f432;
+  --color-dev-paper: #f3f8fc;
+  --color-art-amber: #e9a23b;
+  --color-art-coral: #e8613f;
+  --color-art-teal: #0f766e;
+  --color-art-plum: #6d3b6e;
+  --color-art-ink: #231a12;
+  --color-art-cream: #fbf5ea;
+  --color-stage-night: #170d26;
+  --color-stage-gold: #f5b83d;
+  --color-stage-red: #d93b54;
+  --color-stage-violet: #5b3fd1;
+  --color-stage-cream: #fff8ec;
+  --color-biz-ink: #0c2b27;
+  --color-biz-teal: #0f766e;
+  --color-biz-mint: #d7f1eb;
+  --color-biz-paper: #f5faf8;
+  --color-biz-amber: #f2a93b;
+  --font-wed-serif: "Playfair Display", Georgia, serif;
+  --font-wed-hand: "Caveat", "Segoe Script", cursive;
+  --color-blue-50:  hsl(39 45% 96%);
+  --color-blue-100: hsl(38 42% 91%);
+  --color-blue-200: hsl(37 38% 83%);
+  --color-blue-300: hsl(35 34% 72%);
+  --color-blue-400: hsl(29 44% 56%);
+  --color-blue-500: hsl(25 47% 43%);
+  --color-blue-600: hsl(23 50% 35%);
+  --color-blue-700: hsl(23 52% 28%);
+  --color-blue-800: hsl(23 52% 20%);
+  --color-blue-900: hsl(23 50% 13%);
+  --color-blue-950: hsl(23 48% 9%);
+
+  --color-yellow-400: hsl(35 75% 64%);
+  --color-yellow-500: hsl(35 68% 52%);
+  --color-brand-yellow: #d3a35c;
+  --color-brand-blue: #805538;
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-border: var(--primary-border);
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-border: var(--muted-border);
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-border: var(--accent-border);
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+
+  --color-sidebar: hsl(var(--sidebar));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-primary-border: var(--sidebar-primary-border);
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-accent-border: var(--sidebar-accent-border);
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-ring-offset-background: var(--background);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* LIGHT MODE */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --button-outline: rgba(0,0,0, .10);
+  --badge-outline: rgba(0,0,0, .05);
+
+  /* Automatic computation of border around primary / danger buttons */
+  --opaque-button-border-intensity: -8; /* In terms of percentages */
+
+  /* Backgrounds applied on top of other backgrounds when hovered/active */
+  --elevate-1: rgba(0,0,0, .03);
+  --elevate-2: rgba(0,0,0, .08);
+
+  /* Keep white cards distinct from the page canvas in light mode. */
+  --background: 39 34% 96%;
+  --foreground: 24 30% 17%;
+  --border: 35 24% 86%;
+  --card: 38 33% 99%;
+  --card-foreground: 24 30% 17%;
+  --card-border: 35 24% 86%;
+  --primary: 25 47% 43%;
+  --primary-foreground: 38 33% 99%;
+  --secondary: 38 35% 91%;
+  --secondary-foreground: 25 47% 25%;
+  --muted: 38 30% 93%;
+  --muted-foreground: 25 17% 46%;
+  --accent: 38 35% 91%;
+  --accent-foreground: 25 47% 25%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 35 25% 82%;
+  --ring: 25 47% 43%;
+  --popover: 38 33% 99%;
+  --popover-foreground: 24 30% 17%;
+  --popover-border: 35 24% 86%;
+  --sidebar: 25 47% 43%;
+  --sidebar-foreground: 38 33% 99%;
+  --sidebar-border: 25 50% 32%;
+  --sidebar-primary: 38 33% 99%;
+  --sidebar-primary-foreground: 25 47% 43%;
+  --sidebar-accent: 25 50% 32%;
+  --sidebar-accent-foreground: 38 33% 99%;
+  --sidebar-ring: 25 47% 43%;
+  
+  --chart-1: 25 47% 43%;
+  --chart-2: 35 67% 58%;
+  --chart-3: 143 24% 45%;
+  --chart-4: 24 24% 34%;
+  --chart-5: 40 44% 67%;
+
+  --app-font-sans: 'DM Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --app-font-serif: Georgia, serif;
+  --app-font-mono: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
+  --radius: 0.75rem;
+  --shadow-2xs: 0px 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-xs: 0px 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-sm: 0px 4px 12px rgba(15, 23, 42, 0.10), 0px 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0px 2px 6px rgba(15, 23, 42, 0.08), 0px 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0px 4px 10px rgba(15, 23, 42, 0.10), 0px 2px 4px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0px 8px 18px rgba(15, 23, 42, 0.12), 0px 3px 6px rgba(15, 23, 42, 0.05);
+  --shadow-xl: 0px 12px 26px rgba(15, 23, 42, 0.14), 0px 4px 8px rgba(15, 23, 42, 0.06);
+  --shadow-2xl: 0px 20px 40px rgba(15, 23, 42, 0.16);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+
+  /* Automatically computed borders - intensity can be controlled by the user by the --opaque-button-border-intensity setting */
+
+  /* Fallback for older browsers */
+  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --sidebar-accent-border: hsl(var(--sidebar-accent));
+  --sidebar-accent-border: hsl(from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --primary-border: hsl(var(--primary));
+  --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --secondary-border: hsl(var(--secondary));
+  --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --muted-border: hsl(var(--muted));
+  --muted-border: hsl(from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --accent-border: hsl(var(--accent));
+  --accent-border: hsl(from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --destructive-border: hsl(var(--destructive));
+  --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+}
+
+/* Give unshadowed white card surfaces a consistent light-mode elevation. */
+html:not(.dark) .bg-white.rounded-2xl.border:not([class*="shadow-"]),
+html:not(.dark) .bg-white.rounded-3xl.border:not([class*="shadow-"]) {
+  box-shadow: var(--shadow-sm);
 }
 
 .dark {
+  --button-outline: rgba(255,255,255, .10);
+  --badge-outline: rgba(255,255,255, .05);
+
+  --opaque-button-border-intensity: 9;
+
+  --elevate-1: rgba(255,255,255, .04);
+  --elevate-2: rgba(255,255,255, .09);
+
+  --background: 220 45% 7%;
+  --foreground: 210 40% 92%;
+  --border: 214 30% 18%;
+  --card: 220 40% 10%;
+  --card-foreground: 210 40% 92%;
+  --card-border: 214 30% 18%;
+  --sidebar: 207 99% 48%;
+  --sidebar-foreground: 0 0% 100%;
+  --sidebar-border: 207 100% 30%;
+  --sidebar-primary: 0 0% 100%;
+  --sidebar-primary-foreground: 207 99% 48%;
+  --sidebar-accent: 207 100% 32%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-ring: 207 99% 48%;
+  --popover: 220 40% 10%;
+  --popover-foreground: 210 40% 92%;
+  --popover-border: 207 30% 18%;
+  --primary: 207 99% 55%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 30% 16%;
+  --secondary-foreground: 210 40% 85%;
+  --muted: 220 30% 14%;
+  --muted-foreground: 214 20% 55%;
+  --accent: 220 30% 16%;
+  --accent-foreground: 210 40% 85%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 220 30% 18%;
+  --ring: 207 99% 55%;
+  --chart-1: 207 99% 55%;
+  --chart-2: 210 100% 50%;
+  --chart-3: 44 100% 50%;
+  --chart-4: 225 74% 55%;
+  --chart-5: 190 74% 45%;
+
+  --shadow-2xs: 0px 2px 4px rgba(0,0,0,0.4);
+  --shadow-xs:  0px 2px 4px rgba(0,0,0,0.4);
+  --shadow-sm:  0px 2px 6px rgba(0,0,0,0.45);
+  --shadow:     0px 4px 10px rgba(0,0,0,0.5);
+  --shadow-md:  0px 4px 14px rgba(0,0,0,0.55);
+  --shadow-lg:  0px 8px 20px rgba(0,0,0,0.6);
+  --shadow-xl:  0px 12px 28px rgba(0,0,0,0.65);
+  --shadow-2xl: 0px 20px 40px rgba(0,0,0,0.7);
+
   color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+
+  /* ── Nempo dark surface tokens ── */
+  --dm-bg:          #07111f;
+  --dm-card:        #0d1b2e;
+  --dm-card-hover:  #112236;
+  --dm-elevated:    #162840;
+  --dm-border:      rgba(100,160,255,0.10);
+  --dm-border-soft: rgba(100,160,255,0.06);
+  --dm-text-1:      #e2eeff;
+  --dm-text-2:      #8baad0;
+  --dm-text-3:      #506a8a;
+}
+
+/* ═══════════════════════════════════════════════
+   GLOBAL DARK MODE OVERRIDES – COMPREHENSIVE
+   (covers all Tailwind utility classes in pages)
+═══════════════════════════════════════════════ */
+
+/* ── Page / structural ── */
+.dark body { background-color: var(--dm-bg); color: var(--dm-text-1); }
+
+/* ── White surfaces → dark card ── */
+.dark .bg-white { background-color: var(--dm-card) !important; }
+.dark .bg-white\/10 { background-color: rgba(255,255,255,0.05) !important; }
+.dark .bg-white\/20 { background-color: rgba(255,255,255,0.08) !important; }
+.dark .bg-white\/50,
+.dark .bg-white\/60,
+.dark .bg-white\/70,
+.dark .bg-white\/80,
+.dark .bg-white\/90 { background-color: rgba(13,27,46,0.88) !important; }
+.dark .bg-white\/95 { background-color: rgba(7,17,31,0.96) !important; }
+
+/* ── Navbar / sticky bar ── */
+.dark .bg-white.sticky { background-color: rgba(7,17,31,0.97) !important;
+                          backdrop-filter: blur(20px) saturate(180%);
+                          border-bottom-color: var(--dm-border) !important; }
+
+/* ── Bottom nav mobile ── */
+.dark .bg-white.border-t { background-color: rgba(7,17,31,0.97) !important;
+                             border-top-color: var(--dm-border) !important; }
+
+/* ── Gray scale backgrounds ── */
+.dark .bg-gray-50  { background-color: var(--dm-bg) !important; }
+.dark .bg-gray-100 { background-color: var(--dm-card) !important; }
+.dark .bg-gray-200 { background-color: var(--dm-elevated) !important; }
+
+/* ── Custom bg-[hex] used in pages ── */
+.dark .bg-\[\#f8fafc\],
+.dark .bg-\[\#f5f7fa\],
+.dark .bg-\[\#f3f8ff\],
+.dark .bg-\[\#EBF3FF\],
+.dark .bg-\[\#f0f6ff\],
+.dark .bg-slate-50,
+.dark .bg-zinc-50,
+.dark .bg-neutral-50 { background-color: var(--dm-card) !important; }
+
+/* ── Colored badge / section backgrounds ── */
+.dark .bg-blue-50   { background-color: rgba(10,22,40,0.95)  !important; }
+.dark .bg-blue-100  { background-color: rgba(14,31,60,0.95)  !important; }
+.dark .bg-indigo-50 { background-color: rgba(10,16,42,0.95)  !important; }
+.dark .bg-violet-50 { background-color: rgba(18,14,32,0.95)  !important; }
+.dark .bg-purple-50 { background-color: rgba(20,8,42,0.95)   !important; }
+.dark .bg-emerald-50{ background-color: rgba(9,26,18,0.95)   !important; }
+.dark .bg-teal-50   { background-color: rgba(7,26,24,0.95)   !important; }
+.dark .bg-green-50  { background-color: rgba(8,26,14,0.95)   !important; }
+.dark .bg-amber-50  { background-color: rgba(26,20,8,0.95)   !important; }
+.dark .bg-yellow-50 { background-color: rgba(26,21,8,0.95)   !important; }
+.dark .bg-orange-50 { background-color: rgba(26,16,8,0.95)   !important; }
+.dark .bg-red-50    { background-color: rgba(30,12,12,0.95)  !important; }
+.dark .bg-pink-50   { background-color: rgba(26,12,20,0.95)  !important; }
+
+/* ── Gray-scale text ── */
+.dark .text-gray-900 { color: var(--dm-text-1)  !important; }
+.dark .text-gray-800 { color: #c8ddf5            !important; }
+.dark .text-gray-700 { color: #a8c0de            !important; }
+.dark .text-gray-600 { color: var(--dm-text-2)   !important; }
+.dark .text-gray-500 { color: #6a8dad            !important; }
+.dark .text-gray-400 { color: var(--dm-text-3)   !important; }
+.dark .text-gray-300 { color: #3d5a78            !important; }
+
+/* ── Colored text → lighter/more readable in dark ── */
+.dark .text-blue-500   { color: #60a5fa !important; }
+.dark .text-blue-600   { color: #60a5fa !important; }
+.dark .text-blue-700   { color: #93c5fd !important; }
+.dark .text-blue-800   { color: #bfdbfe !important; }
+.dark .text-indigo-600 { color: #818cf8 !important; }
+.dark .text-indigo-700 { color: #a5b4fc !important; }
+.dark .text-violet-600 { color: #a78bfa !important; }
+.dark .text-violet-700 { color: #c4b5fd !important; }
+.dark .text-purple-600 { color: #c084fc !important; }
+.dark .text-purple-700 { color: #d8b4fe !important; }
+.dark .text-emerald-500{ color: #34d399 !important; }
+.dark .text-emerald-600{ color: #34d399 !important; }
+.dark .text-emerald-700{ color: #6ee7b7 !important; }
+.dark .text-teal-600   { color: #2dd4bf !important; }
+.dark .text-teal-700   { color: #5eead4 !important; }
+.dark .text-green-600  { color: #4ade80 !important; }
+.dark .text-green-700  { color: #86efac !important; }
+.dark .text-amber-500  { color: #fbbf24 !important; }
+.dark .text-amber-600  { color: #fbbf24 !important; }
+.dark .text-amber-700  { color: #fcd34d !important; }
+.dark .text-yellow-600 { color: #facc15 !important; }
+.dark .text-yellow-700 { color: #fde047 !important; }
+.dark .text-orange-500 { color: #0194f3 !important; }
+.dark .text-orange-600 { color: #0194f3 !important; }
+.dark .text-orange-700 { color: #fdba74 !important; }
+.dark .text-red-500    { color: #f87171 !important; }
+.dark .text-red-600    { color: #f87171 !important; }
+.dark .text-red-700    { color: #fca5a5 !important; }
+.dark .text-pink-600   { color: #f472b6 !important; }
+.dark .text-pink-700   { color: #f9a8d4 !important; }
+.dark .text-rose-600   { color: #fb7185 !important; }
+.dark .text-rose-700   { color: #fda4af !important; }
+
+/* ── Gray borders – more visible values ── */
+.dark .border-gray-50  { border-color: rgba(100,160,255,0.12) !important; }
+.dark .border-gray-100 { border-color: rgba(100,160,255,0.16) !important; }
+.dark .border-gray-200 { border-color: rgba(100,160,255,0.22) !important; }
+.dark .border-gray-300 { border-color: rgba(100,160,255,0.28) !important; }
+
+/* ── Custom hex borders used in pages ── */
+.dark .border-\[\#dbe7f0\],
+.dark .border-\[\#cde6f2\],
+.dark .border-\[\#e2ecf5\] { border-color: var(--dm-border) !important; }
+
+/* ── Colored borders → dimmed in dark ── */
+.dark .border-blue-200   { border-color: rgba(96,165,250,0.22)  !important; }
+.dark .border-blue-300   { border-color: rgba(96,165,250,0.30)  !important; }
+.dark .border-indigo-200 { border-color: rgba(129,140,248,0.22) !important; }
+.dark .border-violet-200 { border-color: rgba(167,139,250,0.22) !important; }
+.dark .border-emerald-200{ border-color: rgba(52,211,153,0.20)  !important; }
+.dark .border-teal-200   { border-color: rgba(45,212,191,0.18)  !important; }
+.dark .border-green-200  { border-color: rgba(74,222,128,0.18)  !important; }
+.dark .border-amber-200  { border-color: rgba(251,191,36,0.18)  !important; }
+.dark .border-orange-200 { border-color: rgba(251,146,60,0.18)  !important; }
+.dark .border-red-200    { border-color: rgba(248,113,113,0.22) !important; }
+.dark .border-pink-200   { border-color: rgba(244,114,182,0.20) !important; }
+.dark .border-purple-200 { border-color: rgba(192,132,252,0.20) !important; }
+
+/* ── Divide ── */
+.dark .divide-gray-100 > * + * { border-color: var(--dm-border)            !important; }
+.dark .divide-gray-200 > * + * { border-color: rgba(100,160,255,0.13)      !important; }
+
+/* ── Ring ── */
+.dark .ring-gray-100 { --tw-ring-color: var(--dm-border); }
+.dark .ring-1, .dark .ring-2 { --tw-ring-color: rgba(100,160,255,0.18); }
+
+/* ── Input / form – transparent inputs stay transparent ── */
+.dark input,
+.dark textarea,
+.dark select { background-color: var(--dm-elevated) !important;
+               color: var(--dm-text-1)   !important;
+               border-color: var(--dm-border) !important; }
+/* transparent inputs inside wrappers MUST stay transparent */
+.dark input.bg-transparent,
+.dark textarea.bg-transparent { background-color: transparent !important; }
+.dark input::placeholder,
+.dark textarea::placeholder { color: var(--dm-text-3) !important; }
+
+/* ── Search / filter wrappers – elevated bg ── */
+.dark .bg-gray-50.border,
+.dark .bg-gray-50.rounded-xl,
+.dark .bg-gray-50.rounded-2xl,
+.dark .bg-gray-50.rounded-3xl { background-color: var(--dm-elevated) !important; }
+
+/* ── Scroll pill tabs / chips ── */
+.dark .bg-gray-50.rounded-full,
+.dark .bg-gray-100.rounded-full,
+.dark .bg-gray-100.rounded-xl,
+.dark .bg-white.rounded-full   { background-color: var(--dm-elevated) !important; }
+
+/* ── Hover states ── */
+.dark .hover\:bg-gray-50:hover  { background-color: var(--dm-elevated)   !important; }
+.dark .hover\:bg-gray-100:hover { background-color: var(--dm-card-hover)  !important; }
+.dark .hover\:bg-white:hover    { background-color: var(--dm-card-hover)  !important; }
+.dark .hover\:bg-gray-200:hover { background-color: var(--dm-elevated)    !important; }
+
+/* ── Group-hover text colors ── */
+.dark .group:hover .group-hover\:text-emerald-700 { color: #6ee7b7 !important; }
+.dark .group:hover .group-hover\:text-blue-700    { color: #93c5fd !important; }
+.dark .group:hover .group-hover\:text-teal-700    { color: #5eead4 !important; }
+.dark .group:hover .group-hover\:text-violet-700  { color: #c4b5fd !important; }
+
+/* ── Cards with shadow ── */
+.dark .shadow-sm { box-shadow: 0 2px 6px  rgba(0,0,0,0.50) !important; }
+.dark .shadow-md { box-shadow: 0 4px 14px rgba(0,0,0,0.58) !important; }
+.dark .shadow-lg { box-shadow: 0 8px 24px rgba(0,0,0,0.62) !important; }
+.dark .shadow-xl { box-shadow: 0 12px 32px rgba(0,0,0,0.68) !important; }
+
+/* ── Focus-within: adjust ring for dark ── */
+.dark .focus-within\:ring-2 { --tw-ring-color: rgba(0,100,210,0.30) !important; }
+.dark .focus-within\:border-\[\#0194f3\]:focus-within { border-color: #3b82f6 !important; }
+
+/* ── Slate color full set ── */
+.dark .bg-slate-50  { background-color: var(--dm-bg)       !important; }
+.dark .bg-slate-100 { background-color: var(--dm-elevated)  !important; }
+.dark .bg-slate-200 { background-color: var(--dm-card-hover)!important; }
+.dark .text-slate-900 { color: var(--dm-text-1)  !important; }
+.dark .text-slate-800 { color: #c8ddf5           !important; }
+.dark .text-slate-700 { color: #94a3b8           !important; }
+.dark .text-slate-600 { color: #8baad0           !important; }
+.dark .text-slate-500 { color: #6a8dad           !important; }
+.dark .text-slate-400 { color: var(--dm-text-3)  !important; }
+.dark .border-slate-100 { border-color: rgba(100,160,255,0.14) !important; }
+.dark .border-slate-200 { border-color: rgba(100,160,255,0.20) !important; }
+.dark .border-slate-300 { border-color: rgba(100,160,255,0.26) !important; }
+
+/* ── Zinc / Stone / Neutral ── */
+.dark .bg-zinc-50,   .dark .bg-stone-50,   .dark .bg-neutral-50  { background-color: var(--dm-bg) !important; }
+.dark .bg-zinc-100,  .dark .bg-stone-100,  .dark .bg-neutral-100 { background-color: var(--dm-elevated) !important; }
+.dark .text-zinc-700,.dark .text-stone-700,.dark .text-neutral-700{ color: #94a3b8 !important; }
+.dark .text-zinc-600,.dark .text-stone-600,.dark .text-neutral-600{ color: #8baad0 !important; }
+
+/* ── Light 100-level colored borders (Buddy panel etc.) ── */
+.dark .border-violet-100 { border-color: rgba(167,139,250,0.22) !important; }
+.dark .border-purple-100 { border-color: rgba(192,132,252,0.20) !important; }
+.dark .border-amber-100  { border-color: rgba(251,191,36,0.20)  !important; }
+.dark .border-orange-100 { border-color: rgba(251,146,60,0.18)  !important; }
+.dark .border-emerald-100{ border-color: rgba(52,211,153,0.20)  !important; }
+.dark .border-teal-100   { border-color: rgba(45,212,191,0.18)  !important; }
+.dark .border-green-100  { border-color: rgba(74,222,128,0.16)  !important; }
+.dark .border-red-100    { border-color: rgba(248,113,113,0.20) !important; }
+.dark .border-rose-100   { border-color: rgba(251,113,133,0.18) !important; }
+.dark .border-blue-100   { border-color: rgba(96,165,250,0.20)  !important; }
+.dark .border-indigo-100 { border-color: rgba(129,140,248,0.20) !important; }
+
+/* ── Hover: border colors ── */
+.dark .hover\:border-gray-300:hover   { border-color: rgba(100,160,255,0.28) !important; }
+.dark .hover\:border-blue-300:hover   { border-color: rgba(96,165,250,0.35)  !important; }
+.dark .hover\:border-violet-300:hover { border-color: rgba(167,139,250,0.35) !important; }
+.dark .hover\:border-amber-300:hover  { border-color: rgba(251,191,36,0.30)  !important; }
+.dark .hover\:border-emerald-300:hover{ border-color: rgba(52,211,153,0.30)  !important; }
+.dark .hover\:border-teal-300:hover   { border-color: rgba(45,212,191,0.28)  !important; }
+.dark .hover\:border-red-300:hover    { border-color: rgba(248,113,113,0.30) !important; }
+
+/* ── Hover: text colors ── */
+.dark .hover\:text-gray-600:hover  { color: var(--dm-text-2)  !important; }
+.dark .hover\:text-gray-700:hover  { color: #c8ddf5           !important; }
+.dark .hover\:text-gray-800:hover  { color: var(--dm-text-1)  !important; }
+.dark .hover\:text-gray-900:hover  { color: var(--dm-text-1)  !important; }
+.dark .hover\:text-blue-700:hover  { color: #60a5fa           !important; }
+.dark .hover\:text-\[\#0194f3\]:hover { color: #60a5fa         !important; }
+.dark .hover\:text-emerald-700:hover { color: #34d399          !important; }
+.dark .hover\:text-amber-500:hover   { color: #fbbf24          !important; }
+
+/* ── Hover: bg blue-50 ── */
+.dark .hover\:bg-blue-50:hover { background-color: rgba(10,22,40,0.80) !important; }
+.dark .hover\:bg-emerald-50:hover { background-color: rgba(9,26,18,0.80) !important; }
+.dark .hover\:bg-amber-50:hover   { background-color: rgba(26,20,8,0.80) !important; }
+
+/* ── Custom hex text → lightened in dark ── */
+.dark .text-\[\#0194f3\]  { color: #60a5fa !important; }
+.dark .text-\[\#001E6E\]  { color: #93c5fd !important; }
+.dark .text-\[\#001553\]  { color: #bfdbfe !important; }
+
+/* ── Custom hex backgrounds in pages ── */
+.dark .bg-\[\#CCE0FF\]  { background-color: rgba(96,165,250,0.30) !important; }
+.dark .border-\[\#CCE0FF\] { border-color: rgba(96,165,250,0.25) !important; }
+.dark .bg-\[\#0194f3\]  { /* keep brand blue active states */ }
+
+/* ── Gradient from/to – pastel backgrounds (Buddy panel etc.) ── */
+.dark .from-violet-50  { --tw-gradient-from: #120e20 !important; }
+.dark .to-purple-50    { --tw-gradient-to:   #14082a !important; }
+.dark .from-amber-50   { --tw-gradient-from: #1a1408 !important; }
+.dark .to-orange-50    { --tw-gradient-to:   #1a1008 !important; }
+.dark .from-emerald-50 { --tw-gradient-from: #091a12 !important; }
+.dark .to-teal-50      { --tw-gradient-to:   #071a18 !important; }
+.dark .from-red-50     { --tw-gradient-from: #1e0c0c !important; }
+.dark .to-rose-50      { --tw-gradient-to:   #1a0c14 !important; }
+.dark .from-blue-50    { --tw-gradient-from: #0a1628 !important; }
+.dark .to-indigo-50    { --tw-gradient-to:   #0a102a !important; }
+.dark .from-gray-50    { --tw-gradient-from: var(--dm-bg) !important; }
+.dark .to-gray-100     { --tw-gradient-to:   var(--dm-card) !important; }
+
+/* ── hover:shadow-violet-100 / amber-100 etc. → neutralize ── */
+.dark .hover\:shadow-violet-100 { --tw-shadow-color: rgba(109,40,217,0.20) !important; }
+.dark .hover\:shadow-amber-100  { --tw-shadow-color: rgba(180,83,9,0.20)   !important; }
+.dark .hover\:shadow-emerald-100{ --tw-shadow-color: rgba(5,150,105,0.20)  !important; }
+.dark .hover\:shadow-md:hover   { box-shadow: 0 4px 14px rgba(0,0,0,0.55) !important; }
+
+/* ── bg-gray-400/500/600/700/800/900 ── */
+.dark .bg-gray-400 { background-color: var(--dm-text-2)   !important; }
+.dark .bg-gray-500 { background-color: #506a8a             !important; }
+.dark .bg-gray-600 { background-color: #7a9cbc             !important; }
+.dark .bg-gray-700 { background-color: #2a3e56             !important; }
+.dark .bg-gray-800 { background-color: #1a2c3e             !important; }
+.dark .bg-gray-900 { background-color: #0a0f1a             !important; }
+
+/* ── Ring overrides ── */
+.dark .ring-white  { --tw-ring-color: var(--dm-bg)         !important; }
+.dark .ring-gray-100 { --tw-ring-color: rgba(100,160,255,0.14) !important; }
+
+/* ── Hover bg with opacity modifier ── */
+.dark .hover\:bg-emerald-50\/50:hover { background-color: rgba(9,26,18,0.40) !important; }
+.dark .hover\:bg-amber-50\/50:hover   { background-color: rgba(26,20,8,0.40) !important; }
+
+/* ── Divider inline (home.tsx) ── */
+.dark .bg-\[\#E5E7EB\] { background-color: rgba(100,160,255,0.15) !important; }
+
+/* ── Custom bg-[#EFF6FF] more-menu icon box ── */
+.dark .bg-\[\#EFF6FF\] { background-color: rgba(96,165,250,0.12) !important; }
+.dark .bg-\[\#E0F2FE\] { background-color: rgba(14,165,233,0.10) !important; }
+.dark .bg-\[\#EDE9FE\] { background-color: rgba(139,92,246,0.10) !important; }
+.dark .bg-\[\#E0E7FF\] { background-color: rgba(99,102,241,0.10) !important; }
+.dark .bg-\[\#FEE2E2\] { background-color: rgba(239,68,68,0.10)  !important; }
+.dark .bg-\[\#FEF3C7\] { background-color: rgba(245,158,11,0.10) !important; }
+.dark .bg-\[\#D1FAE5\] { background-color: rgba(16,185,129,0.10) !important; }
+
+/* ── Dark mode transition ── */
+html { transition: background-color 0.35s ease, color 0.35s ease; }
+*, *::before, *::after { transition-property: background-color, border-color, color, box-shadow;
+                          transition-duration: 200ms;
+                          transition-timing-function: ease; }
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+@keyframes float-delayed {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes ripple {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+@keyframes aurora {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
+.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-float-delayed { animation: float-delayed 5s ease-in-out infinite 1s; }
+.animate-ripple { animation: ripple 2s ease-out infinite; }
+.animate-aurora { 
+  background: linear-gradient(-45deg, #001553, #0194f3, #1A8FFF, #002494);
+  background-size: 400% 400%;
+  animation: aurora 8s ease infinite;
 }
 
 @layer base {
   * {
-    border-color: var(--color-border);
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    @apply font-sans antialiased bg-background text-foreground;
+    font-feature-settings: 'cv01' on, 'cv02' on, 'cv03' on, 'cv04' on, 'cv09' on;
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
   }
+
+  h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -0.02em;
+    font-feature-settings: 'cv01' on, 'cv02' on, 'cv03' on, 'cv04' on, 'cv09' on;
+  }
+
+  img {
+    image-rendering: auto;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(207 99% 48%);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  button, a {
+    transition-property: color, background-color, border-color, box-shadow, opacity, transform, filter;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  input, textarea, select {
+    transition-property: border-color, box-shadow, background-color;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* Nempo cashier surface: neutral blue paper, strong blue actions, operational contrast. */
+.nempo-pos {
+  --pos-paper: #ffffff;
+  --pos-canvas: #f2f7fc;
+  --pos-line: #d0e0f2;
+  --pos-ink: #163c65;
+  --pos-muted: #6b88a3;
+  --pos-coffee: #0064d2;
+  --pos-coffee-dark: #163c65;
+  font-family: var(--app-font-sans);
+}
+
+.nempo-pos .bg-white { background-color: var(--pos-paper) !important; }
+.nempo-pos .bg-slate-50 { background-color: #eef5fc !important; }
+.nempo-pos .bg-slate-100 { background-color: #e1effd !important; }
+.nempo-pos .border-slate-100,
+.nempo-pos .border-slate-200 { border-color: var(--pos-line) !important; }
+.nempo-pos .text-slate-900,
+.nempo-pos .text-gray-900 { color: var(--pos-ink) !important; }
+.nempo-pos .text-slate-800,
+.nempo-pos .text-gray-800 { color: #355d83 !important; }
+.nempo-pos .text-slate-700,
+.nempo-pos .text-gray-700 { color: #355d83 !important; }
+.nempo-pos .text-slate-600,
+.nempo-pos .text-gray-600 { color: #4f7294 !important; }
+.nempo-pos .text-slate-500,
+.nempo-pos .text-gray-500,
+.nempo-pos .text-slate-400,
+.nempo-pos .text-gray-400 { color: var(--pos-muted) !important; }
+.nempo-pos .bg-orange-500 { background-color: var(--pos-coffee) !important; }
+.nempo-pos .hover\:bg-orange-600:hover { background-color: #004fa8 !important; }
+.nempo-pos .text-orange-600,
+.nempo-pos .text-orange-700 { color: var(--pos-coffee) !important; }
+.nempo-pos .bg-orange-50 { background-color: #eaf3ff !important; }
+.nempo-pos .bg-orange-100 { background-color: #d7e9fc !important; }
+.nempo-pos .border-orange-100,
+.nempo-pos .border-orange-200 { border-color: #a9c9eb !important; }
+.nempo-pos .focus\:border-orange-400:focus { border-color: #0064d2 !important; }
+.nempo-pos .focus\:ring-orange-100:focus { --tw-ring-color: rgb(0 100 210 / 0.2) !important; }
+.nempo-pos .bg-emerald-50 { background-color: #eef6f0 !important; }
+.nempo-pos .text-emerald-600,
+.nempo-pos .text-emerald-700 { color: #47705d !important; }
+.nempo-pos .border-emerald-200 { border-color: #cfe0d4 !important; }
+.nempo-pos .bg-red-50 { background-color: #f6e7e2 !important; }
+.nempo-pos .text-red-500,
+.nempo-pos .text-red-600 { color: #a65d4c !important; }
+.nempo-pos .bg-blue-50 { background-color: #eaf3ff !important; }
+.nempo-pos .text-blue-600 { color: #0064d2 !important; }
+.nempo-pos .bg-violet-50 { background-color: #eef4fc !important; }
+.nempo-pos .text-violet-600 { color: #315d91 !important; }
+.nempo-pos .bg-gray-900 { background-color: var(--pos-coffee-dark) !important; }
+.nempo-pos .shadow-orange-500\/20 { --tw-shadow-color: rgb(0 100 210 / 0.2) !important; }
+
+/* POS refinement: a quiet, high-contrast work surface for fast service. */
+.nempo-pos {
+  --pos-surface: #ffffff;
+  --pos-surface-2: #eef5fc;
+  --pos-line-strong: #a9c9eb;
+  --pos-ink-soft: #355d83;
+  background:
+    radial-gradient(circle at 8% 0%, rgba(0, 100, 210, 0.08), transparent 32rem),
+    var(--pos-canvas);
+}
+
+.nempo-pos .pos-shell {
+  isolation: isolate;
+}
+
+.nempo-pos .pos-topbar {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 30;
+  border-color: var(--pos-line-strong);
+  box-shadow: 0 10px 24px rgba(22, 60, 101, 0.08);
+}
+
+.nempo-pos .pos-brand-mark {
+  box-shadow: inset 0 -3px 0 rgba(0, 55, 125, 0.2);
+}
+
+.nempo-pos .pos-page-heading h1 {
+  letter-spacing: -0.04em;
+}
+
+.nempo-pos .pos-operations > * {
+  box-shadow: 0 2px 8px rgba(22, 60, 101, 0.06);
+}
+
+.nempo-pos .pos-queue {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.72), transparent 54%),
+    #e5f1fc;
+}
+
+.nempo-pos .pos-metric-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 116px;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.nempo-pos .pos-metric-card::after {
+  position: absolute;
+  right: -1.75rem;
+  bottom: -2.5rem;
+  width: 6rem;
+  height: 6rem;
+  border: 1px solid rgba(0, 100, 210, 0.1);
+  border-radius: 999px;
+  content: "";
+}
+
+.nempo-pos .pos-metric-card:hover {
+  border-color: #79aee4;
+  box-shadow: 0 8px 18px rgba(0, 100, 210, 0.12);
+  transform: translateY(-2px);
+}
+
+.nempo-pos .pos-menu-panel,
+.nempo-pos .pos-order-panel {
+  border-color: var(--pos-line-strong);
+  box-shadow: 0 3px 12px rgba(22, 60, 101, 0.07);
+}
+
+.nempo-pos .pos-menu-panel > div:first-child {
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.nempo-pos .pos-order-panel {
+  background: var(--pos-surface);
+}
+
+/* Keep fixed mobile chrome clear of iOS home indicators and Android gesture bars. */
+.nempo-footer-shell {
+  padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 1024px) {
+  .nempo-footer-shell {
+    padding-bottom: 2rem;
+  }
+}
+
+.nempo-pos .pos-order-panel > header {
+  background: #f4f8fd;
+  border-color: var(--pos-line-strong);
+}
+
+.nempo-pos .pos-order-panel > footer {
+  background: #eef5fc;
+  border-color: var(--pos-line-strong);
+}
+
+.nempo-pos .pos-order-panel input,
+.nempo-pos .pos-order-panel textarea,
+.nempo-pos .pos-order-panel select {
+  border-color: #bfd5ee;
+}
+
+.nempo-pos .pos-order-panel input:focus,
+.nempo-pos .pos-order-panel textarea:focus,
+.nempo-pos .pos-order-panel select:focus {
+  box-shadow: 0 0 0 3px rgba(0, 100, 210, 0.18);
+}
+
+.nempo-pos article.group {
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.nempo-pos article.group:hover {
+  transform: translateY(-2px);
+}
+
+.nempo-pos article.group > button:first-child:focus-visible {
+  outline-offset: -3px;
+}
+
+.nempo-pos [data-barcode-input] {
+  letter-spacing: 0.02em;
+}
+
+.nempo-pos .fixed.bottom-4 > button,
+.nempo-pos .fixed.bottom-5 > button {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 639px) {
+  .nempo-pos .pos-topbar {
+    top: 0;
+    margin-inline: -0.125rem;
+  }
+
+  .nempo-pos .pos-operations {
+    margin-top: 0.75rem;
+  }
+
+  .nempo-pos .pos-ops-side {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nempo-pos .pos-page-heading {
+    align-items: stretch;
+  }
+
+  .nempo-pos .pos-page-heading > div:last-child {
+    width: 100%;
+  }
+
+  .nempo-pos .pos-page-heading > div:last-child > button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .nempo-pos .pos-metric-card {
+    min-height: 108px;
+    padding: 0.75rem;
+  }
+
+  .nempo-pos .pos-metric-card p:nth-last-child(1) {
+    font-size: 0.58rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nempo-pos *,
+  .nempo-pos *::before,
+  .nempo-pos *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/**
+ * Using the elevate system.
+ * Automatic contrast adjustment.
+ *
+ * <element className="hover-elevate" />
+ * <element className="active-elevate-2" />
+ *
+ * // Using the tailwind utility when a data attribute is "on"
+ * <element className="toggle-elevate data-[state=on]:toggle-elevated" />
+ * // Or manually controlling the toggle state
+ * <element className="toggle-elevate toggle-elevated" />
+ *
+ * Elevation systems have to handle many states.
+ * - not-hovered, vs. hovered vs. active  (three mutually exclusive states)
+ * - toggled or not
+ * - focused or not (this is not handled with these utilities)
+ *
+ * Even without handling focused or not, this is six possible combinations that
+ * need to be distinguished from eachother visually.
+ */
+@layer utilities {
+
+  /* Hide ugly search cancel button in Chrome until we can style it properly */
+  input[type="search"]::-webkit-search-cancel-button {
+    @apply hidden;
+  }
+
+  /* Placeholder styling for contentEditable div */
+  [contenteditable][data-placeholder]:empty::before {
+    content: attr(data-placeholder);
+    color: hsl(var(--muted-foreground));
+    pointer-events: none;
+  }
+
+  /* .no-default-hover-elevate/no-default-active-elevate is an escape hatch so consumers of
+   * buttons/badges can remove the automatic brightness adjustment on interactions
+   * and program their own. */
+  .no-default-hover-elevate {}
+
+  .no-default-active-elevate {}
+
+
+  /**
+   * Toggleable backgrounds go behind the content. Hoverable/active goes on top.
+   * This way they can stack/compound. Both will overlap the parent's borders!
+   * So borders will be automatically adjusted both on toggle, and hover/active,
+   * and they will be compounded.
+   */
+  .toggle-elevate::before,
+  .toggle-elevate-2::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    /*border-radius: inherit;   match rounded corners */
+    border-radius: inherit;
+    z-index: -1;
+    /* sits behind content but above backdrop */
+  }
+
+  .toggle-elevate.toggle-elevated::before {
+    background-color: var(--elevate-2);
+  }
+
+  /* If there's a 1px border, adjust the inset so that it covers that parent's border */
+  .border.toggle-elevate::before {
+    inset: -1px;
+  }
+
+  /* Does not work on elements with overflow:hidden! */
+  .hover-elevate:not(.no-default-hover-elevate),
+  .active-elevate:not(.no-default-active-elevate),
+  .hover-elevate-2:not(.no-default-hover-elevate),
+  .active-elevate-2:not(.no-default-active-elevate) {
+    position: relative;
+    z-index: 0;
+  }
+
+  .hover-elevate:not(.no-default-hover-elevate)::after,
+  .active-elevate:not(.no-default-active-elevate)::after,
+  .hover-elevate-2:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:not(.no-default-active-elevate)::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    /*border-radius: inherit;   match rounded corners */
+    border-radius: inherit;
+    z-index: 999;
+    /* sits in front of content */
+  }
+
+  .hover-elevate:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-1);
+  }
+
+  .hover-elevate-2:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-2);
+  }
+
+  /* If there's a 1px border, adjust the inset so that it covers that parent's border */
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate-2:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate-2:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
+    inset: -1px;
+  }
+}
+
+/* Hide scrollbars globally for scrollbar-hide and scrollbar-none classes */
+.scrollbar-hide,
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar,
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* ═══════════════════════════════════════════════
+   OVERFLOW LOCK — horizontal bleed prevention
+   Safe for desktop (only overflow-x hidden here)
+   Touch-specific rules are in @media (pointer:coarse)
+═══════════════════════════════════════════════ */
+
+/* Root horizontal lock — safe on ALL devices,
+   does not affect desktop mouse/wheel scrolling */
+html, body, #root {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+/* Hide ALL scrollbars on touch/mobile devices */
+@media (pointer: coarse) {
+  * {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+/* Touch devices only: contain horizontal overscroll
+   and enable smooth momentum scroll on iOS */
+@media (pointer: coarse) {
+  .overflow-x-auto,
+  .overflow-x-scroll {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+
+  .scrollbar-hide {
+    overscroll-behavior-x: contain;
+  }
+}
+
+/* ── MOBILE CARD SLIDERS ─────────────────────────────────────
+   Card collections become swipeable on phones and return to
+   their normal grid layout from the sm breakpoint upward. */
+.touch-card-row {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+
+.mobile-card-slider {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 0.25rem;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pinch-zoom;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 0.25rem;
+}
+
+.mobile-card-slider::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.mobile-card-slider > * {
+  flex: 0 0 min(88%, 24rem);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+/* Home highlights show two cards at once on phones instead of one oversized card. */
+@media (max-width: 639px) {
+  .home-feature-card-slider > * {
+    flex-basis: calc((100% - 1rem) / 2);
+  }
+}
+
+@media (min-width: 640px) {
+  .mobile-card-slider {
+    display: grid;
+    overflow-x: visible;
+    scroll-snap-type: none;
+    touch-action: auto;
+    padding-bottom: 0;
+  }
+
+  .mobile-card-slider > * {
+    flex: initial;
+  }
+}
+
+@keyframes cafe-ticker {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes cafe-zigzag {
+  0%, 100% {
+    transform:
+      translate3d(0, calc(var(--cafe-arc-y) - var(--cafe-zigzag-y)), 0)
+      rotate(calc(var(--cafe-arc-r) + var(--cafe-zigzag-r-negative)));
+  }
+  25% {
+    transform:
+      translate3d(var(--cafe-zigzag-x), calc(var(--cafe-arc-y) + var(--cafe-zigzag-y)), 0)
+      rotate(calc(var(--cafe-arc-r) + var(--cafe-zigzag-r)));
+  }
+  50% {
+    transform:
+      translate3d(var(--cafe-zigzag-x-negative), calc(var(--cafe-arc-y) - var(--cafe-zigzag-y)), 0)
+      rotate(calc(var(--cafe-arc-r) + var(--cafe-zigzag-r-negative)));
+  }
+  75% {
+    transform:
+      translate3d(var(--cafe-zigzag-x), calc(var(--cafe-arc-y) + var(--cafe-zigzag-y)), 0)
+      rotate(calc(var(--cafe-arc-r) + var(--cafe-zigzag-r)));
+  }
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-33.333%); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-8px); }
+  40%       { transform: translateX(8px); }
+  60%       { transform: translateX(-6px); }
+  80%       { transform: translateX(6px); }
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes komunitas-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Kala Muda kegiatan slider */
+.kg-progress { width: 0; animation-name: kg-progress; animation-timing-function: linear; animation-fill-mode: forwards; }
+@keyframes kg-progress { to { width: 100%; } }
+.kg-card-active { animation: kg-float 4s ease-in-out infinite; }
+@keyframes kg-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+.kg-shine { background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.28) 50%, transparent 65%); background-size: 250% 100%; animation: kg-shine 1.4s ease-out .3s both; }
+@keyframes kg-shine { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) { .kg-card-active, .kg-shine { animation: none; } }
+/* Nempo Feed slide 51: engagement post on slide 50's stage frame (shares the nsd- tokens above). */
+.nar-root {
+  --nar-question-fill: #ffd21f;
+  --nar-question-outline: #07124e;
+  --nar-question-extrude: 0 .35cqw 0 #0a1a66, 0 .7cqw 0 #0a1a66, 0 1.05cqw 0 #0a1a66, 0 1.4cqw 0 #071250, 0 2.2cqw 2.6cqw color-mix(in srgb, #04140a 60%, transparent);
+  --nar-panel-fill: linear-gradient(180deg, color-mix(in srgb, #2a0d5c 92%, transparent) 0%, color-mix(in srgb, #14063a 94%, transparent) 100%);
+  --nar-row-fill: linear-gradient(90deg, color-mix(in srgb, #ffffff 16%, transparent) 0%, color-mix(in srgb, #ffffff 6%, transparent) 100%);
+  --nar-row-line: color-mix(in srgb, #ffd23a 45%, transparent);
+  --nar-panel-shadow: 0 0 0 .5cqw #8f1408, 0 0 3cqw color-mix(in srgb, #ff4fb0 45%, transparent), 0 1.6cqw 3cqw color-mix(in srgb, #04140a 60%, transparent);
+  --nar-neon-pink: #ff6fc8;
+  --nar-comment-fill: linear-gradient(180deg, #ffffff 0%, #f4ecff 100%);
+  --nar-comment-ink: #2a0d5c;
+  --nar-muted-ink: #7a6a99;
+}
+.nar-root {
+  --nar-beam-pink: linear-gradient(180deg, color-mix(in srgb, #ff5fc4 85%, transparent) 0%, color-mix(in srgb, #ff5fc4 28%, transparent) 45%, transparent 100%);
+  --nar-beam-gold: linear-gradient(180deg, color-mix(in srgb, #ffe46b 85%, transparent) 0%, color-mix(in srgb, #ffe46b 26%, transparent) 45%, transparent 100%);
+  --nar-lamp-pink: radial-gradient(circle, #ffffff 0%, color-mix(in srgb, #ff6fd0 85%, transparent) 18%, color-mix(in srgb, #ff3fb0 30%, transparent) 42%, transparent 70%);
+  --nar-lamp-gold: radial-gradient(circle, #ffffff 0%, color-mix(in srgb, #ffe46b 85%, transparent) 18%, color-mix(in srgb, #ffb200 30%, transparent) 42%, transparent 70%);
+  --nar-chase-filter: brightness(1.9) saturate(1.5);
+  --nar-chase-mask: linear-gradient(180deg, transparent 0%, transparent 38%, #000 47%, #000 53%, transparent 62%, transparent 100%);
+  --nar-row-hot: linear-gradient(90deg, color-mix(in srgb, #ff5fc4 55%, transparent) 0%, color-mix(in srgb, #8a4dff 40%, transparent) 100%);
+  --nar-row-glow: color-mix(in srgb, #ff5fc4 70%, transparent);
+}
+/* Nempo Feed slide 52: "Hari Ini!" day-of reminder on the same stage (shares the nsd-/nar- tokens above). */
+.nhi-root {
+  --nhi-headline-extrude: 0 .35cqw 0 #0a1a66, 0 .7cqw 0 #0a1a66, 0 1.05cqw 0 #0a1a66, 0 1.4cqw 0 #071250, 0 2.2cqw 2.6cqw color-mix(in srgb, #04140a 60%, transparent);
+  --nhi-time-shadow: 0 .45cqw 0 #8f1408, 0 0 1.6cqw color-mix(in srgb, #ffe03a 35%, transparent);
+  --nhi-time-shadow-hot: 0 .45cqw 0 #8f1408, 0 0 3.4cqw color-mix(in srgb, #ffe03a 85%, transparent);
+  --nhi-end-shadow: 0 .4cqw 0 #d23f86, 0 0 1.8cqw color-mix(in srgb, #ff5fc4 70%, transparent);
+  --nhi-neon-gold: color-mix(in srgb, #ffd23a 55%, transparent);
+  --nhi-pill-glow: drop-shadow(0 0 1.2cqw color-mix(in srgb, #ffe46b 80%, transparent));
+}
+
+/* Nempo Feed slide 63: Vibez-Fest-style Bajidoran DJ poster (warm sunset festival palette). */
+.nbx-root {
+  --nbx-sky: #f7a35c;
+  --nbx-haze: linear-gradient(180deg, color-mix(in srgb, #b8380e 62%, transparent) 0%, color-mix(in srgb, #d9541a 28%, transparent) 14%, transparent 30%, transparent 70%, color-mix(in srgb, #ffcf9a 38%, transparent) 82%, color-mix(in srgb, #ffe0b8 62%, transparent) 100%);
+  --nbx-fade: linear-gradient(180deg, transparent 0%, color-mix(in srgb, #ff9a4a 30%, transparent) 30%, color-mix(in srgb, #e9692a 72%, transparent) 62%, color-mix(in srgb, #c8501c 88%, transparent) 100%);
+  --nbx-white: #ffffff;
+  --nbx-cream: #fff4e2;
+  --nbx-ink: #2a1205;
+  --nbx-ink-soft: #7a3e17;
+  --nbx-text-shadow: 0 .3cqw 1.4cqw color-mix(in srgb, #5a1a02 70%, transparent);
+  --nbx-title-shadow: drop-shadow(0 1.4cqw 2.4cqw color-mix(in srgb, #6a1f00 45%, transparent));
+  --nbx-cutout-shadow: drop-shadow(0 1cqw 2.4cqw color-mix(in srgb, #5a1a02 40%, transparent));
+  --nbx-tag-shadow: 0 .5cqw 0 #ff8a1e;
+  --nbx-label-glow: 0 0 1.2cqw #fff4e2, 0 0 2.4cqw #fff4e2;
+  --nbx-pill-shadow: 0 .6cqw 1.6cqw color-mix(in srgb, #5a1a02 35%, transparent);
+  --nbx-pill-gold: linear-gradient(90deg, #ffc477 0%, #ff9a3c 100%);
+  --nbx-pill-pink: linear-gradient(90deg, #ffb3d1 0%, #ff6fae 100%);
+  --nbx-pill-violet: linear-gradient(90deg, #a77bff 0%, #6a3cf0 100%);
+  --nbx-time-shadow: 0 .4cqw 0 #c2410c, 0 0 1.8cqw color-mix(in srgb, #8a2a00 55%, transparent);
+  --nbx-tag-fill: linear-gradient(90deg, #ffb25c 0%, #ff7a1a 100%);
+  --nbx-box: linear-gradient(90deg, #fff1dc 0%, #ffc988 100%);
+  --nbx-box-solid: #ffe7c6;
+  --nbx-box-shadow: 0 .8cqw 2cqw color-mix(in srgb, #5a1a02 35%, transparent), inset 0 0 0 .3cqw color-mix(in srgb, #ffffff 70%, transparent);
+  --nbx-contact: #263442;
+}
+
+/* Nempo Story 02: transparent-centred live-report frame in the Bajidoran poster palette. */
+.nslr-root {
+  --nslr-cream: #fff4e2;
+  --nslr-gold: #ffc477;
+  --nslr-gold-light: #ffe0b8;
+  --nslr-ink: #2a1205;
+  --nslr-panel-top: linear-gradient(135deg, #9e2d0a 0%, #d9541a 46%, #f7a35c 100%);
+  --nslr-panel-bottom: linear-gradient(135deg, #f7a35c 0%, #d9541a 52%, #9e2d0a 100%);
+  --nslr-panel-side: linear-gradient(180deg, #c8501c 0%, #f7a35c 48%, #c8501c 100%);
+  --nslr-pattern: repeating-linear-gradient(115deg, transparent 0, transparent 3.2cqw, color-mix(in srgb, #fff4e2 12%, transparent) 3.2cqw, color-mix(in srgb, #fff4e2 12%, transparent) 3.55cqw);
+  --nslr-inner-line: color-mix(in srgb, #ffe0b8 72%, transparent);
+  --nslr-live-dot: #fff4e2;
+  --nslr-panel-shadow: 0 1.2cqw 2.8cqw color-mix(in srgb, #5a1a02 32%, transparent);
+  --nslr-panel-shadow-reverse: 0 -1.2cqw 2.8cqw color-mix(in srgb, #5a1a02 32%, transparent);
+  --nslr-title-shadow: 0 .45cqw 0 #9e2d0a, 0 1cqw 2.2cqw color-mix(in srgb, #5a1a02 58%, transparent);
+  --nslr-text-shadow: 0 .3cqw 1.2cqw color-mix(in srgb, #5a1a02 70%, transparent);
+  --nslr-live-glow: 0 0 1.8cqw color-mix(in srgb, #fff4e2 75%, transparent);
+}
+
+/* Nempo Bar Bumper: reusable NEMPO event bumper palette (retro city-pop billboard cityscape). */
+.nbb-tool, .nbb-tab {
+  --nbb-ink: #04060c;
+  --nbb-ink-2: #0b1226;
+  --nbb-white: #ffffff;
+  --nbb-gold: #ffd23a;
+  --nbb-magenta: #ff3d8b;
+  --nbb-cyan: #43e8ff;
+  --nbb-curtain: #a91636;
+  --nbb-curtain-hi: #df3554;
+  --nbb-curtain-shadow: #380914;
+  --nbb-shadow: 0 14px 40px rgba(4, 6, 12, 0.45);
+  --nbb-sky: #0a63c9;
+  --nbb-sky-hi: #2f9bea;
+  --nbb-sky-deep: #0b3f8f;
+  --nbb-blue: #1d428a;
+  --nbb-blue-deep: #11326c;
+  --nbb-green: #0e8a38;
+  --nbb-green-hi: #16a34a;
+  --nbb-red: #f41d24;
+  --nbb-red-hi: #ff5a4d;
+  --nbb-yellow: #ffc21a;
+  --nbb-orange: #ff4800;
+  --nbb-pink: #ff63b8;
+  --nbb-cyan-board: #38d6f0;
+  --nbb-concrete: #94a3b8;
+  --nbb-concrete-deep: #475569;
+  --nbb-window: #00a8ff;
+  --nbb-bronze: #5a2c06;
+  --nbb-bronze-hi: #9a5a12;
+  --nbb-bronze-deep: #3b1c04;
+  --nbb-gold-deep: #7a4208;
+  --nbb-gold-hi: #fff1b0;
+  --color-primary: var(--nbb-magenta);
+  --color-primary-foreground: var(--nbb-white);
+  --color-primary-border: var(--nbb-magenta);
+  --button-outline: var(--nbb-magenta);
+}
+.nbb-tab { color: #fff; flex-shrink: 0; }
+.nbb-tab[aria-selected="true"] { background: var(--nbb-magenta); }
+
+/* GGS 10-stamp round loyalty stamp designer (diameter 4.5 cm / 45 mm). */
+.ggst-root {
+  --ggst-surface: oklch(0.985 0.008 350);
+  --ggst-paper: oklch(0.995 0.004 85);
+  --ggst-ink-magenta: #b81559;
+  --ggst-ink-navy: #0f2942;
+  --ggst-ink-black: #111111;
+  --ggst-text: oklch(0.24 0.04 350);
+  --ggst-muted: oklch(0.48 0.03 350);
+  --ggst-border: oklch(0.88 0.03 350);
+  --ggst-accent: oklch(0.51 0.2 355);
+  --ggst-accent-fg: oklch(0.99 0.004 350);
+  --ggst-shadow: 0 20px 54px color-mix(in oklch, var(--ggst-text) 14%, transparent);
 }

@@ -1,0 +1,88 @@
+.ncal-frame { width:100%; aspect-ratio:3/4; position:relative; overflow:hidden; }
+.ncal-root { width:1080px; height:1440px; position:absolute; transform-origin:top left; overflow:hidden; box-sizing:border-box; padding-top:178px; container-type:inline-size; background:var(--ncal-paper); color:var(--ncal-ink); font-family:'DM Sans',sans-serif; }
+.ncal-root * { box-sizing:border-box; }
+/* The shared Nempo Feed header/footer keep their own letter-spacing. */
+.ncal-root *:not(.kmt-header):not(.kmt-footer):not(.kmt-header *):not(.kmt-footer *) { letter-spacing:0!important; }
+.ncal-root h2,.ncal-root p,.ncal-root figure { margin:0; }
+.ncal-root .kmt-header { z-index:8; font-family:'Bricolage Grotesque','DM Sans',sans-serif; }
+.ncal-root .kmt-footer { z-index:8; }
+/* Keep the calendar's own paper/cover background over the shared kmt-root fill. */
+.ncal-root.kmt-root { background:var(--ncal-paper); }
+.ncal-root.kmt-root.ncal-cover { background:var(--ncal-stage); }
+/* Month slides sit on light paper, so the shared header keeps its shape but takes the calendar's ink. */
+.ncal-root:not(.ncal-cover) .kmt-header {
+  --kmt-text: var(--ncal-ink);
+  --kmt-gold: var(--ncal-green);
+  --kmt-line-strong: color-mix(in srgb, var(--ncal-green) 35%, transparent);
+  --kmt-pill: color-mix(in srgb, var(--ncal-green) 12%, transparent);
+}
+
+.ncal-heading { padding:0 81px 18px; display:flex; align-items:baseline; justify-content:space-between; }
+.ncal-heading h2 { font-family:'Playfair Display',serif; font-size:88px; line-height:1; font-weight:700; }
+.ncal-heading span { font-family:'Playfair Display',serif; font-size:56px; font-style:italic; font-weight:600; color:var(--ncal-green); transform:translateY(-7px); }
+.ncal-grid { margin:0 81px; display:grid; grid-template-columns:repeat(7,1fr); }
+.ncal-weekday { height:46px; display:grid; place-items:center; border-bottom:2px solid var(--ncal-ink); font-size:20px; font-weight:700; }
+.ncal-day { height:64px; display:grid; place-items:center; border-bottom:1px solid var(--ncal-line); font-size:33px; font-weight:700; }
+.ncal-sunday { color:var(--ncal-red); }
+.ncal-national { color:var(--ncal-paper); background:var(--ncal-red); border:6px solid var(--ncal-paper); }
+.ncal-leave { color:var(--ncal-green); background:var(--ncal-leave); border:6px solid var(--ncal-paper); }
+.ncal-legend { display:flex; align-items:center; gap:28px; padding:14px 81px; font-size:18px; }
+.ncal-legend span { display:flex; align-items:center; gap:9px; }
+.ncal-legend i { width:15px; height:15px; background:var(--ncal-red); }
+.ncal-legend span:nth-child(2) i { background:var(--ncal-green); }
+.ncal-notes { padding:0 81px; display:grid; grid-template-columns:1fr 1fr; gap:7px 30px; }
+.ncal-note { display:flex; gap:10px; align-items:baseline; font-size:18px; line-height:1.2; }
+.ncal-note b { color:var(--ncal-red); min-width:24px; }
+.ncal-note.is-leave b { color:var(--ncal-green); }
+.ncal-empty { font-size:25px; font-weight:600; }
+.ncal-source { padding:8px 81px 0; font-size:16px; color:color-mix(in srgb, var(--ncal-ink) 78%, transparent); }
+.ncal-landscape { position:absolute; bottom:150px; left:0; width:1080px; height:300px; object-fit:cover; object-position:center 60%; }
+.ncal-landscape-caption { position:absolute; bottom:168px; left:81px; padding:8px 15px; background:var(--ncal-paper); color:var(--ncal-green); font-size:18px; }
+
+/* ---------- Cover (slide 65): cute calendar, character crew holding up the ministers' photo ---------- */
+.ncal-cover { color:var(--ncal-paper); }
+.ncal-cover-art { position:absolute; inset:0; width:1080px; height:1440px; object-fit:cover; object-position:center; z-index:1; }
+.ncal-cover-stats { position:absolute; top:1218px; left:81px; right:81px; z-index:7; border:4px solid var(--ncal-outline); box-shadow:0 6px 0 color-mix(in srgb, #000 30%, transparent); display:flex; align-items:center; justify-content:center; gap:18px; padding:11px 22px; border-radius:99px; background:var(--ncal-paper); color:var(--ncal-outline); font-size:19px; }
+.ncal-cover-stats b { font-family:'Fredoka',sans-serif; font-size:30px; font-weight:700; color:var(--ncal-green); }
+.ncal-cover-stats i { width:1px; height:24px; background:color-mix(in srgb, var(--ncal-outline) 25%, transparent); }
+/* Sits exactly inside the blank print the character holds up in the artwork. */
+.ncal-cover-print { position:absolute; left:368px; top:258px; width:400px; z-index:4; transform:rotate(-2.5deg); }
+.ncal-cover-print-photo { display:block; width:100%; height:auto; }
+.ncal-cover-print-cap { margin-top:12px; text-align:center; font-size:17px; font-weight:700; color:var(--ncal-outline); }
+.ncal-cover-title { position:absolute; top:620px; left:81px; right:81px; z-index:3; display:flex; align-items:flex-start; justify-content:space-between; transform:rotate(-0.5deg); transform-origin:left top; }
+.ncal-cover-title em { font-family:'Fredoka',sans-serif; font-style:normal; font-weight:700; font-size:100px; line-height:1; color:var(--ncal-paper); -webkit-text-stroke:11px var(--ncal-outline); paint-order:stroke fill; filter:drop-shadow(0 9px 0 color-mix(in srgb, #000 30%, transparent)); }
+.ncal-cover-title span { font-family:'Fredoka',sans-serif; font-weight:700; font-size:78px; line-height:1; color:var(--ncal-sun); -webkit-text-stroke:9px var(--ncal-outline); paint-order:stroke fill; filter:drop-shadow(0 7px 0 color-mix(in srgb, #000 30%, transparent)); }
+
+/* ---------- Month slides (66–77): cute zodiac style matching the cover ---------- */
+.ncal-root.kmt-root.ncal-month { background:var(--ncal-stage); }
+.ncal-root.ncal-month .kmt-header { --kmt-text: var(--ncal-paper); --kmt-gold: var(--ncal-sun); }
+.ncal-mtitle { position:absolute; top:190px; left:81px; z-index:3; display:flex; align-items:baseline; gap:22px; transform:rotate(-1.5deg); transform-origin:left top; }
+.ncal-mtitle h2 { font-family:'Fredoka',sans-serif; font-weight:700; font-size:104px; line-height:1; color:var(--ncal-paper); -webkit-text-stroke:11px var(--ncal-outline); paint-order:stroke fill; filter:drop-shadow(0 9px 0 color-mix(in srgb, #000 30%, transparent)); }
+.ncal-mtitle span { font-family:'Fredoka',sans-serif; font-weight:700; font-size:66px; line-height:1; color:var(--ncal-sun); -webkit-text-stroke:8px var(--ncal-outline); paint-order:stroke fill; filter:drop-shadow(0 6px 0 color-mix(in srgb, #000 30%, transparent)); }
+.ncal-zodiac { position:absolute; top:326px; left:81px; z-index:3; display:flex; align-items:center; gap:12px; padding:9px 22px; border-radius:99px; background:var(--ncal-sun); color:var(--ncal-outline); border:4px solid var(--ncal-outline); font-size:22px; font-weight:700; }
+.ncal-zodiac b { font-size:28px; line-height:1; }
+.ncal-zodiac i { width:2px; height:22px; background:color-mix(in srgb, var(--ncal-outline) 35%, transparent); }
+.ncal-mascot { position:absolute; top:166px; right:44px; width:290px; height:290px; object-fit:contain; z-index:5; filter:drop-shadow(0 10px 0 color-mix(in srgb, #000 25%, transparent)); }
+.ncal-card { position:absolute; top:466px; left:60px; right:60px; z-index:4; padding:26px 22px 22px; border-radius:40px; background:var(--ncal-paper); color:var(--ncal-ink); border:6px solid var(--ncal-outline); box-shadow:0 12px 0 color-mix(in srgb, #000 28%, transparent); }
+.ncal-card .ncal-grid { margin:0; }
+.ncal-card .ncal-weekday { font-family:'Fredoka',sans-serif; font-size:22px; }
+.ncal-card .ncal-day { font-family:'Fredoka',sans-serif; font-weight:600; border-radius:18px; }
+.ncal-card .ncal-legend,.ncal-card .ncal-notes,.ncal-card .ncal-source { padding-left:6px; padding-right:6px; }
+.ncal-scene { position:absolute; left:0; right:0; top:900px; width:1080px; height:540px; object-fit:cover; object-position:center bottom; z-index:1; mask-image:linear-gradient(to bottom, transparent 0, #000 90px); }
+.ncal-extra { margin:6px 0 0; padding:0 6px; font-family:'Fredoka',sans-serif; font-weight:600; font-size:20px; color:var(--ncal-outline); }
+.ncal-ctitle { top:200px; }
+.ncal-csub { position:absolute; top:330px; left:81px; width:600px; z-index:3; color:var(--ncal-paper); font-family:'Fredoka',sans-serif; font-weight:600; font-size:28px; line-height:1.25; }
+.ncal-cmascot { top:180px; width:280px; height:280px; z-index:3; }
+.ncal-ccard { top:470px; padding:30px 32px 34px; }
+.ncal-chead { font-family:'Fredoka',sans-serif; font-weight:700; font-size:34px; color:var(--ncal-outline); margin-bottom:18px!important; }
+.ncal-services { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.ncal-service { display:flex; gap:12px; align-items:flex-start; padding:17px 16px; border-radius:20px; background:color-mix(in srgb, var(--ncal-green) 10%, var(--ncal-paper)); border:3px solid color-mix(in srgb, var(--ncal-outline) 20%, transparent); }
+.ncal-service b { flex:none; display:grid; place-items:center; width:42px; height:42px; border-radius:50%; background:var(--ncal-sun); color:var(--ncal-outline); font-family:'Fredoka',sans-serif; font-size:19px; border:3px solid var(--ncal-outline); }
+.ncal-service span { display:flex; flex-direction:column; font-size:17px; line-height:1.25; color:color-mix(in srgb, var(--ncal-ink) 80%, transparent); }
+.ncal-service strong { font-family:'Fredoka',sans-serif; font-size:23px; color:var(--ncal-ink); }
+.ncal-contacts { display:flex; gap:12px; margin-top:24px; }
+.ncal-cp { flex:1; display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:20px; background:var(--ncal-outline); color:var(--ncal-paper); font-family:'Fredoka',sans-serif; font-weight:700; font-size:21px; }
+.ncal-cp.is-wa { background:var(--ncal-green); }
+.ncal-cp svg { flex:none; width:30px; height:30px; color:var(--ncal-sun); }
+.ncal-cp span { display:flex; flex-direction:column; line-height:1.15; }
+.ncal-cp small { font-size:14px; font-weight:500; opacity:.85; }

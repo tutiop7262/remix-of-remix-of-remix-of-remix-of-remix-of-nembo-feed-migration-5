@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BukuTamuGgsRouteImport } from './routes/buku-tamu-ggs'
+import { Route as IzinGgsRouteImport } from './routes/izin-ggs'
+import { Route as KasbonGgsRouteImport } from './routes/kasbon-ggs'
+import { Route as MouGgsRouteImport } from './routes/mou-ggs'
+import { Route as PemasukanGgsRouteImport } from './routes/pemasukan-ggs'
+import { Route as PembagianHasilGgsRouteImport } from './routes/pembagian-hasil-ggs'
+import { Route as SopGgsRouteImport } from './routes/sop-ggs'
+import { Route as NempoFeedIndexRouteImport } from './routes/nempo-feed.index'
+import { Route as NempoFeedSplatRouteImport } from './routes/nempo-feed.$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BukuTamuGgsRoute = BukuTamuGgsRouteImport.update({
+  id: '/buku-tamu-ggs',
+  path: '/buku-tamu-ggs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IzinGgsRoute = IzinGgsRouteImport.update({
+  id: '/izin-ggs',
+  path: '/izin-ggs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KasbonGgsRoute = KasbonGgsRouteImport.update({
+  id: '/kasbon-ggs',
+  path: '/kasbon-ggs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MouGgsRoute = MouGgsRouteImport.update({
+  id: '/mou-ggs',
+  path: '/mou-ggs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PemasukanGgsRoute = PemasukanGgsRouteImport.update({
+  id: '/pemasukan-ggs',
+  path: '/pemasukan-ggs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PembagianHasilGgsRoute = PembagianHasilGgsRouteImport.update({
+  id: '/pembagian-hasil-ggs',
+  path: '/pembagian-hasil-ggs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SopGgsRoute = SopGgsRouteImport.update({
+  id: '/sop-ggs',
+  path: '/sop-ggs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NempoFeedIndexRoute = NempoFeedIndexRouteImport.update({
+  id: '/nempo-feed/',
+  path: '/nempo-feed/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NempoFeedSplatRoute = NempoFeedSplatRouteImport.update({
+  id: '/nempo-feed/$',
+  path: '/nempo-feed/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/buku-tamu-ggs': typeof BukuTamuGgsRoute
+  '/izin-ggs': typeof IzinGgsRoute
+  '/kasbon-ggs': typeof KasbonGgsRoute
+  '/mou-ggs': typeof MouGgsRoute
+  '/pemasukan-ggs': typeof PemasukanGgsRoute
+  '/pembagian-hasil-ggs': typeof PembagianHasilGgsRoute
+  '/sop-ggs': typeof SopGgsRoute
+  '/nempo-feed/$': typeof NempoFeedSplatRoute
+  '/nempo-feed/': typeof NempoFeedIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/buku-tamu-ggs': typeof BukuTamuGgsRoute
+  '/izin-ggs': typeof IzinGgsRoute
+  '/kasbon-ggs': typeof KasbonGgsRoute
+  '/mou-ggs': typeof MouGgsRoute
+  '/pemasukan-ggs': typeof PemasukanGgsRoute
+  '/pembagian-hasil-ggs': typeof PembagianHasilGgsRoute
+  '/sop-ggs': typeof SopGgsRoute
+  '/nempo-feed/$': typeof NempoFeedSplatRoute
+  '/nempo-feed': typeof NempoFeedIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/buku-tamu-ggs': typeof BukuTamuGgsRoute
+  '/izin-ggs': typeof IzinGgsRoute
+  '/kasbon-ggs': typeof KasbonGgsRoute
+  '/mou-ggs': typeof MouGgsRoute
+  '/pemasukan-ggs': typeof PemasukanGgsRoute
+  '/pembagian-hasil-ggs': typeof PembagianHasilGgsRoute
+  '/sop-ggs': typeof SopGgsRoute
+  '/nempo-feed/$': typeof NempoFeedSplatRoute
+  '/nempo-feed/': typeof NempoFeedIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/buku-tamu-ggs'
+    | '/izin-ggs'
+    | '/kasbon-ggs'
+    | '/mou-ggs'
+    | '/pemasukan-ggs'
+    | '/pembagian-hasil-ggs'
+    | '/sop-ggs'
+    | '/nempo-feed/$'
+    | '/nempo-feed/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/buku-tamu-ggs'
+    | '/izin-ggs'
+    | '/kasbon-ggs'
+    | '/mou-ggs'
+    | '/pemasukan-ggs'
+    | '/pembagian-hasil-ggs'
+    | '/sop-ggs'
+    | '/nempo-feed/$'
+    | '/nempo-feed'
+  id:
+    | '__root__'
+    | '/'
+    | '/buku-tamu-ggs'
+    | '/izin-ggs'
+    | '/kasbon-ggs'
+    | '/mou-ggs'
+    | '/pemasukan-ggs'
+    | '/pembagian-hasil-ggs'
+    | '/sop-ggs'
+    | '/nempo-feed/$'
+    | '/nempo-feed/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BukuTamuGgsRoute: typeof BukuTamuGgsRoute
+  IzinGgsRoute: typeof IzinGgsRoute
+  KasbonGgsRoute: typeof KasbonGgsRoute
+  MouGgsRoute: typeof MouGgsRoute
+  PemasukanGgsRoute: typeof PemasukanGgsRoute
+  PembagianHasilGgsRoute: typeof PembagianHasilGgsRoute
+  SopGgsRoute: typeof SopGgsRoute
+  NempoFeedSplatRoute: typeof NempoFeedSplatRoute
+  NempoFeedIndexRoute: typeof NempoFeedIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/buku-tamu-ggs': {
+      id: '/buku-tamu-ggs'
+      path: '/buku-tamu-ggs'
+      fullPath: '/buku-tamu-ggs'
+      preLoaderRoute: typeof BukuTamuGgsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/izin-ggs': {
+      id: '/izin-ggs'
+      path: '/izin-ggs'
+      fullPath: '/izin-ggs'
+      preLoaderRoute: typeof IzinGgsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kasbon-ggs': {
+      id: '/kasbon-ggs'
+      path: '/kasbon-ggs'
+      fullPath: '/kasbon-ggs'
+      preLoaderRoute: typeof KasbonGgsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mou-ggs': {
+      id: '/mou-ggs'
+      path: '/mou-ggs'
+      fullPath: '/mou-ggs'
+      preLoaderRoute: typeof MouGgsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pemasukan-ggs': {
+      id: '/pemasukan-ggs'
+      path: '/pemasukan-ggs'
+      fullPath: '/pemasukan-ggs'
+      preLoaderRoute: typeof PemasukanGgsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pembagian-hasil-ggs': {
+      id: '/pembagian-hasil-ggs'
+      path: '/pembagian-hasil-ggs'
+      fullPath: '/pembagian-hasil-ggs'
+      preLoaderRoute: typeof PembagianHasilGgsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sop-ggs': {
+      id: '/sop-ggs'
+      path: '/sop-ggs'
+      fullPath: '/sop-ggs'
+      preLoaderRoute: typeof SopGgsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nempo-feed/': {
+      id: '/nempo-feed/'
+      path: '/nempo-feed'
+      fullPath: '/nempo-feed/'
+      preLoaderRoute: typeof NempoFeedIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nempo-feed/$': {
+      id: '/nempo-feed/$'
+      path: '/nempo-feed/$'
+      fullPath: '/nempo-feed/$'
+      preLoaderRoute: typeof NempoFeedSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BukuTamuGgsRoute: BukuTamuGgsRoute,
+  IzinGgsRoute: IzinGgsRoute,
+  KasbonGgsRoute: KasbonGgsRoute,
+  MouGgsRoute: MouGgsRoute,
+  PemasukanGgsRoute: PemasukanGgsRoute,
+  PembagianHasilGgsRoute: PembagianHasilGgsRoute,
+  SopGgsRoute: SopGgsRoute,
+  NempoFeedSplatRoute: NempoFeedSplatRoute,
+  NempoFeedIndexRoute: NempoFeedIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
