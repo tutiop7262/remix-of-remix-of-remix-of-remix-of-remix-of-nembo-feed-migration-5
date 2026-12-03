@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState, type RefObject } from 'react';
-import { FaInstagram, FaLocationDot, FaWhatsapp } from 'react-icons/fa6';
+import { Fa6Instagram as FaInstagram, Fa6LocationDot as FaLocationDot, Fa6Whatsapp as FaWhatsapp } from '@/lib/brand-icons';
 import ggsGrandOpeningTitle from '@/assets/Luxurious_Golden_Grand_Opening_Text_1791800724251.png';
 import ggsHairHeader from '@/assets/generated_images/ggs-beauty-double-braid-edge-connected-4x5-20261012.png';
 import ggsWoodDoorStorefront from '@/assets/generated_images/ggs-storefront-wood-door-reference-20261012-transparent.png';

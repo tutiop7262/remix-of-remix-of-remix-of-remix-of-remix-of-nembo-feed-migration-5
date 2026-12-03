@@ -1,5 +1,5 @@
 import type { RefObject } from 'react';
-import { FaInstagram, FaWhatsapp } from 'react-icons/fa6';
+import { Fa6Instagram as FaInstagram, Fa6Whatsapp as FaWhatsapp } from '@/lib/brand-icons';
 import barberPhoto from '@/assets/ggs-men-contact-barber.jpg';
 import overlay from '@/assets/ggs-men-header-footer.png.asset.json';
 import './GgsMenContactSlide.css';

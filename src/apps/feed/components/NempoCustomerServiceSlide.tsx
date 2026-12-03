@@ -1,6 +1,6 @@
 import type { RefObject } from 'react';
 import { ArrowUpRight, CalendarCheck, Gem, Headset, PenTool } from 'lucide-react';
-import { FaInstagram, FaTiktok, FaWhatsapp } from 'react-icons/fa';
+import { FaInstagram, FaTiktok, FaWhatsapp } from '@/lib/brand-icons';
 import { NempoHeader } from './KalaMudaRecruitSlide';
 import { nempoCs } from './nempo-cs';
 import './NempoCustomerServiceSlide.css';

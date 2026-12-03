@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type RefObject } from 'react';
 import chars from '@/assets/nempo-calendar/karakter-2027.png.asset.json';
 import newsPhoto from '@/assets/nempo-calendar/pengumuman-2027.jpg.asset.json';
 import { NempoFooter, NempoHeader } from './KalaMudaRecruitSlide';
-import { FaWhatsapp, FaInstagram, FaGlobe } from 'react-icons/fa';
+import { FaWhatsapp, FaInstagram, FaGlobe } from '@/lib/brand-icons';
 import { CALENDAR_CONTACT_SLIDE, NEMPO_SERVICES, CALENDAR_HOLIDAYS, CALENDAR_MONTHS, CALENDAR_ZODIAC, CALENDAR_EXTRA_NOTES, calendarDays, calendarSlideMonth } from './nempo-calendar';
 import './NempoCalendarSlide.css';
 

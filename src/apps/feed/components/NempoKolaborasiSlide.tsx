@@ -2,7 +2,7 @@ import type { RefObject } from 'react';
 import {
   ArrowRight, ArrowUpRight, Camera, ClipboardList, Coffee, Disc3, Drum, Handshake, Megaphone, Mic, Mountain, Music2, Users,
 } from 'lucide-react';
-import { FaInstagram, FaTiktok, FaWhatsapp } from 'react-icons/fa';
+import { FaInstagram, FaTiktok, FaWhatsapp } from '@/lib/brand-icons';
 import { NempoHeader } from './KalaMudaRecruitSlide';
 import { nempoKolaborasi as K, type KolaborasiIcon } from './nempo-kolaborasi';
 import './NempoKolaborasiSlide.css';

@@ -1,5 +1,5 @@
 import type { RefObject } from 'react';
-import { FaInstagram, FaTiktok, FaWhatsapp } from 'react-icons/fa';
+import { FaInstagram, FaTiktok, FaWhatsapp } from '@/lib/brand-icons';
 import feedPoster from '@/assets/nempo-feed-63/nempo-feed-63-bajidoran-dj.png.asset.json';
 import storyStage from '@/assets/nempo-feed-65/nempo-feed-65-bajidoran-stage.png.asset.json';
 import { nempoBajidoranFest as F } from './nempo-bajidoran-fest';

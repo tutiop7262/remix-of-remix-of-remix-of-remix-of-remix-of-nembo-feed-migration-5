@@ -1,4 +1,4 @@
-import { FaInstagram, FaWhatsapp } from 'react-icons/fa6';
+import { Fa6Instagram as FaInstagram, Fa6Whatsapp as FaWhatsapp } from '@/lib/brand-icons';
 
 const base = "/nempo-feed/";
 

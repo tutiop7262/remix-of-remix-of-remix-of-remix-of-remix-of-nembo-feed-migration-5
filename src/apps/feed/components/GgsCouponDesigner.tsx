@@ -5,7 +5,7 @@ import ggsCouponA3Full from '@/assets/generated_images/ggs-coupon-a3-full-300dpi
 import ggsCouponA3Last from '@/assets/generated_images/ggs-coupon-a3-last-300dpi.jpg';
 import ggsCouponA4Full from '@/assets/generated_images/ggs-coupon-a4-full-300dpi.jpg';
 import ggsCouponA4Last from '@/assets/generated_images/ggs-coupon-a4-last-300dpi.jpg';
-import { FaInstagram, FaWhatsapp } from 'react-icons/fa';
+import { FaInstagram, FaWhatsapp } from '@/lib/brand-icons';
 
 const assetBase = "/nempo-feed/";
 type PrintFormat = 'a4' | 'a3';

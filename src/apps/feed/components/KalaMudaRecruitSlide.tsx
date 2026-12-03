@@ -1,6 +1,6 @@
 import { useEffect, useState, type RefObject } from 'react';
 import { Camera, Laptop, Palette, Pause, Play, RotateCcw } from 'lucide-react';
-import { FaInstagram, FaTiktok, FaWhatsapp } from 'react-icons/fa6';
+import { Fa6Instagram as FaInstagram, Fa6Tiktok as FaTiktok, Fa6Whatsapp as FaWhatsapp } from '@/lib/brand-icons';
 import { Button } from '@/components/ui/button';
 import kalaMudaLogo from '@/assets/kala-muda-logo.png';
 import teamMember01 from '@/assets/team/team-member-01.jpg';

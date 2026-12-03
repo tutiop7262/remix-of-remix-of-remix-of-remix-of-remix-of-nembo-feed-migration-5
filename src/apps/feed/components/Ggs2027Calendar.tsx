@@ -1,5 +1,5 @@
 import type { RefObject } from 'react';
-import { FaWhatsapp, FaInstagram } from 'react-icons/fa';
+import { FaWhatsapp, FaInstagram } from '@/lib/brand-icons';
 import { MapPin } from 'lucide-react';
 import { CALENDAR_EVENTS, getCalendarEvent, isCalendarRedDate } from './ggs-calendar-dates';
 import calendarBackground from '@/assets/ggs-calendar-painted-background.jpg';

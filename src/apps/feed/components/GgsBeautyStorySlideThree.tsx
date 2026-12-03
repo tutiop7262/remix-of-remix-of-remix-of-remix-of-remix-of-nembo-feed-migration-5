@@ -1,4 +1,4 @@
-import { FaWhatsapp } from 'react-icons/fa6';
+import { Fa6Whatsapp as FaWhatsapp } from '@/lib/brand-icons';
 import ggsHairFrame from '@/assets/Glossy_Pink_Hair_Frame_1791984223772.png';
 import type { RefObject } from 'react';
 

@@ -6,7 +6,7 @@ import {
   MessageCircle,
   Paintbrush,
 } from 'lucide-react';
-import { FaInstagram, FaLocationDot, FaWhatsapp } from 'react-icons/fa6';
+import { Fa6Instagram as FaInstagram, Fa6LocationDot as FaLocationDot, Fa6Whatsapp as FaWhatsapp } from '@/lib/brand-icons';
 import hairOrnament from '@/assets/generated_images/ggs-beauty-hair-ornament-20261012.png';
 import goldHairTemplate from '@/assets/generated_images/ggs-beauty-curly-pink-slide2-short-portrait-4x5-20261012.png';
 import ggsHairHeader from '@/assets/generated_images/ggs-beauty-double-braid-edge-connected-4x5-20261012.png';

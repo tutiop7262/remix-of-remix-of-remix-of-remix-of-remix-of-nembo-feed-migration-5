@@ -1,5 +1,5 @@
 import type { RefObject } from 'react';
-import { FaInstagram, FaWhatsapp } from 'react-icons/fa6';
+import { Fa6Instagram as FaInstagram, Fa6Whatsapp as FaWhatsapp } from '@/lib/brand-icons';
 import pedicurePhoto from '@/assets/ggs-contact-pedicure.jpg';
 import ggsWatermark from '@/assets/ggs-header-footer-v2.png.asset.json';
 import './GgsContactSlide.css';

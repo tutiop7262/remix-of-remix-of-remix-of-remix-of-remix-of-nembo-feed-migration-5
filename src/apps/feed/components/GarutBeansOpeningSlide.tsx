@@ -1,5 +1,5 @@
 import type { RefObject } from 'react';
-import { FaInstagram, FaWhatsapp } from 'react-icons/fa6';
+import { Fa6Instagram as FaInstagram, Fa6Whatsapp as FaWhatsapp } from '@/lib/brand-icons';
 import logo from '@/assets/garut-beans/garut-beans-logo.webp.asset.json';
 import mountains from '@/assets/garut-beans/garut-beans-mountain-watercolor.webp.asset.json';
 import { GARUT_BEANS_BRAND, GARUT_BEANS_PHILOSOPHY } from './garut-beans-feed';

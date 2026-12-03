@@ -77,15 +77,8 @@ import ggsMenTwoBlockPng from '@/assets/ggs-men-07-two-block-cover.png.asset.jso
 import ggsMenColouringVideo from '@/assets/ggs-cowok-06-colouring-warna-rambut.mp4.asset.json';
 import ggsMenPovPng from '@/assets/ggs-men-08-pov-lupa-kacamata.png.asset.json';
 import ggsMenGiveawayPng from '@/assets/ggs-men-09-giveaway-day-5.png.asset.json';
-import {
-  FaFileExcel,
-  FaFileWord,
-  FaInstagram,
-  FaTelegram,
-  FaTiktok,
-  FaWhatsapp,
-} from 'react-icons/fa6';
-import { SiCanvas, SiGoogledocs } from 'react-icons/si';
+import { Fa6FileExcel as FaFileExcel, Fa6FileWord as FaFileWord, Fa6Instagram as FaInstagram, Fa6Telegram as FaTelegram, Fa6Tiktok as FaTiktok, Fa6Whatsapp as FaWhatsapp } from '@/lib/brand-icons';
+import { SiCanvas, SiGoogledocs } from '@/lib/brand-icons';
 import kamalCvProfileImage from '@/assets/generated_images/nempo-feed-kamal-profile.png';
 import raniCvProfileImage from '@/assets/generated_images/nempo-feed-rani-profile.png';
 import sangkuriangBackground from '@/assets/generated_images/cerita/sangkuriang-background-20.webp';
