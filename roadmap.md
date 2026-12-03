@@ -9,3 +9,4 @@
 - [x] Slide 16: naikkan kualitas file unduhan (pecah)
 - [x] Slide 16: tulisan Massage pakai gaya huruf + dekorasi bunga seperti contoh IMG_5157
 - [ ] GGS Story slide 17: sama seperti slide 16, foto baru, tulisan Nail Art
+- [ ] Tanamkan semua hasil desain sebagai file asli di proyek (public/ atau src/assets/), bukan pointer .asset.json, supaya tidak hilang saat di-remix
