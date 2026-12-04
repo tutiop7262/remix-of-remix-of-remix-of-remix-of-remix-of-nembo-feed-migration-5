@@ -1,7 +1,9 @@
 """Compose the embedded Story 19 promo from tested data and local source material."""
 import json
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFont
+import numpy as np
+from scipy.spatial import ConvexHull
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -20,13 +22,28 @@ def text(x, y, value, size=30, face='body', color='ink', anchor=None):
 def center(y, value, size, face='body', color='ink'):
     text(540,y,value,size,face,color,'mt')
 
-header = ImageOps.fit(Image.open(HERE/'promo-inputs/nails.jpg'), (2160,740))
-header = Image.blend(header, Image.new('RGB', header.size, COLORS['paper']), .48)
+# Use the existing vivid hair-braid artwork, not a faded photo backdrop.
+# The two covers share their frame; differences identify only the photo opening.
+cover = Image.open(ROOT/'public/ggs-story/ggs-story-17-nail-art.png').convert('RGB')
+other = Image.open(ROOT/'public/ggs-story/ggs-story-18-massage.png').convert('RGB')
+opening = np.max(np.abs(np.asarray(cover).astype(int) - np.asarray(other).astype(int)), axis=2) > 24
+# Fill identical-colour islands in the photos without extending into the braid.
+edges = []
+for y in range(500,1560):
+    xs = np.flatnonzero(opening[y])
+    if xs.size:
+        edges.extend([(int(xs[0]), y), (int(xs[-1]), y)])
+# A convex arch opening bridges nearly identical edge pixels in both photos.
+hull = ConvexHull(edges)
+mask = Image.new('L', cover.size)
+ImageDraw.Draw(mask).polygon([edges[i] for i in hull.vertices], fill=255)
+cover.paste(Image.new('RGB', cover.size, COLORS['paper']), (0,0), mask)
+header = cover.crop((0,500,2160,1560)).resize((2160,740),Image.Resampling.LANCZOS)
 canvas.paste(header,(0,0))
 logo = Image.open(HERE/'promo-inputs/logo.png').resize((300,282),Image.Resampling.LANCZOS)
 canvas.paste(logo,(100,50))
-text(1025,64,'Grooming is better',29,'bold','accent','rt')
-text(1025,106,'your style, your crown',24,'title','accent','rt')
+center(110,'Grooming is better',29,'bold','accent')
+center(150,'your style, your crown',24,'title','accent')
 box((354,198,726,248),'accent',25)
 center(208,'COWOK & CEWEK',26,'bold','white')
 center(278,'Daftar Promo',69,'title','accent')

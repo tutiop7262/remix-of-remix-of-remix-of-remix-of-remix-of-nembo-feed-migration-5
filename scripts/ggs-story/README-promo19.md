@@ -6,4 +6,6 @@ Run `python3 scripts/ggs-story/build_promo19.py` from the project root to regene
 
 Preview and `PrebuiltPngDownload` share `/ggs-story/ggs-story-19-promo.png`. The previous Reflexy artwork remains embedded separately and unchanged. Do not apply `normalize_titles.py` to this promo artwork.
 
+The header reuses the vivid embedded hair-braid frame from covers 17 and 18. Their photo difference supplies the opening mask, filled with the poster paper colour; no faded nail-photo backdrop remains. Regenerate after changing either source cover.
+
 Verified at 491×666: selected GGS Story, selected slide 19, decoded the 2160×3840 image, downloaded through the visible button, and compared the saved file byte-for-byte with the project PNG.
