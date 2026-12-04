@@ -96,12 +96,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Space+Mono:wght@400;700&family=Caveat:wght@500;600;700&family=Shrikhand&family=Yellowtail&family=Pacifico&family=Poppins:ital,wght@0,600;0,700;0,800;1,800;1,900&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Fredoka:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap",
-      },
+      { rel: "stylesheet", href: "/fonts/project-fonts.css" },
     ],
   }),
   shellComponent: RootShell,

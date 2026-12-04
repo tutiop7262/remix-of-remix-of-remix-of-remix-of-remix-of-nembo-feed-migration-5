@@ -1,0 +1,4318 @@
+{
+  "embedded": [
+    {
+      "path": "public/buku-tamu-ggs/page-1.png",
+      "bytes": 335011,
+      "sha256": "a5ae77fd68127b036cd1974158c17b54732ba025de4eee9cbf66a97f88fe8269"
+    },
+    {
+      "path": "public/downloads/buku-tamu-ggs-a4.pdf",
+      "bytes": 2498895,
+      "sha256": "78315f041fa7822f1be2d8e6f4605941a48cfd53a9120ad8a09ad8b52be6a5cc"
+    },
+    {
+      "path": "public/downloads/izin-ggs-a4.pdf",
+      "bytes": 2498907,
+      "sha256": "a7aeaca9b7e6a1741e67c491ecdba2abfbf429db94d0a466b7ba4f75abe6e4e6"
+    },
+    {
+      "path": "public/downloads/kasbon-ggs-a4.pdf",
+      "bytes": 2498706,
+      "sha256": "8877ccfc835f5c43c632c1b84c951062b76eaae6a16e346bf665eb3c06ec9d58"
+    },
+    {
+      "path": "public/downloads/mou-ggs-a4.pdf",
+      "bytes": 2507352,
+      "sha256": "b9ce85f2f4c5b30aa3875c1d74e23bcb592c276a803fdaab67a7cea9759af1b2"
+    },
+    {
+      "path": "public/downloads/mou-ggs-anggi-a4.pdf",
+      "bytes": 2507469,
+      "sha256": "f35571dccd5d930d6f71fcea17e4bed9577d53d55632439a673dbf753c82736b"
+    },
+    {
+      "path": "public/downloads/mou-ggs-deni-a4.pdf",
+      "bytes": 2507486,
+      "sha256": "c8217f6420a0f0b79de8984caf3216224bec86f0e33a46a96ea1b47be48705f6"
+    },
+    {
+      "path": "public/downloads/mou-ggs-ismayanti-a4.pdf",
+      "bytes": 2507452,
+      "sha256": "7a63d46c32affd22486eab86813d0f8e54d38e99fc44c06df1d51452d3c38339"
+    },
+    {
+      "path": "public/downloads/mou-ggs-piping-a4.pdf",
+      "bytes": 2507473,
+      "sha256": "28a8d6950ce78e5ef7d0f54de724b58cc75f49a61d444a830a2f88519adc945e"
+    },
+    {
+      "path": "public/downloads/mou-ggs-rezha-a4.pdf",
+      "bytes": 2507461,
+      "sha256": "704a36afe6acb00321c0df93ea621dcd0736b44e73a389a00d59f2fd9fb7fd08"
+    },
+    {
+      "path": "public/downloads/mou-ggs-sipa-a4.pdf",
+      "bytes": 2507459,
+      "sha256": "a734336b0e4ce29c4908aeea944c97d13bc3040cea981828d23a9fe82080bc96"
+    },
+    {
+      "path": "public/downloads/mou-ggs-siti-a4.pdf",
+      "bytes": 2507452,
+      "sha256": "d2dd8e38bbc7d2a3361fa138292f07a0ca0a69947018b53c8cdd42da5f4f7d33"
+    },
+    {
+      "path": "public/downloads/pemasukan-ggs-a4.pdf",
+      "bytes": 2498592,
+      "sha256": "2b0b0bc7f1693ee79ac64e25eb1b1ee5daa2fce1f207cf96c5a1808c853154e8"
+    },
+    {
+      "path": "public/downloads/pembagian-hasil-ggs-a4.pdf",
+      "bytes": 2498303,
+      "sha256": "c81bd72e191d1bc79320ebe3a180feb154ac88a1c276d78602fcaff59abb8587"
+    },
+    {
+      "path": "public/downloads/sop-ggs-a4.pdf",
+      "bytes": 2509264,
+      "sha256": "c3722f65c38753745ade89514238adac38934cf603656a2ad31d4d015a17b076"
+    },
+    {
+      "path": "public/favicon.ico",
+      "bytes": 20373,
+      "sha256": "dd821076a9b03adc2173c93956226aea3d92482d7578fc4339c5d3a2e9c24586"
+    },
+    {
+      "path": "public/fonts/anton-400-normal-a6f395c1.woff2",
+      "bytes": 18612,
+      "sha256": "d0fa07ff63dd60cbc0e2f58e29c802dca2a5ae0276c999f59c6111ab7bbaec3b"
+    },
+    {
+      "path": "public/fonts/anton-400-normal-cfa139c2.woff2",
+      "bytes": 31356,
+      "sha256": "0d17b7880f389deeb6663a52fa4eadc6d9116bdda725f0aa1f3d404fbb7d3d59"
+    },
+    {
+      "path": "public/fonts/bricolage-grotesque-400_800-normal-4ca685b4.woff2",
+      "bytes": 53588,
+      "sha256": "e1a04c169c022f63ad24fc1b6fbd932dee1ded62ac08734eeb1d5d51afee38dd"
+    },
+    {
+      "path": "public/fonts/bricolage-grotesque-400_800-normal-fbdbf8da.woff2",
+      "bytes": 131548,
+      "sha256": "a756882d8a7802ebd4663b4544a62ebedafc7227c1c159ab95eea61393af3f8e"
+    },
+    {
+      "path": "public/fonts/caveat-500-normal-14ecf1bb.woff2",
+      "bytes": 74932,
+      "sha256": "891951df5e8b5b0f0bc760d31375405e795c666b5add70437de12d4a6482b33f"
+    },
+    {
+      "path": "public/fonts/caveat-500-normal-60fd7fa9.woff2",
+      "bytes": 29472,
+      "sha256": "f626b95c1efa95cf6b7c9b043d3bbe8862b6abbe5f55a082102f33f7de2fd4f9"
+    },
+    {
+      "path": "public/fonts/caveat-600-normal-14ecf1bb.woff2",
+      "bytes": 74932,
+      "sha256": "891951df5e8b5b0f0bc760d31375405e795c666b5add70437de12d4a6482b33f"
+    },
+    {
+      "path": "public/fonts/caveat-600-normal-60fd7fa9.woff2",
+      "bytes": 29472,
+      "sha256": "f626b95c1efa95cf6b7c9b043d3bbe8862b6abbe5f55a082102f33f7de2fd4f9"
+    },
+    {
+      "path": "public/fonts/caveat-700-normal-14ecf1bb.woff2",
+      "bytes": 74932,
+      "sha256": "891951df5e8b5b0f0bc760d31375405e795c666b5add70437de12d4a6482b33f"
+    },
+    {
+      "path": "public/fonts/caveat-700-normal-60fd7fa9.woff2",
+      "bytes": 29472,
+      "sha256": "f626b95c1efa95cf6b7c9b043d3bbe8862b6abbe5f55a082102f33f7de2fd4f9"
+    },
+    {
+      "path": "public/fonts/cormorant-garamond-500-italic-25e30982.woff2",
+      "bytes": 39260,
+      "sha256": "6f2f5c3b1abc3d0bb035a927f66a90ca873f94fc31c4966c8d024142c2036e55"
+    },
+    {
+      "path": "public/fonts/cormorant-garamond-500-italic-a89ed22c.woff2",
+      "bytes": 34392,
+      "sha256": "cd5bf126b2c84ab41b254a6a9a1ffb5c326a0f9f82c22fb4704daa31c9aaa415"
+    },
+    {
+      "path": "public/fonts/cormorant-garamond-500-normal-2fed1d1b.woff2",
+      "bytes": 37640,
+      "sha256": "d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235"
+    },
+    {
+      "path": "public/fonts/cormorant-garamond-500-normal-90768204.woff2",
+      "bytes": 33736,
+      "sha256": "cfa9a397d86f66c5c51775a2500a712d5f632a04f0c5eca6930dfaf612d4566d"
+    },
+    {
+      "path": "public/fonts/cormorant-garamond-600-italic-25e30982.woff2",
+      "bytes": 39260,
+      "sha256": "6f2f5c3b1abc3d0bb035a927f66a90ca873f94fc31c4966c8d024142c2036e55"
+    },
+    {
+      "path": "public/fonts/cormorant-garamond-600-italic-a89ed22c.woff2",
+      "bytes": 34392,
+      "sha256": "cd5bf126b2c84ab41b254a6a9a1ffb5c326a0f9f82c22fb4704daa31c9aaa415"
+    },
+    {
+      "path": "public/fonts/cormorant-garamond-600-normal-2fed1d1b.woff2",
+      "bytes": 37640,
+      "sha256": "d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235"
+    },
+    {
+      "path": "public/fonts/cormorant-garamond-600-normal-90768204.woff2",
+      "bytes": 33736,
+      "sha256": "cfa9a397d86f66c5c51775a2500a712d5f632a04f0c5eca6930dfaf612d4566d"
+    },
+    {
+      "path": "public/fonts/dm-sans-400-normal-40fe3cf7.woff2",
+      "bytes": 36932,
+      "sha256": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543"
+    },
+    {
+      "path": "public/fonts/dm-sans-400-normal-e5bab11d.woff2",
+      "bytes": 18228,
+      "sha256": "a5d38fe99f930275684999b462c7123faa063d9e44e73b4b241723d884aa0f49"
+    },
+    {
+      "path": "public/fonts/dm-sans-500-normal-40fe3cf7.woff2",
+      "bytes": 36932,
+      "sha256": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543"
+    },
+    {
+      "path": "public/fonts/dm-sans-500-normal-e5bab11d.woff2",
+      "bytes": 18228,
+      "sha256": "a5d38fe99f930275684999b462c7123faa063d9e44e73b4b241723d884aa0f49"
+    },
+    {
+      "path": "public/fonts/dm-sans-600-normal-40fe3cf7.woff2",
+      "bytes": 36932,
+      "sha256": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543"
+    },
+    {
+      "path": "public/fonts/dm-sans-600-normal-e5bab11d.woff2",
+      "bytes": 18228,
+      "sha256": "a5d38fe99f930275684999b462c7123faa063d9e44e73b4b241723d884aa0f49"
+    },
+    {
+      "path": "public/fonts/dm-sans-700-normal-40fe3cf7.woff2",
+      "bytes": 36932,
+      "sha256": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543"
+    },
+    {
+      "path": "public/fonts/dm-sans-700-normal-e5bab11d.woff2",
+      "bytes": 18228,
+      "sha256": "a5d38fe99f930275684999b462c7123faa063d9e44e73b4b241723d884aa0f49"
+    },
+    {
+      "path": "public/fonts/fredoka-500-normal-11adc634.woff2",
+      "bytes": 29732,
+      "sha256": "99d6c78e043710d4f83ed90716779798b7b04eb690f73e0ad0e8f32d1f0e98c2"
+    },
+    {
+      "path": "public/fonts/fredoka-500-normal-4667f675.woff2",
+      "bytes": 4576,
+      "sha256": "18a1723c878c0d8acc2e45a108fd62fbb976e408337804afa2908982fac13e2a"
+    },
+    {
+      "path": "public/fonts/fredoka-600-normal-11adc634.woff2",
+      "bytes": 29732,
+      "sha256": "99d6c78e043710d4f83ed90716779798b7b04eb690f73e0ad0e8f32d1f0e98c2"
+    },
+    {
+      "path": "public/fonts/fredoka-600-normal-4667f675.woff2",
+      "bytes": 4576,
+      "sha256": "18a1723c878c0d8acc2e45a108fd62fbb976e408337804afa2908982fac13e2a"
+    },
+    {
+      "path": "public/fonts/fredoka-700-normal-11adc634.woff2",
+      "bytes": 29732,
+      "sha256": "99d6c78e043710d4f83ed90716779798b7b04eb690f73e0ad0e8f32d1f0e98c2"
+    },
+    {
+      "path": "public/fonts/fredoka-700-normal-4667f675.woff2",
+      "bytes": 4576,
+      "sha256": "18a1723c878c0d8acc2e45a108fd62fbb976e408337804afa2908982fac13e2a"
+    },
+    {
+      "path": "public/fonts/oswald-300-normal-3e17444e.woff2",
+      "bytes": 28488,
+      "sha256": "bd73278ee0c50041b91b4c03d1229e35b501637f46b6409e7da2d3a758446ea5"
+    },
+    {
+      "path": "public/fonts/oswald-300-normal-bfa3ffdc.woff2",
+      "bytes": 23952,
+      "sha256": "7989ccc7770f5aeffa67e088bcd3b294d42fae2f8b0eca3c3c51b953d1f735cc"
+    },
+    {
+      "path": "public/fonts/oswald-400-normal-3e17444e.woff2",
+      "bytes": 28488,
+      "sha256": "bd73278ee0c50041b91b4c03d1229e35b501637f46b6409e7da2d3a758446ea5"
+    },
+    {
+      "path": "public/fonts/oswald-400-normal-bfa3ffdc.woff2",
+      "bytes": 23952,
+      "sha256": "7989ccc7770f5aeffa67e088bcd3b294d42fae2f8b0eca3c3c51b953d1f735cc"
+    },
+    {
+      "path": "public/fonts/oswald-500-normal-3e17444e.woff2",
+      "bytes": 28488,
+      "sha256": "bd73278ee0c50041b91b4c03d1229e35b501637f46b6409e7da2d3a758446ea5"
+    },
+    {
+      "path": "public/fonts/oswald-500-normal-bfa3ffdc.woff2",
+      "bytes": 23952,
+      "sha256": "7989ccc7770f5aeffa67e088bcd3b294d42fae2f8b0eca3c3c51b953d1f735cc"
+    },
+    {
+      "path": "public/fonts/oswald-600-normal-3e17444e.woff2",
+      "bytes": 28488,
+      "sha256": "bd73278ee0c50041b91b4c03d1229e35b501637f46b6409e7da2d3a758446ea5"
+    },
+    {
+      "path": "public/fonts/oswald-600-normal-bfa3ffdc.woff2",
+      "bytes": 23952,
+      "sha256": "7989ccc7770f5aeffa67e088bcd3b294d42fae2f8b0eca3c3c51b953d1f735cc"
+    },
+    {
+      "path": "public/fonts/oswald-700-normal-3e17444e.woff2",
+      "bytes": 28488,
+      "sha256": "bd73278ee0c50041b91b4c03d1229e35b501637f46b6409e7da2d3a758446ea5"
+    },
+    {
+      "path": "public/fonts/oswald-700-normal-bfa3ffdc.woff2",
+      "bytes": 23952,
+      "sha256": "7989ccc7770f5aeffa67e088bcd3b294d42fae2f8b0eca3c3c51b953d1f735cc"
+    },
+    {
+      "path": "public/fonts/pacifico-400-normal-296fd221.woff2",
+      "bytes": 32280,
+      "sha256": "99ec044ad9040a708e38f90ebd5984ca03fc46afeee26d5c77c4769c66ed89e2"
+    },
+    {
+      "path": "public/fonts/pacifico-400-normal-59e558e1.woff2",
+      "bytes": 31080,
+      "sha256": "0e2fe23a0a87bf572e6463b29ea7782e1898d87d6399698ad9fb40b676e13758"
+    },
+    {
+      "path": "public/fonts/playfair-display-500-italic-1a295b18.woff2",
+      "bytes": 23076,
+      "sha256": "8f074624e50ab805878b26ab5f3e0fa360043d546c35b043947e96a5c7071970"
+    },
+    {
+      "path": "public/fonts/playfair-display-500-italic-b7284b61.woff2",
+      "bytes": 14028,
+      "sha256": "224ec72e732a9ccf564a90d056fc637fc29ac0be8209b0fa1a16730430d6cf02"
+    },
+    {
+      "path": "public/fonts/playfair-display-600-normal-4136269b.woff2",
+      "bytes": 21140,
+      "sha256": "42898ad49a6b23f32b109243e1df596edf831015ed685f429e4dafbb181d599d"
+    },
+    {
+      "path": "public/fonts/playfair-display-600-normal-48d1e9cd.woff2",
+      "bytes": 38404,
+      "sha256": "e0c764a8e9e1cce92163c55bac4b2ad6cd4cf8c696ce2289ab5c41565e65b7e2"
+    },
+    {
+      "path": "public/fonts/playfair-display-700-normal-4136269b.woff2",
+      "bytes": 21140,
+      "sha256": "42898ad49a6b23f32b109243e1df596edf831015ed685f429e4dafbb181d599d"
+    },
+    {
+      "path": "public/fonts/playfair-display-700-normal-48d1e9cd.woff2",
+      "bytes": 38404,
+      "sha256": "e0c764a8e9e1cce92163c55bac4b2ad6cd4cf8c696ce2289ab5c41565e65b7e2"
+    },
+    {
+      "path": "public/fonts/poppins-600-normal-4445c0c3.woff2",
+      "bytes": 5524,
+      "sha256": "bb1f2d582e7fba586ab70c91ef062d3becaf78b887654953863521b73665d171"
+    },
+    {
+      "path": "public/fonts/poppins-600-normal-fd1924ca.woff2",
+      "bytes": 8000,
+      "sha256": "f4e80d9dfd374d02989b87a27b5ed4cb78fbb177c27f1478e9a8b0afb7513149"
+    },
+    {
+      "path": "public/fonts/poppins-700-normal-293d06c4.woff2",
+      "bytes": 5432,
+      "sha256": "ccfd87f69ef00d811da3d06488cec4e79ec99d289cfbcbe4be42031cecae775a"
+    },
+    {
+      "path": "public/fonts/poppins-700-normal-ddd02247.woff2",
+      "bytes": 7816,
+      "sha256": "9338e65fc077355c7a87ae0d64cc101e23b9bf8ad78ae65f0f319c857311b526"
+    },
+    {
+      "path": "public/fonts/poppins-800-italic-5cdfb4ab.woff2",
+      "bytes": 8680,
+      "sha256": "494d66c1f510af5609c852b228a4ad3e0f12ccf93126b5f437f8e4ac14def828"
+    },
+    {
+      "path": "public/fonts/poppins-800-italic-e8eb204f.woff2",
+      "bytes": 5932,
+      "sha256": "fabc455f55219e7fd5c5f69adfc5b073868fa45b09dfcb24bfdf1060575f9df1"
+    },
+    {
+      "path": "public/fonts/poppins-800-normal-b542d40b.woff2",
+      "bytes": 7824,
+      "sha256": "60bf0aba6526436f3930c58c12047687fbb6bff4dd180cce4613458ed3439ea2"
+    },
+    {
+      "path": "public/fonts/poppins-800-normal-f895dc4f.woff2",
+      "bytes": 5492,
+      "sha256": "a72eccfa6cfa9c26b4004e98dbf8592ea0fb3704b2fc749e8bd60a996e2e5a7c"
+    },
+    {
+      "path": "public/fonts/poppins-900-italic-0cba1b84.woff2",
+      "bytes": 5812,
+      "sha256": "596b940732c1bd30d2e58ea2ecc62035f6a3de5693d7801085483e1698206c21"
+    },
+    {
+      "path": "public/fonts/poppins-900-italic-42547709.woff2",
+      "bytes": 8488,
+      "sha256": "ed79248088783dd5be147808b6f904dc55122f18e80cc0780da3d3e6152ea1b1"
+    },
+    {
+      "path": "public/fonts/shrikhand-400-normal-6252d4cd.woff2",
+      "bytes": 15940,
+      "sha256": "ae958e0da508cb9c0094ce2a2cd2ce142756cc434d88ecd3f353c3f80749da9d"
+    },
+    {
+      "path": "public/fonts/shrikhand-400-normal-68c4876b.woff2",
+      "bytes": 7932,
+      "sha256": "395f7a17dd9b1cac073fc5d7f6722e5f4ce87407e5745b64bcce013208c630a5"
+    },
+    {
+      "path": "public/fonts/space-mono-400-normal-3c18ea2f.woff2",
+      "bytes": 15832,
+      "sha256": "44ad50c760fa8f5b62da3d489edb40adebabaf97988b9b0adbbc3f0be859050a"
+    },
+    {
+      "path": "public/fonts/space-mono-400-normal-e04b1d07.woff2",
+      "bytes": 16520,
+      "sha256": "fb4a81a2d0a893e5c38c394a7e716a1cef0b24610a0af49c96f6d529bd66bf2b"
+    },
+    {
+      "path": "public/fonts/space-mono-700-normal-0319ea60.woff2",
+      "bytes": 16724,
+      "sha256": "2d46bd159b53f55c41167a4f1540a074649464194fd1e416f5b4694a6c0f282c"
+    },
+    {
+      "path": "public/fonts/space-mono-700-normal-1badecf1.woff2",
+      "bytes": 15808,
+      "sha256": "52edd9a8959ec3e68d618e2a4757182c0e61bfeea61679850cad8744a68cadf3"
+    },
+    {
+      "path": "public/fonts/yellowtail-400-normal-44d54ff7.woff2",
+      "bytes": 18308,
+      "sha256": "78f5413a0d04f3331122d49f10507a6c290afe4d441fc49a968c7779331aedb4"
+    },
+    {
+      "path": "public/fonts/yellowtail-400-normal-f97cf485.woff2",
+      "bytes": 11104,
+      "sha256": "39218cd1b5f245d702c4984332c87fd0eae4ec2ba973a83d7ceec7d879b953e0"
+    },
+    {
+      "path": "public/ggs-story/ggs-story-17-nail-art.png",
+      "bytes": 8136263,
+      "sha256": "7cf8c66b1d111acdbd3bebee324c33e7bc614bf2f7ba99dcd27135c912c64ed7"
+    },
+    {
+      "path": "public/ggs-story/ggs-story-18-massage.png",
+      "bytes": 6458891,
+      "sha256": "19869ea778183d6026113ad14f35a527d7a1901741df1eabe490b7f6f230795c"
+    },
+    {
+      "path": "public/izin-ggs/page-1.png",
+      "bytes": 272952,
+      "sha256": "3cfca6fe273984fdc73f69bc2a358c8afc057cbc5a9fdcfc8526dd111b8f08fe"
+    },
+    {
+      "path": "public/kasbon-ggs/page-1.png",
+      "bytes": 270482,
+      "sha256": "bb3fd41cc8e2b42f6007ee4bd1f63912044e62bda4112b8d6f0d9ae7b700161b"
+    },
+    {
+      "path": "public/mou-ggs/anggi/page-1.png",
+      "bytes": 349372,
+      "sha256": "d0744f4c009cc08b5049a1a197c3c22524abe6ddb948fec28df0304a16d8ed10"
+    },
+    {
+      "path": "public/mou-ggs/anggi/page-2.png",
+      "bytes": 343247,
+      "sha256": "fe75eeff0fc36e7ada49b9ada5309826f160ef702c1af710f4df80af2574bf2c"
+    },
+    {
+      "path": "public/mou-ggs/anggi/page-3.png",
+      "bytes": 318057,
+      "sha256": "426ec35ab343b5b88f14b43058b4d45d4cd3a3b88d5f8517e3c71ed8052333eb"
+    },
+    {
+      "path": "public/mou-ggs/anggi/page-4.png",
+      "bytes": 295436,
+      "sha256": "9aa485084e37f8c68e995a06c3a24130cf0d619a798acb67b812b8d45151e25c"
+    },
+    {
+      "path": "public/mou-ggs/deni/page-1.png",
+      "bytes": 350926,
+      "sha256": "e3e5263b0ce38bd6d74321475f2668b5faef8a8de266040aff5bde021416b68a"
+    },
+    {
+      "path": "public/mou-ggs/deni/page-2.png",
+      "bytes": 343247,
+      "sha256": "fe75eeff0fc36e7ada49b9ada5309826f160ef702c1af710f4df80af2574bf2c"
+    },
+    {
+      "path": "public/mou-ggs/deni/page-3.png",
+      "bytes": 318057,
+      "sha256": "426ec35ab343b5b88f14b43058b4d45d4cd3a3b88d5f8517e3c71ed8052333eb"
+    },
+    {
+      "path": "public/mou-ggs/deni/page-4.png",
+      "bytes": 296398,
+      "sha256": "643aad661d461fc2a870ca1a34ddba2eb6092d5b597643d4a4b7b3dd750469f1"
+    },
+    {
+      "path": "public/mou-ggs/ismayanti/page-1.png",
+      "bytes": 351297,
+      "sha256": "c72f2eca0327a409e91863e1df1c4154a3fd0e6c503345e59db5c55ef7b33442"
+    },
+    {
+      "path": "public/mou-ggs/ismayanti/page-2.png",
+      "bytes": 343247,
+      "sha256": "fe75eeff0fc36e7ada49b9ada5309826f160ef702c1af710f4df80af2574bf2c"
+    },
+    {
+      "path": "public/mou-ggs/ismayanti/page-3.png",
+      "bytes": 318057,
+      "sha256": "426ec35ab343b5b88f14b43058b4d45d4cd3a3b88d5f8517e3c71ed8052333eb"
+    },
+    {
+      "path": "public/mou-ggs/ismayanti/page-4.png",
+      "bytes": 294491,
+      "sha256": "7e9e620d454db7dd47ad19b8a228f9fdc9eacf33769960728a058247aeda9699"
+    },
+    {
+      "path": "public/mou-ggs/page-1.png",
+      "bytes": 324994,
+      "sha256": "7d27cd6479e39818cc2f277261fc2fa54e75f760fa8d2ecc59acb5d4266feeaf"
+    },
+    {
+      "path": "public/mou-ggs/page-2.png",
+      "bytes": 343247,
+      "sha256": "fe75eeff0fc36e7ada49b9ada5309826f160ef702c1af710f4df80af2574bf2c"
+    },
+    {
+      "path": "public/mou-ggs/page-3.png",
+      "bytes": 318057,
+      "sha256": "426ec35ab343b5b88f14b43058b4d45d4cd3a3b88d5f8517e3c71ed8052333eb"
+    },
+    {
+      "path": "public/mou-ggs/page-4.png",
+      "bytes": 291796,
+      "sha256": "62346740d4f588c17a2da2d8b852f5e6e86b0ca860b188737f2e0ab1f0d1fce1"
+    },
+    {
+      "path": "public/mou-ggs/piping/page-1.png",
+      "bytes": 349674,
+      "sha256": "f534a4d0e1516d1d58c51cdd94c417c46a495a48709cd776134c0882ba7f5f6a"
+    },
+    {
+      "path": "public/mou-ggs/piping/page-2.png",
+      "bytes": 343247,
+      "sha256": "fe75eeff0fc36e7ada49b9ada5309826f160ef702c1af710f4df80af2574bf2c"
+    },
+    {
+      "path": "public/mou-ggs/piping/page-3.png",
+      "bytes": 318057,
+      "sha256": "426ec35ab343b5b88f14b43058b4d45d4cd3a3b88d5f8517e3c71ed8052333eb"
+    },
+    {
+      "path": "public/mou-ggs/piping/page-4.png",
+      "bytes": 295186,
+      "sha256": "f292f6726ea987ee8a5ae48b385fbe6c602a5ce9c1985377c402f791418e5412"
+    },
+    {
+      "path": "public/mou-ggs/rezha/page-1.png",
+      "bytes": 348929,
+      "sha256": "d4d8a29ad2b6d7924977442740f9fb50d21ad8bc6e9ef10629b85f8c00bb5f3f"
+    },
+    {
+      "path": "public/mou-ggs/rezha/page-2.png",
+      "bytes": 343247,
+      "sha256": "fe75eeff0fc36e7ada49b9ada5309826f160ef702c1af710f4df80af2574bf2c"
+    },
+    {
+      "path": "public/mou-ggs/rezha/page-3.png",
+      "bytes": 318057,
+      "sha256": "426ec35ab343b5b88f14b43058b4d45d4cd3a3b88d5f8517e3c71ed8052333eb"
+    },
+    {
+      "path": "public/mou-ggs/rezha/page-4.png",
+      "bytes": 294520,
+      "sha256": "fbfb92b55deec46648b453224f8dfa534c2f1f22ef85a91c4d825b8acfc555d7"
+    },
+    {
+      "path": "public/mou-ggs/sipa/page-1.png",
+      "bytes": 353076,
+      "sha256": "12cf26e2905a17ec9d7a2629a42127b4d782a6619d672516ecb0ccff588a35c2"
+    },
+    {
+      "path": "public/mou-ggs/sipa/page-2.png",
+      "bytes": 343247,
+      "sha256": "fe75eeff0fc36e7ada49b9ada5309826f160ef702c1af710f4df80af2574bf2c"
+    },
+    {
+      "path": "public/mou-ggs/sipa/page-3.png",
+      "bytes": 318057,
+      "sha256": "426ec35ab343b5b88f14b43058b4d45d4cd3a3b88d5f8517e3c71ed8052333eb"
+    },
+    {
+      "path": "public/mou-ggs/sipa/page-4.png",
+      "bytes": 294421,
+      "sha256": "49d8772fe3116e333b6d69f7b85fceb9eb3f98de1a932f66bd47a85c8ed5791e"
+    },
+    {
+      "path": "public/mou-ggs/siti/page-1.png",
+      "bytes": 348380,
+      "sha256": "ba5c40524ef288bd7153d3d62415e4fbdc7f293252ae69063de6daabcfcbe930"
+    },
+    {
+      "path": "public/mou-ggs/siti/page-2.png",
+      "bytes": 343247,
+      "sha256": "fe75eeff0fc36e7ada49b9ada5309826f160ef702c1af710f4df80af2574bf2c"
+    },
+    {
+      "path": "public/mou-ggs/siti/page-3.png",
+      "bytes": 318057,
+      "sha256": "426ec35ab343b5b88f14b43058b4d45d4cd3a3b88d5f8517e3c71ed8052333eb"
+    },
+    {
+      "path": "public/mou-ggs/siti/page-4.png",
+      "bytes": 293799,
+      "sha256": "4fe97c6cdead0c10565fc270a6f4c8fced3b385374fbd0f5555c082d41317dc3"
+    },
+    {
+      "path": "public/nempo-feed/assets/cafe-cards/bedeng-hills.jpg",
+      "bytes": 145943,
+      "sha256": "09dcf26e9229cb77677241fb268b50811b0521027dbf0bc9f5327a88d539d8a6"
+    },
+    {
+      "path": "public/nempo-feed/assets/cafe-cards/casacola-sky-garden.jpg",
+      "bytes": 198028,
+      "sha256": "176c7ad139f4a545a6fb54666854f12099aa3dcb4528b16765c73567db256542"
+    },
+    {
+      "path": "public/nempo-feed/assets/cafe-cards/garland-barnville.jpg",
+      "bytes": 256451,
+      "sha256": "7f108df0cb785f18e29679b56e84d6422b55f98adc855cc5b0da747536941e04"
+    },
+    {
+      "path": "public/nempo-feed/assets/cafe-cards/gudras-vintage.jpg",
+      "bytes": 180605,
+      "sha256": "f98a48d2f848877a4447626604e925d921d1fc46650bd28de0cafa65839d502c"
+    },
+    {
+      "path": "public/nempo-feed/assets/cafe-cards/serloka-vintage.jpg",
+      "bytes": 149546,
+      "sha256": "ac5d9da3577a91a7f68fedf824b06cc8f9fb321683b64b253abe6203d40f8c1b"
+    },
+    {
+      "path": "public/nempo-feed/assets/cafe-cards/two-days-vintage.jpg",
+      "bytes": 123356,
+      "sha256": "7418d7016f34db90ba00bc50f8eae8bda9f844667d374f9bef68616ee501ea3d"
+    },
+    {
+      "path": "public/nempo-feed/assets/cafe-hits-atmosphere.jpg",
+      "bytes": 59254,
+      "sha256": "0c703475e467ca325533522d2b3e5b8504bb55dfb83ec817efb848287fb6f9b0"
+    },
+    {
+      "path": "public/nempo-feed/assets/cv-kamal/hero-portrait.jpg",
+      "bytes": 684103,
+      "sha256": "825beb0ab707de59385e51ce3dbaff3c553b52d0b6137dc14b02581e65c81021"
+    },
+    {
+      "path": "public/nempo-feed/assets/cv-kamal/project-dashboard.jpg",
+      "bytes": 658760,
+      "sha256": "e3f41e665b882ec4e9c2e68143bb3209447fc5fdc6fd26b9c4ebbff92de5c1fc"
+    },
+    {
+      "path": "public/nempo-feed/assets/cv-kamal/project-ecommerce.jpg",
+      "bytes": 682853,
+      "sha256": "7d9ff6811fd127963a7cc7441a3fe589be6c004c084f55c61944b580b605ce05"
+    },
+    {
+      "path": "public/nempo-feed/assets/cv-kamal/project-fintech.jpg",
+      "bytes": 654166,
+      "sha256": "4ceee1ecf6b36c347c901b4c31fab67476177bc744a0a1b1c882e6d07d9ed1d3"
+    },
+    {
+      "path": "public/nempo-feed/assets/g30s-commemoration-illustration.jpg",
+      "bytes": 176950,
+      "sha256": "8b28c5f3df109719ff602b8d7bf23b1e780620e3d833b22600ea162768b8e706"
+    },
+    {
+      "path": "public/nempo-feed/assets/g30s-youth-heroic-illustration.jpg",
+      "bytes": 173222,
+      "sha256": "f0c7ab3807ce386bf8f596ac11bf7f72f71db0e946a395cd190dda7c5fda3eba"
+    },
+    {
+      "path": "public/nempo-feed/assets/g30s-youth-heroic-poster-with-text-v2.jpg",
+      "bytes": 141418,
+      "sha256": "d5fb3951c378435da0fd5041c0c908307690cd5eaab3985eaf92f718a56fe4be"
+    },
+    {
+      "path": "public/nempo-feed/assets/g30s-youth-heroic-poster-with-text.jpg",
+      "bytes": 202010,
+      "sha256": "cc16a14e519c7adebbd106dc3d66ee9e06fa5cf5c46907cb788a90cccb2da0d1"
+    },
+    {
+      "path": "public/nempo-feed/assets/garut-curug-orok.jpg",
+      "bytes": 650265,
+      "sha256": "d7fffdb56963b70d4a9272f7e745f0165519d0d291d6526b6f06a4860dde6b33"
+    },
+    {
+      "path": "public/nempo-feed/assets/garut-papandayan.jpg",
+      "bytes": 163828,
+      "sha256": "9e8a281622189e087689af143c47e8fbede28fcf9121df83d223f54b65c275f0"
+    },
+    {
+      "path": "public/nempo-feed/assets/garut-santolo.jpg",
+      "bytes": 104025,
+      "sha256": "70884117495c4f5f06571bdf72438e1eb7968dd178af5b25b623306b2469ba10"
+    },
+    {
+      "path": "public/nempo-feed/assets/ggs-beauty-logo.png",
+      "bytes": 1772837,
+      "sha256": "f5a90ad0ba5f961e195ab164a73916adbba997be7b0d6578d898ed4fbcc38a4c"
+    },
+    {
+      "path": "public/nempo-feed/assets/ggs-beauty-storefront-documentation.webp",
+      "bytes": 364358,
+      "sha256": "acfe6b0590e93066fe9fad7775b921aa250af1f513c09c6e06e05b0922532bf1"
+    },
+    {
+      "path": "public/nempo-feed/assets/ggs-calendar-employee-documentation.webp",
+      "bytes": 145916,
+      "sha256": "61c8783efe738c8d1fcd8b58050ab25c21f98a11394098462a42e92caf68d502"
+    },
+    {
+      "path": "public/nempo-feed/assets/ggs-calendar-hair-treatment.webp",
+      "bytes": 95020,
+      "sha256": "907d132201d2a663e292eaea80a463d4a62cf47d13cdd95075d301c3be5295d8"
+    },
+    {
+      "path": "public/nempo-feed/assets/ggs-calendar-service-documentation.webp",
+      "bytes": 138230,
+      "sha256": "a27fafa7567a5f70c9d59f207a3c106adb2e4fc0cbc4a7be44600d3e00c2bc5e"
+    },
+    {
+      "path": "public/nempo-feed/assets/ggs-calendar-storefront-strip.webp",
+      "bytes": 140688,
+      "sha256": "2677ba8c329edb4a707615bf12bb8d9fbc81e897e6f0c2610a598ea347046418"
+    },
+    {
+      "path": "public/nempo-feed/assets/ggs-calendar-team.webp",
+      "bytes": 81760,
+      "sha256": "02509ce9f88d0eaaad6d85497409e106910f7de514159f3a8f45620c54fb333e"
+    },
+    {
+      "path": "public/nempo-feed/assets/ggs-feed-06-spa-background.webp",
+      "bytes": 974720,
+      "sha256": "375924a5c5775c6ebac7262c8f7b67f19b51e2b73a307387c7a4e289f58fbdbc"
+    },
+    {
+      "path": "public/nempo-feed/assets/nempo-footer-user-transparent.png",
+      "bytes": 1522307,
+      "sha256": "d00197341a1cb9de0b28a21e60ee95ead6d1645ee1f2ee14c918badca2065a1c"
+    },
+    {
+      "path": "public/nempo-feed/assets/nempo-garut-feed-hero.jpg",
+      "bytes": 135960,
+      "sha256": "bf6b1813ec79bc2def2277e393ae91cd68e7f194230ae9084e9b5385e8707415"
+    },
+    {
+      "path": "public/nempo-feed/assets/nempo-jabar-footer-transparent-v2.png",
+      "bytes": 1833327,
+      "sha256": "09c01b06bf416b079106b6c052098a0eddc85fcec250918e0e2f049261b784e9"
+    },
+    {
+      "path": "public/nempo-feed/assets/nempo-jabar-footer-transparent-wide.png",
+      "bytes": 940687,
+      "sha256": "fd870b3dc319191a935ceb60090f4acda74ee9591f6a64bdf74c830ac073d26c"
+    },
+    {
+      "path": "public/nempo-feed/assets/nempo-jabar-nature-footer-no-bg.png",
+      "bytes": 758049,
+      "sha256": "347aa7893414f305c079e3a4a97a2c2439fb251041389595a26dc817dadd512b"
+    },
+    {
+      "path": "public/nempo-feed/assets/nempo-jabar-nature-footer-watercolor.png",
+      "bytes": 1678510,
+      "sha256": "a560fcfc6a88969a3ac048efe12038a86eea7cf384ef94a050dfb8775a7e4701"
+    },
+    {
+      "path": "public/nempo-feed/assets/nempo-jabar-otter-footer-climbing-v2.png",
+      "bytes": 1399249,
+      "sha256": "392af702cc9c576b6562654a3a060e34229de31f223a219f3f4e4c76fe7964e3"
+    },
+    {
+      "path": "public/nempo-feed/assets/nempo-jabar-otter-footer-climbing.png",
+      "bytes": 1551012,
+      "sha256": "aaaf1b6c7a8ea9a9f056f785334f84cd11a90139797ccaf421ed9c8ae6d33fa5"
+    },
+    {
+      "path": "public/nempo-feed/assets/nempo-jabar-otter-footer-compact.png",
+      "bytes": 1194652,
+      "sha256": "c5aba81861922f4fb3c9b1b5014ae9b357bc0e6c23f103d95703ef47a64b3f56"
+    },
+    {
+      "path": "public/nempo-feed/assets/nempo-jabar-otter-footer-reference-otter-small.png",
+      "bytes": 1475833,
+      "sha256": "fe02a8f186156c665253f64f48710cdd1243a0a7256e738111dffda91366538c"
+    },
+    {
+      "path": "public/nempo-feed/assets/nempo-jabar-otter-footer-reference-otter.png",
+      "bytes": 1512525,
+      "sha256": "4c3e4b5c19c8c6ab18c7508919e30b8ef7e9a9d60f371d3e4486083394173624"
+    },
+    {
+      "path": "public/nempo-feed/assets/nempo-jabar-otter-footer-v2.png",
+      "bytes": 2512485,
+      "sha256": "bbde7151a7916b97b5470afe6f835607a8bb11f25907214f7df0617163c1e370"
+    },
+    {
+      "path": "public/nempo-feed/assets/nempo-jabar-otter-footer-v3.png",
+      "bytes": 1501768,
+      "sha256": "0bfcee656b8229f69a5195fc4f082199c1a7bcca43c270962c58d76290c303bf"
+    },
+    {
+      "path": "public/nempo-feed/assets/nempo-jabar-otter-footer.png",
+      "bytes": 1362906,
+      "sha256": "668562e04ba0380857ecdc234ba766edd2974d6abe5a71226037180afb8351dc"
+    },
+    {
+      "path": "public/nempo-feed/assets/nempo-karir-hero.jpg",
+      "bytes": 77932,
+      "sha256": "e4c1b2e52e3eaa2f2438bb5cfa4c86957c65cea5966140a4f612e3d480fc439b"
+    },
+    {
+      "path": "public/nempo-feed/assets/nempo-new.webp",
+      "bytes": 32918,
+      "sha256": "46ba9ae024d98c416ca0386b305f953db190ddb3e2f1c2b10970ac8ef93169fa"
+    },
+    {
+      "path": "public/nempo-feed/assets/seblak-poster-cutout.png",
+      "bytes": 1814314,
+      "sha256": "beb7f48584b7717cd985a4e1279c00782d8dd082a518038da75017b1103ce1ca"
+    },
+    {
+      "path": "public/nempo-feed/assets/seblak-poster-perspective.png",
+      "bytes": 1549540,
+      "sha256": "6c056423d0bde1166e36f62b874f76e36c89821fd5eecaebbf380f50e6a1a9d9"
+    },
+    {
+      "path": "public/nempo-feed/dance-performers-cutout-high-trim.webp",
+      "bytes": 2020714,
+      "sha256": "c85159fdb3ed1ed6be0900a4eb31989ea06d653f987b3c5bad20979ecf8610fa"
+    },
+    {
+      "path": "public/nempo-feed/dance-temple-gate-background-final.webp",
+      "bytes": 181948,
+      "sha256": "ebbc066bc176c5a9b92f400c5954d2bbe3217e5824abd9e8ff4f0bd932aa9b4d"
+    },
+    {
+      "path": "public/nempo-feed/favicon.svg",
+      "bytes": 163,
+      "sha256": "8ffbde9092b1fa4de97c9481b76f518b131268c82e7c555041925225b1dab6e0"
+    },
+    {
+      "path": "public/pemasukan-ggs/page-1.png",
+      "bytes": 271429,
+      "sha256": "ef92ab425c334375f44fc07be6322ccbf656801a9cf8bb252e457fa7d05ce157"
+    },
+    {
+      "path": "public/pembagian-hasil-ggs/page-1.png",
+      "bytes": 224600,
+      "sha256": "8cf565d3941ed86f8c6f15d1e5feeaa677a856e16edaf1e70eb1e9309157e2a0"
+    },
+    {
+      "path": "public/sop-ggs/page-1.png",
+      "bytes": 319847,
+      "sha256": "e753773753be5b861446968fd037e7205c2a02f50bd31eeb3503af82babcf47d"
+    },
+    {
+      "path": "public/sop-ggs/page-2.png",
+      "bytes": 341820,
+      "sha256": "f1b8a19327f1ae86865c31b05a5b1df611075bd47daffcc0b20e5e6712b92d19"
+    },
+    {
+      "path": "public/sop-ggs/page-3.png",
+      "bytes": 298674,
+      "sha256": "3f16370706f85492960c6d3c6738eebdad5ca2408260507e73b19f3b5af4ab92"
+    },
+    {
+      "path": "public/sop-ggs/page-4.png",
+      "bytes": 323055,
+      "sha256": "f84c676a51967f92e35538f8eabccb8e8380f1152ead259c8e4a8d0ee1ffb0ae"
+    },
+    {
+      "path": "public/sop-ggs/page-5.png",
+      "bytes": 271083,
+      "sha256": "7f2e592aa3f56c4f450dd1c533e070ab24dcc0c7523dc6f81771f5f03bdaf8de"
+    },
+    {
+      "path": "src/assets/37ADB4F0-DC1F-4399-8213-CFCC780FB16C_1791390610239.jpeg",
+      "bytes": 554160,
+      "sha256": "7e4835ab530f0ad95ab4cb74d4994eee6c50aab02ff6bd5bff8071187b044fbb"
+    },
+    {
+      "path": "src/assets/Glamorous_Powder_Trail_Portrait_1791880787206_powder-cleaned.png",
+      "bytes": 1779053,
+      "sha256": "1b4032637c88ffa635d9c7ad881879fb3c24f5034e88946788aa60f9e6e8da77"
+    },
+    {
+      "path": "src/assets/Glossy_Pink_Grand_Opening_Beauty_Poster_1791924828998.png",
+      "bytes": 2319351,
+      "sha256": "64b4c37f6585c35b5d5ef94fac2417792e1af75af8d22df11200aa54059da751"
+    },
+    {
+      "path": "src/assets/Glossy_Pink_Hair_Frame_1791984223772.png",
+      "bytes": 2032773,
+      "sha256": "c15ee5206972b65a140ee85243162b900e01b8749eed3e76efb1fc9f995d7226"
+    },
+    {
+      "path": "src/assets/IMG_0274_1791390610235.jpeg",
+      "bytes": 1040312,
+      "sha256": "5f309d0474ff9cc403551c8342fe6ec4d9a75febab2d4700c91c37f781bbd8c5"
+    },
+    {
+      "path": "src/assets/IMG_0599_1791390610238.jpeg",
+      "bytes": 1463155,
+      "sha256": "cf5b9fe46bf42305640fb4892686703dc88e722ba4aef5358d7d47f663a71f56"
+    },
+    {
+      "path": "src/assets/IMG_1817_1791390610234.jpeg",
+      "bytes": 1497897,
+      "sha256": "c5cb7890c3fd45462407b8c7fd1488bcbad6a02353f7774b7578487258db6a27"
+    },
+    {
+      "path": "src/assets/IMG_2375_1791390610239.jpeg",
+      "bytes": 662531,
+      "sha256": "33aadcbccccfe92b34566efc828b08aba2ab8735c38aa889a54fd562f66614ca"
+    },
+    {
+      "path": "src/assets/IMG_4120_1791390610237.jpeg",
+      "bytes": 3667109,
+      "sha256": "f1afd03b713fa230dfd411e4835adbb94c3f46af79741fa92a2e86ea8006be9b"
+    },
+    {
+      "path": "src/assets/IMG_8628_1791390610235.jpeg",
+      "bytes": 1028123,
+      "sha256": "89d1c006c04e0762afda5de3d7000bf0d29fdf56d9faed750d509a190b2a6463"
+    },
+    {
+      "path": "src/assets/Luxurious_Golden_Grand_Opening_Text_1791800724251.png",
+      "bytes": 2044712,
+      "sha256": "d044637623dbd24ba38294d325c835323d35c74e288bd026a827a90214d05dce"
+    },
+    {
+      "path": "src/assets/Pink_Manicure_Treatment_Discount_Poster_1791978106822.png",
+      "bytes": 2001502,
+      "sha256": "f66cee1e7ef95097c49cccaf1ddb6bf49b1f3bd4e69c38117725fc0b81fb3ade"
+    },
+    {
+      "path": "src/assets/Polished_Pink_Beauty_Recruitment_Flyer_1791982292367.png",
+      "bytes": 2006957,
+      "sha256": "32f9d6bfee471d869e8bf863e46c061b3044d3017ed7b368a25fb62b300f4933"
+    },
+    {
+      "path": "src/assets/beauty-autumn.ttf",
+      "bytes": 29760,
+      "sha256": "e00edc4bdf94f10646c53107f4357d8acd4f0dd81ed971bf46c3b156a6c178c4"
+    },
+    {
+      "path": "src/assets/beauty-heaven.ttf",
+      "bytes": 43464,
+      "sha256": "1368d6198199fb0dbebbba457c867c11f6fce17ee567cf56c0c6d2f9f5124665"
+    },
+    {
+      "path": "src/assets/dangdut-halloween-stage.jpg",
+      "bytes": 318335,
+      "sha256": "962caec4a30bc0a382a18298499458f6173bc50fea5854a02d2564c45bc13998"
+    },
+    {
+      "path": "src/assets/ddh-bat.png",
+      "bytes": 195146,
+      "sha256": "cc145cafbd2d84f3bd6b063e85831ddc5afe849a99fb5bb07c8fd5c03f7ee878"
+    },
+    {
+      "path": "src/assets/ddh-kendang.png",
+      "bytes": 409394,
+      "sha256": "2d40a7f3e8bf1757ca62827e675ce80e95c88f666b2481aec8514d0387ff76d7"
+    },
+    {
+      "path": "src/assets/ddh-pumpkin.png",
+      "bytes": 256542,
+      "sha256": "13103d79fb380680ebfbfd72501392021144d756d8f072b60ac076c8f0e39f48"
+    },
+    {
+      "path": "src/assets/divisions/divisi-background-painting.jpg",
+      "bytes": 227852,
+      "sha256": "a7f94ff14bfaa8f6af2f75a473785c18ad48a2514a64b7240050e23260873fff"
+    },
+    {
+      "path": "src/assets/divisions/divisi-content-creator-painting.jpg",
+      "bytes": 174638,
+      "sha256": "cc9b28b9aef527f4b6e50928c0653f4f944302b0197d8f49d99c6151e15bf4b8"
+    },
+    {
+      "path": "src/assets/divisions/divisi-designer-painting.jpg",
+      "bytes": 173293,
+      "sha256": "c9219ec2b0859dc68ae5146fa0aa8284230db6c8509bec08d64d1abdcff443e6"
+    },
+    {
+      "path": "src/assets/divisions/divisi-event-management-painting.jpg",
+      "bytes": 194727,
+      "sha256": "fa011eaa00b9007f47d1e20a6f7f30bfd6a944d46107a5a70c7063ce4851188b"
+    },
+    {
+      "path": "src/assets/divisions/divisi-marketing-painting.jpg",
+      "bytes": 162588,
+      "sha256": "bee62f376a314239565dbf36c4deb297cdabb066ffc7c45ca67d14fd56e31a0e"
+    },
+    {
+      "path": "src/assets/divisions/divisi-videografer-fotografer-painting.jpg",
+      "bytes": 192378,
+      "sha256": "caf37d9169404c15424e197ea3891b9243119bc3a1ae1c7a9f450996ad46baac"
+    },
+    {
+      "path": "src/assets/divisions/divisi-web-developer-painting.jpg",
+      "bytes": 166397,
+      "sha256": "9f645f6772e04c305e57b89b13cdf4d5ac91a21c2927463f61fa6c28b9310f84"
+    },
+    {
+      "path": "src/assets/generated_images/cerita/sangkuriang-background-20.webp",
+      "bytes": 161362,
+      "sha256": "ddf618503485428c772ab6062fb9e1df00acb992b91e3cc541a94ae08b9f8b0b"
+    },
+    {
+      "path": "src/assets/generated_images/cerita/sangkuriang-background-21.webp",
+      "bytes": 141776,
+      "sha256": "24fcde1831a12fc2eb4489907ef60e7920e30cbb77dda09f4bb3b3a4c29061bb"
+    },
+    {
+      "path": "src/assets/generated_images/cerita/sangkuriang-background-22.webp",
+      "bytes": 99396,
+      "sha256": "c21ed5d930790a76362aa9a7d1fc88416d4039a52a31fcbfa6da6d8b2b1472a4"
+    },
+    {
+      "path": "src/assets/generated_images/cerita/sangkuriang-background-23.webp",
+      "bytes": 167236,
+      "sha256": "a8b6ddd433c818a3ffde0f8569d6a8f4ad0a9a30545afcca2894f778294cc50e"
+    },
+    {
+      "path": "src/assets/generated_images/cerita/sangkuriang-background-24.webp",
+      "bytes": 226088,
+      "sha256": "1da062d2ffe62b8a935254053a61349dbd2d0c0f0e172e3cd04f9f3ce89976a6"
+    },
+    {
+      "path": "src/assets/generated_images/cerita/sangkuriang-background-27.png",
+      "bytes": 1571464,
+      "sha256": "1d98e9cb667f2b4b16204acf00fa0bed8ed13f8e7ab6f1e04ba06a722a39e92e"
+    },
+    {
+      "path": "src/assets/generated_images/cerita/sangkuriang-cutout-20.png",
+      "bytes": 2133933,
+      "sha256": "dd47c4b761974826e1cf7a3900187ce96d8459fad1eb85d7de1048caad554f7b"
+    },
+    {
+      "path": "src/assets/generated_images/cerita/sangkuriang-cutout-21.webp",
+      "bytes": 179644,
+      "sha256": "09de0ee3648cf949ba6754a3a179ff33136622bbea3c21aee6f9dd3d4f7b5954"
+    },
+    {
+      "path": "src/assets/generated_images/cerita/sangkuriang-cutout-23.webp",
+      "bytes": 189002,
+      "sha256": "11e9b1a2805e02c0d063228144d5f1b31dbc797e7875e7bfc8a2e1bb306a4845"
+    },
+    {
+      "path": "src/assets/generated_images/cerita/sangkuriang-cutout-24.webp",
+      "bytes": 140778,
+      "sha256": "9c04e4bf05f3804866c1fd1decb5e040ace6faf36b5af993811cf35b183007c6"
+    },
+    {
+      "path": "src/assets/generated_images/cerita/sangkuriang-cutout-26.png",
+      "bytes": 1739412,
+      "sha256": "d56b39412a61c4188e7e76239130ff76457be4957ef8985b5ea8441a94d301ae"
+    },
+    {
+      "path": "src/assets/generated_images/cerita/sangkuriang-cutout-family-21.webp",
+      "bytes": 733776,
+      "sha256": "09d12b0a0c5657617b6288036b71ab85a716b18e140e636b79cd2055368b7af8"
+    },
+    {
+      "path": "src/assets/generated_images/cerita/sangkuriang-hunt-slide22.webp",
+      "bytes": 153468,
+      "sha256": "b18e9f81d673f2ea2ff06fe252e654102987fd07f9f91f1003339c8d15a13150"
+    },
+    {
+      "path": "src/assets/generated_images/cerita/sangkuriang-slide24-fullbody-trimmed.png",
+      "bytes": 843590,
+      "sha256": "6804b5106a54663a1b3f2e46ca00ef8107ff4025d22546c10f07fa9d967f5a5f"
+    },
+    {
+      "path": "src/assets/generated_images/cerita/sangkuriang.jpg",
+      "bytes": 307213,
+      "sha256": "e5d401503780c2d839fd9fe23b0822e5f482828514c859e14566f8dd669c7245"
+    },
+    {
+      "path": "src/assets/generated_images/ggs-beauty-curly-pink-slide2-short-portrait-4x5-20261012.png",
+      "bytes": 1482433,
+      "sha256": "cb8a616f1fa0864f14b5676809ac030cbedcee63d6d95739334fe0ff3cd634a9"
+    },
+    {
+      "path": "src/assets/generated_images/ggs-beauty-double-braid-edge-connected-4x5-20261012.png",
+      "bytes": 970005,
+      "sha256": "8d7e6b5c6c43a046abe3d205618453c4212dc44a8604b64c6b360232b0128fa3"
+    },
+    {
+      "path": "src/assets/generated_images/ggs-beauty-hair-ornament-20261012.png",
+      "bytes": 1829434,
+      "sha256": "80b57b969938ea701b167a874d5c0ab534086cfc336143b6496e66a5e3d84226"
+    },
+    {
+      "path": "src/assets/generated_images/ggs-beauty-photobooth-qcard-style-print-4k.webp",
+      "bytes": 976802,
+      "sha256": "e6bb61742ae5e8fae5bc5d36d825abaa685c6bc24c8c74a37a95d932eb134ee5"
+    },
+    {
+      "path": "src/assets/generated_images/ggs-coupon-a3-full-300dpi.jpg",
+      "bytes": 3460836,
+      "sha256": "c7dbd5186539f86ec6c050b82063f4730a327f5e06309095b9f1f6cf2f4b4d26"
+    },
+    {
+      "path": "src/assets/generated_images/ggs-coupon-a3-last-300dpi.jpg",
+      "bytes": 702075,
+      "sha256": "54c109bef399e59752c8fcfbd562df0ec8c9545559df6cc9394282702ede648f"
+    },
+    {
+      "path": "src/assets/generated_images/ggs-coupon-a4-full-300dpi.jpg",
+      "bytes": 1327410,
+      "sha256": "b5192fa2454e70e86fa2eff8f74f13659b21422181841f1b0dd1dfcbb8e50c05"
+    },
+    {
+      "path": "src/assets/generated_images/ggs-coupon-a4-last-300dpi.jpg",
+      "bytes": 1036193,
+      "sha256": "cf295c672c928e9634787460202458c740c44418dbf20136bdb58e5a1c22f2a7"
+    },
+    {
+      "path": "src/assets/generated_images/ggs-hair-treatment-client-portrait-20261012.png",
+      "bytes": 1475585,
+      "sha256": "bd31f1de1baa941ff11888f8e30a605611b528f1ee92dc1adfe818b6b6efa1ae"
+    },
+    {
+      "path": "src/assets/generated_images/ggs-qcard-grand-opening-cover-center-dark.png",
+      "bytes": 1533399,
+      "sha256": "43d09eeda674c45f4137650ceaee9598a8f34fe911d50981d86f24d1cece3284"
+    },
+    {
+      "path": "src/assets/generated_images/ggs-qcard-grand-opening-cover-print-300dpi.webp",
+      "bytes": 379746,
+      "sha256": "886d273699f52b233bb278fd205974fe0c5c1be4932a56503803ea90c881eba1"
+    },
+    {
+      "path": "src/assets/generated_images/ggs-storefront-theatre-curtains-20261012.png",
+      "bytes": 1575707,
+      "sha256": "d863cb53513b574c27c06954e6f7b22bf4c1d55e0220f1adf59efc69d5e2ddb7"
+    },
+    {
+      "path": "src/assets/generated_images/ggs-storefront-wood-door-reference-20261012-transparent.png",
+      "bytes": 1610488,
+      "sha256": "6ff2fa1533bbde9500cd0a246cc589cc2ec17d308e09db7b5e0aa6ee4d10ec43"
+    },
+    {
+      "path": "src/assets/generated_images/nempo-feed-kamal-profile.png",
+      "bytes": 1490063,
+      "sha256": "1b780ec66f5446b280946cceaeb5a3114df0fb3af118f430399b644c46eb20b6"
+    },
+    {
+      "path": "src/assets/generated_images/nempo-feed-rani-profile.png",
+      "bytes": 1455587,
+      "sha256": "3922b057d13b32d7bcf2f5c9ca02401a64d94fff6d52e6acae12b5d499598eac"
+    },
+    {
+      "path": "src/assets/generated_images/nempo-slide10-couple-likeness.webp",
+      "bytes": 138610,
+      "sha256": "ac7d022c6240af4aad6b72c1ef8be0c17a1d112e0a493b59877f3364074bd215"
+    },
+    {
+      "path": "src/assets/ggs-beauty-floral-bouquet.png",
+      "bytes": 1539661,
+      "sha256": "cbf4d77ca14e3e1374cfb7caa8b26214b0edf68abd840c4113760589efa1aca6"
+    },
+    {
+      "path": "src/assets/ggs-beauty-logo-card.png",
+      "bytes": 376543,
+      "sha256": "90d235650f3f53fbbb6295c7990f579253afa15af5aac76bb028950f8e1da24f"
+    },
+    {
+      "path": "src/assets/ggs-beauty-salon-tools.png",
+      "bytes": 1685517,
+      "sha256": "4809662dc49a09a266cc1fc8f04139d5b1a37a330374f010d9369dabc9dc0784"
+    },
+    {
+      "path": "src/assets/ggs-beauty-woman-hair-silhouette.png",
+      "bytes": 1319034,
+      "sha256": "0e5ca57819af53e1d3fa0279dbf6e35a5cc51e51e789dbb3a82909560962b2f2"
+    },
+    {
+      "path": "src/assets/ggs-calendar-painted-background.jpg",
+      "bytes": 304140,
+      "sha256": "403b0d9da700e60187dc3406d4e890c8f77e49b6c0d439be9cbef9754117fab3"
+    },
+    {
+      "path": "src/assets/ggs-card-silhouette-men.png",
+      "bytes": 58414,
+      "sha256": "2dabb929c0064e1650194f1abc8b5454f8c57d366fc090892e1219b8dbb5bb5c"
+    },
+    {
+      "path": "src/assets/ggs-card-silhouette-women.png",
+      "bytes": 63216,
+      "sha256": "ec4779dca94d82f4f2a29619eb70647378e68921b739b2464de76f18a9f52889"
+    },
+    {
+      "path": "src/assets/ggs-contact-pedicure.jpg",
+      "bytes": 116719,
+      "sha256": "b7c204474601019ee584bea7fea035eeb958a53d3ba4c4116733b40eee7990fe"
+    },
+    {
+      "path": "src/assets/ggs-feed-08-ratus-manfaat.png",
+      "bytes": 8388194,
+      "sha256": "2b1b1f640c235f22f00d491981fead0fbb97e65311119ee11f8811b3009c0f9b"
+    },
+    {
+      "path": "src/assets/ggs-feed-09-nail-pahlawan.png",
+      "bytes": 7654061,
+      "sha256": "c8af5c6fa17dd2b0f48ef62404f70e9ee46888d5fee05acb27631c8a85bcd6b1"
+    },
+    {
+      "path": "src/assets/ggs-feed-10-promo-spesial.mp4",
+      "bytes": 6745334,
+      "sha256": "f15a2cb8a97de06e36f29980bc5ebc75f015ef4ddf375e132f4a2261f5c31a36"
+    },
+    {
+      "path": "src/assets/ggs-feed-11-promo-spesial.png",
+      "bytes": 7966654,
+      "sha256": "93d63b711f20921405de2e2b1dbfcdbdc6edd43ba45e07561161728aaaef03d6"
+    },
+    {
+      "path": "src/assets/ggs-feed-12-we-are-open.mp4",
+      "bytes": 3691036,
+      "sha256": "aef9fb5b3676162be66664fc621be421693a2c59812f9ff7ee0afd25501d7005"
+    },
+    {
+      "path": "src/assets/ggs-feed-13-layanan.png",
+      "bytes": 3821895,
+      "sha256": "19f12015773ea4711337991abde29bcea24fced90ed1d093fd6babd39bbc25dc"
+    },
+    {
+      "path": "src/assets/ggs-feed-14-layanan.png",
+      "bytes": 3868077,
+      "sha256": "30eca7dcd673800a828112f02a1d9b75a72059dbfbfa03c361624af8007163b3"
+    },
+    {
+      "path": "src/assets/ggs-feed-15-layanan.png",
+      "bytes": 3825551,
+      "sha256": "11744cb4d42dc0030af2ec9ccf87b53de65b3f111d3e9ba8bcba4c883ccfd6a1"
+    },
+    {
+      "path": "src/assets/ggs-feed-16-layanan.png",
+      "bytes": 3848433,
+      "sha256": "7b15f3ea3a3023276fe410813e52337c16b0b2ab5fa17221e077b1f3163c1e18"
+    },
+    {
+      "path": "src/assets/ggs-feed-17-layanan.png",
+      "bytes": 3892342,
+      "sha256": "2a5b88dc008b094e47e0ad1c28a11b0a890372d54443c2f2c2206df7ab2cea76"
+    },
+    {
+      "path": "src/assets/ggs-feed-18-layanan.png",
+      "bytes": 3866102,
+      "sha256": "2993f313aa693ef0487c4e5b97acfec08d208025a63e7e7a60fe4fe36a8ec19d"
+    },
+    {
+      "path": "src/assets/ggs-feed-19-loker.png",
+      "bytes": 5235074,
+      "sha256": "bd3e7e6b2f4b016140b838f975ed42a21a129ecd559c2af5faaf72f28a96d8b9"
+    },
+    {
+      "path": "src/assets/ggs-feed-29-people-original.png",
+      "bytes": 924469,
+      "sha256": "dce5c7d7a0188fd58abdc62b36edb2f72661d50f304a3359ec6f75d488df460c"
+    },
+    {
+      "path": "src/assets/ggs-feed-29-salon-backdrop.jpg",
+      "bytes": 198218,
+      "sha256": "bcab9a983b52ee6273c58ec4f66a01a05493285392f969d4df833bb8d0de1573"
+    },
+    {
+      "path": "src/assets/ggs-feed-65-promo-pijat.png",
+      "bytes": 332912,
+      "sha256": "3d9b56a3181d9a7e040051fb36f2f045e109d6d96d878ab3560cc9d5d9958062"
+    },
+    {
+      "path": "src/assets/ggs-feed-66-promo-nail-art.png",
+      "bytes": 368888,
+      "sha256": "c613f18888561869f4394a65fc135d7c87606e0b1976077e255a80f9e89e9062"
+    },
+    {
+      "path": "src/assets/ggs-hair-card-balayage.jpg",
+      "bytes": 105204,
+      "sha256": "7c0ab9b809203ef9147c56830542e352a14a38220b7b561c1fc8d7145a99ae15"
+    },
+    {
+      "path": "src/assets/ggs-hair-card-bob.jpg",
+      "bytes": 84077,
+      "sha256": "21f91944c20c69924ab1b20b1e81782302046a3a44c4d59e32e491927142d735"
+    },
+    {
+      "path": "src/assets/ggs-hair-card-butterfly.jpg",
+      "bytes": 92186,
+      "sha256": "63cfce60359e85adc7a29799e98b4adf8f3526a4e6f017a451cfdf0b2103f74e"
+    },
+    {
+      "path": "src/assets/ggs-hair-card-hushcut.jpg",
+      "bytes": 109775,
+      "sha256": "148622df78a60845588cc6c40b78d67bafe3783de19cde35c42ef871b1c693c3"
+    },
+    {
+      "path": "src/assets/ggs-hair-card-wolfcut.jpg",
+      "bytes": 113235,
+      "sha256": "89ed660a4d1304be4a092f1af8525ab4ce15bc9cb25cad95a29b71fd16108138"
+    },
+    {
+      "path": "src/assets/ggs-kid-treatment-front.jpg",
+      "bytes": 309274,
+      "sha256": "c7a481f81d033ad369c9f1720d6b2d2c86e1a6c59227173d30778cff4f50908c"
+    },
+    {
+      "path": "src/assets/ggs-kid-treatment-side.jpg",
+      "bytes": 313473,
+      "sha256": "aafdad7b483c832d40602180902a697f44805b709d537c7f87a7c391dcd026ec"
+    },
+    {
+      "path": "src/assets/ggs-men-10-undangan-kartu.jpg",
+      "bytes": 180224,
+      "sha256": "1dc2fb73985a635f8644a471cbcf766eec21f87ece3ab54acd49e23f7f246340"
+    },
+    {
+      "path": "src/assets/ggs-men-1111-cream-studio.jpg",
+      "bytes": 204737,
+      "sha256": "9a41845d20d5b61991aa4ee327f12c7a6bbc5855946d3ca1d5440565677e8cb5"
+    },
+    {
+      "path": "src/assets/ggs-men-burst-fade-arch-enhanced.jpg",
+      "bytes": 270408,
+      "sha256": "6e2b5445ba7bb499103200916774d99cbca0acf6b9f6c5a1cbfbff53abf023a2"
+    },
+    {
+      "path": "src/assets/ggs-men-buzz-cut.jpg",
+      "bytes": 69259,
+      "sha256": "d2274defa1aa7c62a0281eb2020b6cce45d0660636de011eb73a6b50d6120ac3"
+    },
+    {
+      "path": "src/assets/ggs-men-contact-barber.jpg",
+      "bytes": 183842,
+      "sha256": "2564cd50130b148f80012835ed7d7f3ebe7bcbbdbc517ef974da3b20172cd0a3"
+    },
+    {
+      "path": "src/assets/ggs-men-hair-ash-blue.jpg",
+      "bytes": 270083,
+      "sha256": "e2ee72508fdc568724c74a43f28c91e6f846b708566ae604e514ff8496f2d99a"
+    },
+    {
+      "path": "src/assets/ggs-men-hair-ash-grey.jpg",
+      "bytes": 277836,
+      "sha256": "5f4552942ce428832e20681110785bf31b7aa4afb9963747e5544d0d28f8d41a"
+    },
+    {
+      "path": "src/assets/ggs-men-hair-ash-purple.jpg",
+      "bytes": 267268,
+      "sha256": "992a57f36064c1fd847709d57977f06193791ad2aaa38284f7e85ac01c93ac91"
+    },
+    {
+      "path": "src/assets/ggs-men-hair-biru-elektrik.jpg",
+      "bytes": 284721,
+      "sha256": "2dc2c760c68d93c030d631c8665b503f9e7e011a7101e799c36a545b4722da9b"
+    },
+    {
+      "path": "src/assets/ggs-men-hair-burgundy.jpg",
+      "bytes": 256797,
+      "sha256": "75c7108c70a7f3b0c54f3a13e15269d83202524a57d3d182b17b28dd4c47e8cc"
+    },
+    {
+      "path": "src/assets/ggs-men-hair-copper.jpg",
+      "bytes": 269974,
+      "sha256": "cb53d2c8b65e29521a44f4594b7bad868b4c7fdb257548fed343f91975137c06"
+    },
+    {
+      "path": "src/assets/ggs-men-hair-golden-blonde.jpg",
+      "bytes": 282189,
+      "sha256": "87d9f7c0f6b29b50e0b41ca8daefb52b2227234cb8302d227d35f03e103cef32"
+    },
+    {
+      "path": "src/assets/ggs-men-hair-hijau-toska.jpg",
+      "bytes": 279878,
+      "sha256": "499522d00e5e39e5e5e1cd9cd2ddecf5f1e4bf1a0c56a9444c4665e0f7b9d1a3"
+    },
+    {
+      "path": "src/assets/ggs-men-hair-kuning.jpg",
+      "bytes": 284899,
+      "sha256": "0d53bc796e389b477cf1d807298db4ab5b08353501227ead0a9bbd98fae23341"
+    },
+    {
+      "path": "src/assets/ggs-men-hair-merah.jpg",
+      "bytes": 273682,
+      "sha256": "968807c5afb6b4140b7958a71790fda607f24bc5a864e98c0b79184cda0ed6ea"
+    },
+    {
+      "path": "src/assets/ggs-men-hair-pink.jpg",
+      "bytes": 276875,
+      "sha256": "6e6cfa493c09059d865cf08c3b3133adb468e740748296bcbbb64644c6c89369"
+    },
+    {
+      "path": "src/assets/ggs-men-hair-profile-gold.png",
+      "bytes": 818922,
+      "sha256": "5f1b346f35b562b224a23aed4ebbaa3bf60892f3690d3d7847e9af0fd0a4b1a1"
+    },
+    {
+      "path": "src/assets/ggs-men-hair-silhouette.svg",
+      "bytes": 753,
+      "sha256": "d99508b8c275396056c57b3c169448a1119fbd543ef652c3482e1a7cc7b07b4a"
+    },
+    {
+      "path": "src/assets/ggs-men-hair-silver.jpg",
+      "bytes": 283076,
+      "sha256": "d729edc2df85fc555b36945808ecbeff85177d017505d413d4a976e10ad81f54"
+    },
+    {
+      "path": "src/assets/ggs-men-logo-white.png",
+      "bytes": 95119,
+      "sha256": "a29d3866215f3e7dfba3acd9ab1bc79a032ddffe84a1f113f4dc9c0c27808e33"
+    },
+    {
+      "path": "src/assets/ggs-men-modern-mullet.jpg",
+      "bytes": 92147,
+      "sha256": "9ca7ddf1d132dfaf3effe035379f00667c69dffea34bae2a5e99e1f8ae287695"
+    },
+    {
+      "path": "src/assets/ggs-men-perm-chair-v3.jpg",
+      "bytes": 309286,
+      "sha256": "bb3a14bc8bb833dda6ca6bbb214d0e25ef94d4b57e72d5f556e778b4aa403e82"
+    },
+    {
+      "path": "src/assets/ggs-men-pompadour.jpg",
+      "bytes": 82809,
+      "sha256": "11c8fe20c4cba528a950fc07e31053a673fb70182070dbe09739d521a5a31946"
+    },
+    {
+      "path": "src/assets/ggs-men-textured-crop.jpg",
+      "bytes": 81661,
+      "sha256": "6e4b8f1b612722d436f9165592590d7ca747b1898e22aeaab15fdded4826d194"
+    },
+    {
+      "path": "src/assets/ggs-men-two-block.jpg",
+      "bytes": 81669,
+      "sha256": "d517b4df7d08049d98ccbe8a42d0659540a876a75eca7ee01b6a7f4a299e261e"
+    },
+    {
+      "path": "src/assets/ggs-nail-card-cateye.jpg",
+      "bytes": 78048,
+      "sha256": "a4dd7bfa447a2ff34963b0a33da92aae6ce1731299ae43cf150be53c99854652"
+    },
+    {
+      "path": "src/assets/ggs-nail-card-chrome.jpg",
+      "bytes": 115963,
+      "sha256": "4d90ec5cc834c8a203a4faa9b7b2363a8e0fdbc5a39e4740a734450d60aa1d86"
+    },
+    {
+      "path": "src/assets/ggs-nail-card-floral.jpg",
+      "bytes": 90415,
+      "sha256": "bfdd1159aebbdc85d5bb1df656e8cc574488808b9af3a46496e3d6af5f209de9"
+    },
+    {
+      "path": "src/assets/ggs-nail-card-french.jpg",
+      "bytes": 126762,
+      "sha256": "23bb7358f84909ed31c084909990263d2952d00cf93c0639e164ba2224b4aca4"
+    },
+    {
+      "path": "src/assets/ggs-nail-card-ombre.jpg",
+      "bytes": 85684,
+      "sha256": "d04cec9270950f71f87d5dccd24ff2da5112132ab5d2970469c345889d9db5ac"
+    },
+    {
+      "path": "src/assets/ggs-nail-pahlawan.jpg",
+      "bytes": 314714,
+      "sha256": "f0d03dde59f17ed7ae241e7fdcd7622c092dcb3a1ece9e35f1cb599fe845fa84"
+    },
+    {
+      "path": "src/assets/ggs-open-welcome-motion.mp4",
+      "bytes": 6514423,
+      "sha256": "a81218f186564bfdda9507ed6c6e0490bdf7ac77dee64ecef5ec5d4bf75b1d15"
+    },
+    {
+      "path": "src/assets/ggs-pahlawan-bidan-cutout.png",
+      "bytes": 806188,
+      "sha256": "1aebd78dadd44a1ebe7e6a21d596a355edc07373a2ee00fc35e81d136b1592ca"
+    },
+    {
+      "path": "src/assets/ggs-pahlawan-dokter-cutout.png",
+      "bytes": 838138,
+      "sha256": "21e7f1fed58154f86683f55aff0d557580ff89621d1731df71e14972b734cc26"
+    },
+    {
+      "path": "src/assets/ggs-pahlawan-guru-cutout.png",
+      "bytes": 834739,
+      "sha256": "448fcdca94fc69db4cb18386a635b7fc029d4881c4f441005e7bc694ea0448ce"
+    },
+    {
+      "path": "src/assets/ggs-pahlawan-perawat-cutout.png",
+      "bytes": 1232228,
+      "sha256": "37e62a62380eeb92b472bf6563b2bfa8b97cf23a86d835e343d1c9d756bd5217"
+    },
+    {
+      "path": "src/assets/ggs-pahlawan-polwan-cutout.png",
+      "bytes": 1126673,
+      "sha256": "02d5c1191d3d9bbd27895562730f56de50b03df2aa4c9a016d14567130b76374"
+    },
+    {
+      "path": "src/assets/ggs-pedicure-backdrop.jpg",
+      "bytes": 71511,
+      "sha256": "a9a529f396b701ab58661d1874043165709b77374ab87f8dbb5aeac4ef6a66c4"
+    },
+    {
+      "path": "src/assets/ggs-pedicure-before-after.jpg",
+      "bytes": 243010,
+      "sha256": "e2c47df2ccb3f23891daa371f41994ead2010ba5a5c2222aa93d052248775802"
+    },
+    {
+      "path": "src/assets/ggs-promo-nail-art-photo.jpg",
+      "bytes": 395816,
+      "sha256": "dc442af8df6dbc0e7f6d3854e34b51b4f660807d50f3ba0ae94e6a7670ceb403"
+    },
+    {
+      "path": "src/assets/ggs-promo-spesial-still.jpg",
+      "bytes": 378566,
+      "sha256": "696948de7eccc98f7ae18c279abe2c593ae08b2b4d75caa68aa97451f60c9451"
+    },
+    {
+      "path": "src/assets/ggs-promo-spesial.jpg",
+      "bytes": 288448,
+      "sha256": "34a558d24e7f87741b7e83c325e32318ab9def89ddea879743e5d23335a11459"
+    },
+    {
+      "path": "src/assets/ggs-ratus-client-spa.jpg",
+      "bytes": 191004,
+      "sha256": "c8e4b32ad1fe597c8e47c7068cc4c7faa7ef1bf5351563bb2a8fd19c3dc8f3ec"
+    },
+    {
+      "path": "src/assets/ggs-ratus-scene.jpg",
+      "bytes": 235092,
+      "sha256": "51598cfdf215142acea238fb32790b600b0590fd055eac06da680bd37db871c3"
+    },
+    {
+      "path": "src/assets/ggs-story-kid-nails.jpg",
+      "bytes": 256848,
+      "sha256": "afcc9c2eee44ec54ea685336ff393d256f15ff33f16bd4918152814d4d2a79ba"
+    },
+    {
+      "path": "src/assets/ggs-team-professional-pink.jpg",
+      "bytes": 217485,
+      "sha256": "9959c5a0954fa290b984882392c021f759148363231302c7fb4d23f352459b52"
+    },
+    {
+      "path": "src/assets/ggs-we-are-open-pink.jpg",
+      "bytes": 171214,
+      "sha256": "95b6f8806739149b28aec481e6e94abfa034df41923b004392173bed002be5e7"
+    },
+    {
+      "path": "src/assets/ggs69/burgundy-celebration.webp",
+      "bytes": 274024,
+      "sha256": "1cb634834ccb2b5ed5e6db7eae08c6bda37ac1ef88b9f234167aef03064bdeb7"
+    },
+    {
+      "path": "src/assets/ggs69/candy-cane.webp",
+      "bytes": 817880,
+      "sha256": "294e14512f81a4299753d7a4d3a01e712cea919f626680a187f0bad93fb3515e"
+    },
+    {
+      "path": "src/assets/ggs69/cherry-snow.webp",
+      "bytes": 281080,
+      "sha256": "6dfc2e3d7950856cfab68b7c629f3c5191d7e9a570c0dd4e9a6a99919b193469"
+    },
+    {
+      "path": "src/assets/ggs69/christmas-tree.webp",
+      "bytes": 936738,
+      "sha256": "0f45dcfb60351d304c218cca8dc2c23b0d8cbe0ec980d1f3d094876027cba3c1"
+    },
+    {
+      "path": "src/assets/ggs69/cranberry-french.webp",
+      "bytes": 142748,
+      "sha256": "0625292edc3768e4ace86db28d4b039230b5cbfa2286e3a05580f37a07ff3575"
+    },
+    {
+      "path": "src/assets/ggs69/emerald-gold.webp",
+      "bytes": 290604,
+      "sha256": "17a7b0394ebcc207dae676a8ef14124ecff6c0caefdadf879cabdc8ad61c7c8f"
+    },
+    {
+      "path": "src/assets/ggs69/fireworks.webp",
+      "bytes": 898240,
+      "sha256": "7116fe9ac8f251e58019ba925d293fad3f25362589242ff40395b1d4207d7bbf"
+    },
+    {
+      "path": "src/assets/ggs69/footer-strip.png",
+      "bytes": 346972,
+      "sha256": "1a87e1ac590a84503dcb8d27851fb010de9d1f022e490f95e40386e6cb4c2383"
+    },
+    {
+      "path": "src/assets/ggs69/gift-ribbon.webp",
+      "bytes": 936858,
+      "sha256": "4fe5ef28476fefc0e77522ae98ac5290021492ba4c76949144dbf4efe88bbbb6"
+    },
+    {
+      "path": "src/assets/ggs69/gold-confetti.webp",
+      "bytes": 859966,
+      "sha256": "3c2d0f91188e7afa0b30a4e9e2cd21c9f324d88649ee68f7a398db7ae736d940"
+    },
+    {
+      "path": "src/assets/ggs69/header-logo-badge.png",
+      "bytes": 374206,
+      "sha256": "beb231ab5b9112e477c7f1393ecfd47fb9a5f4e1fdb21f4c515838f9e6c95fc5"
+    },
+    {
+      "path": "src/assets/ggs69/header-motto.png",
+      "bytes": 352016,
+      "sha256": "8f338868695dde66c2673ed432e37de88630072f3acc4559a988e5ae2c0732c2"
+    },
+    {
+      "path": "src/assets/ggs69/holly-red.webp",
+      "bytes": 183516,
+      "sha256": "45e4abf7ead0507746c00e173f7cd7d751a396c109fdb62a90a6fe824ba185de"
+    },
+    {
+      "path": "src/assets/ggs69/midnight-galaxy.webp",
+      "bytes": 169036,
+      "sha256": "6b9fdb0b9aa8852628b21d6d794aaea447f4fce632dc7aceda2385636672d5b8"
+    },
+    {
+      "path": "src/assets/ggs69/pearl-champagne.webp",
+      "bytes": 288124,
+      "sha256": "558446278cf2f90eda330bff0d787fe866918e22fba7ba15c4520b44ea510d42"
+    },
+    {
+      "path": "src/assets/ggs69/silver-tips.webp",
+      "bytes": 986172,
+      "sha256": "49de792ef6896af0f700f8cae886a40d223e439493d6dfb4124d53d8ee6269bf"
+    },
+    {
+      "path": "src/assets/ggs69/snow-pearl.webp",
+      "bytes": 905354,
+      "sha256": "be7e8387bef50d30d2caa6bfd3dd8bbdaff985509b55cf59f76bc32f6c2fac9b"
+    },
+    {
+      "path": "src/assets/ggs69/snowflake-red.webp",
+      "bytes": 941348,
+      "sha256": "abb11be66af92d4a4612a8100e33d9cedb8de0ae6965fb2e7bc42b1859166683"
+    },
+    {
+      "path": "src/assets/good-story-cafe-logo.jpg",
+      "bytes": 121334,
+      "sha256": "e63e8942c03a2c99007e5cb7e36ecfb52fa533af8acfde5910508bf9fffdd4e7"
+    },
+    {
+      "path": "src/assets/instc_2026-03-16_003940600982F43F6A_1791390610237.jpeg",
+      "bytes": 1486502,
+      "sha256": "e0521f2703a92e0e898f5a681b3874ed255916b7c3c4ff7213dc6b28f3a63c84"
+    },
+    {
+      "path": "src/assets/kala-muda-logo.png",
+      "bytes": 15284,
+      "sha256": "054997005e3c903152abd13b345dfed74318e3603e7501d28493df2ac7f28e6b"
+    },
+    {
+      "path": "src/assets/musicomedy-bumper-wayang.png",
+      "bytes": 1991121,
+      "sha256": "89e56ea54e36343c1c7157419f78ca644ddff6e9d2ffaa82c9df7ed053d250d5"
+    },
+    {
+      "path": "src/assets/musicomedy-group.webp",
+      "bytes": 318532,
+      "sha256": "6ef9c7ec6ca976775ed4b9fec1f161d39da69ae1dddddc1f103cfc00e2f1fdd9"
+    },
+    {
+      "path": "src/assets/musicomedy-night-logo.png",
+      "bytes": 192516,
+      "sha256": "5993fb228ed25c3b1f37d1e32ed324cb005d448d3ca847582b5cf229c458966c"
+    },
+    {
+      "path": "src/assets/musicomedy-night-poster.webp",
+      "bytes": 280138,
+      "sha256": "38ddc3050348322fca6b6161fd1aace9b4ac2f9823412be727085198c66d2808"
+    },
+    {
+      "path": "src/assets/nempo-bumper/nempo-bumper-05-curtain.png",
+      "bytes": 1180902,
+      "sha256": "b58e2c678df031326c145a59f469eb12dd28ac779b1c68c67440194c9574a51a"
+    },
+    {
+      "path": "src/assets/nempo-bumper/nempo-bumper-05-letters.png",
+      "bytes": 2076816,
+      "sha256": "8c0e1a9d609e4f314b3017eb3ac6df0010377b2628442ef99d6df7bfe3d2d4f5"
+    },
+    {
+      "path": "src/assets/nempo-bumper/nempo-bumper-05-plate.png",
+      "bytes": 1737745,
+      "sha256": "3c86c87cb9a3df955b5556c01c0b9f8676eadfb40c642f494f5dc20446dd259e"
+    },
+    {
+      "path": "src/assets/nempo-bumper/nempo-bumper-06-dj.png",
+      "bytes": 264602,
+      "sha256": "7acc266e161c20bee2437e842546d04ff9933bfea6cd2994f042e942b3b70812"
+    },
+    {
+      "path": "src/assets/nempo-bumper/nempo-bumper-06-kendang.png",
+      "bytes": 513360,
+      "sha256": "8134d3d7938d461e55e40b43a0706e5ada98ab551770556008cb5adae430b6bf"
+    },
+    {
+      "path": "src/assets/nempo-bumper/nempo-bumper-06-mc.png",
+      "bytes": 292304,
+      "sha256": "8ff1ba91998851c7cd188f6fbdde0a2d2832413becb78f49d5b4727b872a7a51"
+    },
+    {
+      "path": "src/assets/nempo-bumper/nempo-bumper-06-penari.png",
+      "bytes": 270879,
+      "sha256": "df5165025f14d749cb98b1ff33f45bd15a15052d445aa7813e0a206693bb6d3e"
+    },
+    {
+      "path": "src/assets/nempo-bumper-logo-white.png",
+      "bytes": 410338,
+      "sha256": "bdc4d099a71725ce04afcc42df8010764233b2eda878708d0c0ecd7794780a86"
+    },
+    {
+      "path": "src/assets/nempo-calendar/garut-landscape.jpg",
+      "bytes": 457143,
+      "sha256": "3d679a9d6ce5bd7dd848173e741b236e39eae4d42edf8018a08781cc3831f833"
+    },
+    {
+      "path": "src/assets/nempo-calendar/zodiak-01.png",
+      "bytes": 1069620,
+      "sha256": "f515478ff4b153d899e31b7cbb8fb9dec37fd0a19c0d52ebac56f99c5722ecbb"
+    },
+    {
+      "path": "src/assets/nempo-calendar/zodiak-02.png",
+      "bytes": 1081984,
+      "sha256": "936052ba901678b511eb1b2feda268de12dc40af35b56819a5c104bee00f07b7"
+    },
+    {
+      "path": "src/assets/nempo-calendar/zodiak-03.png",
+      "bytes": 1052207,
+      "sha256": "72f5b8d3d07f3c3fed9d1f8377e4638aba79dde45917acc8a1460691c815ecdd"
+    },
+    {
+      "path": "src/assets/nempo-calendar/zodiak-04.png",
+      "bytes": 1039579,
+      "sha256": "b5a51055d3eb1144c4e11b462934e44b172d43f88989fc400bc584588fd5e913"
+    },
+    {
+      "path": "src/assets/nempo-calendar/zodiak-05.png",
+      "bytes": 1084576,
+      "sha256": "ee8a120fac6be10aa6efdf4ed49e5b67f108295a6c3ee50199341832de415d16"
+    },
+    {
+      "path": "src/assets/nempo-calendar/zodiak-06.png",
+      "bytes": 1162411,
+      "sha256": "7746759f4f2ffd5d8ed53aa64402d327a986ee907f23ef14219efa3e0695285e"
+    },
+    {
+      "path": "src/assets/nempo-calendar/zodiak-07.png",
+      "bytes": 1053005,
+      "sha256": "631d76c52d46dfba8a8601fc43029d51ed49991d19b6abeb145dff848a2d5422"
+    },
+    {
+      "path": "src/assets/nempo-calendar/zodiak-08.png",
+      "bytes": 1102661,
+      "sha256": "859bd60c2655afa9222bda326dd29045318819869fcfaefb0bf5f0b66569513a"
+    },
+    {
+      "path": "src/assets/nempo-calendar/zodiak-09.png",
+      "bytes": 1114954,
+      "sha256": "1d81d660ea90b8e9095065d7208686fc000a0b42aa65efc30a8590eeba0dbd3c"
+    },
+    {
+      "path": "src/assets/nempo-calendar/zodiak-10.png",
+      "bytes": 1032362,
+      "sha256": "a4cc184f7de4309dbbe19234d2a07b1340b49013d49fdb794ed007331dbf7b32"
+    },
+    {
+      "path": "src/assets/nempo-calendar/zodiak-11.png",
+      "bytes": 1030847,
+      "sha256": "d226d81ab7220fbf83f1a5669c84bcb7e7cfeaab045a6b17c0de91f1ed12b58a"
+    },
+    {
+      "path": "src/assets/nempo-calendar/zodiak-12.png",
+      "bytes": 1076175,
+      "sha256": "e200e4d333409bda5780b1e25729c24a3986b478d35630fd1eef77f2d4694e63"
+    },
+    {
+      "path": "src/assets/nempo-calendar/zodiak-scene-01.jpg",
+      "bytes": 194134,
+      "sha256": "a138364cd871ee7cad2fc74c5a98d7fc803bf25016db2ab4a90854bc4bf49573"
+    },
+    {
+      "path": "src/assets/nempo-calendar/zodiak-scene-02.jpg",
+      "bytes": 188009,
+      "sha256": "0f891743e01c9f1b45bc25ff0879322cafcddd84e886ea6ff0aac80f9c7cde0b"
+    },
+    {
+      "path": "src/assets/nempo-calendar/zodiak-scene-03.jpg",
+      "bytes": 190494,
+      "sha256": "669efeb59ad35ada6929ea7bf12096d25ecd4f2f32d15f208aee87fb8ec3404e"
+    },
+    {
+      "path": "src/assets/nempo-calendar/zodiak-scene-04.jpg",
+      "bytes": 178235,
+      "sha256": "05de50d5325dabe59c640c955fa81a8290373435bda18458cbc3bfa8c4e79dd6"
+    },
+    {
+      "path": "src/assets/nempo-calendar/zodiak-scene-05.jpg",
+      "bytes": 210857,
+      "sha256": "364df406ab258569a84474e5ffb9dc6b2b2a436240a3af6d9b845cd8a0a1344e"
+    },
+    {
+      "path": "src/assets/nempo-calendar/zodiak-scene-06.jpg",
+      "bytes": 204748,
+      "sha256": "77884e9de2fb270fc0a03d391869bd1287a17eca0dbd6db6cbfcffbc0ff3ed65"
+    },
+    {
+      "path": "src/assets/nempo-calendar/zodiak-scene-07.jpg",
+      "bytes": 180675,
+      "sha256": "ac445d78cd08ee55dd7359791f4080b385cf4f02056d2a05f99cd208818ead8a"
+    },
+    {
+      "path": "src/assets/nempo-calendar/zodiak-scene-08.jpg",
+      "bytes": 201102,
+      "sha256": "409bb2a3cc221476056e6df07a4ca3ddcb9fd07bc138fdbb4fbd8bfe3ddf403a"
+    },
+    {
+      "path": "src/assets/nempo-calendar/zodiak-scene-09.jpg",
+      "bytes": 262175,
+      "sha256": "82a4108b8870d0277d40496c3c7381055c91a83efae3ab1488da8cdef381ddd9"
+    },
+    {
+      "path": "src/assets/nempo-calendar/zodiak-scene-10.jpg",
+      "bytes": 226852,
+      "sha256": "d35147e24e3a4b324509e3e000ff1824237cdbf6917907aa079ee9647dfadea1"
+    },
+    {
+      "path": "src/assets/nempo-calendar/zodiak-scene-11.jpg",
+      "bytes": 135323,
+      "sha256": "f5cfec639e7c808a26758d80c672cc1328490d6fc3be37fe67c40155fe71aa5d"
+    },
+    {
+      "path": "src/assets/nempo-calendar/zodiak-scene-12.jpg",
+      "bytes": 155825,
+      "sha256": "d014d11e902a8923cc3df49a223138a3818d1a3a645065f903e5a153b519755b"
+    },
+    {
+      "path": "src/assets/nempo-feed-50-dj-dityar-tilted.png",
+      "bytes": 694350,
+      "sha256": "d1534cf9199e22c9f68d9db465f3e049204eb86b4cc12305a758129551fef3d3"
+    },
+    {
+      "path": "src/assets/nempo-feed-50-stage-truss-frame.webp",
+      "bytes": 322244,
+      "sha256": "e37e2eae1b3666aed6ee4e8e6ab8cc68dadee3128d3559d87d0a16d6f4d2fd04"
+    },
+    {
+      "path": "src/assets/nempo-feed-50-title-graffiti-dj-large.png",
+      "bytes": 873321,
+      "sha256": "89eefa8480522dcd4a1ffb5a3db54c3438845b07263ccfc9993e322f3b01786d"
+    },
+    {
+      "path": "src/assets/nempo-feed-79/judul-neon.png",
+      "bytes": 1100669,
+      "sha256": "ce2684ec2e724dbe4e5111d21ef23d75d916a36e597608402c4f0b330c5e40a5"
+    },
+    {
+      "path": "src/assets/nempo-feed-79/latar-neon.jpg",
+      "bytes": 309352,
+      "sha256": "4ccb2edc660113378ed97e866b3e1154867c7aaddfbb1a65d2d5258fefbcd53d"
+    },
+    {
+      "path": "src/assets/nempo-feed-slide-31-bg.jpg",
+      "bytes": 99681,
+      "sha256": "8e8c100df92d6c99c1881e0bc86f83ad16ba6c7d1c14f5fef1c9a07cb957b34f"
+    },
+    {
+      "path": "src/assets/nempo-feed-slide-31-gamelan-frame-transparent.png",
+      "bytes": 2736004,
+      "sha256": "6844fcea1f92058db6ebb1244947e8da2926edb2ee4ba66915f9029d503691ee"
+    },
+    {
+      "path": "src/assets/nempo-feed-slide-50-bg.jpg",
+      "bytes": 122834,
+      "sha256": "de796790fae51686d0d6445eb94fd7797e525c3ef3689c17e422ae78985cb405"
+    },
+    {
+      "path": "src/assets/nempo-opening-dance.png",
+      "bytes": 471540,
+      "sha256": "1cbb3544a427c6ba08a8c157731ddf60533581db7815afa67913d1613d5e98b0"
+    },
+    {
+      "path": "src/assets/nempo-opening-stay.png",
+      "bytes": 154678,
+      "sha256": "862769d23177f7f9ba61b2584bdd2107d52795b44ffca3aef4977b14832d8ae0"
+    },
+    {
+      "path": "src/assets/nempo-opening-tonight.png",
+      "bytes": 255441,
+      "sha256": "500554558a654c6b9719b54a555ea7556247d935a2798073f77394917073684d"
+    },
+    {
+      "path": "src/assets/saduli-ragap-entertainment-logo-keyed.png",
+      "bytes": 923130,
+      "sha256": "24f17afcbe5179574d79064649df4452d5ede7bb59f05d610122264b80f116ce"
+    },
+    {
+      "path": "src/assets/saduli-ragap-logo.png",
+      "bytes": 861932,
+      "sha256": "52663f4e7a1c861a531142aa7fc8dbed416b8f4c2229d909839dbeb537f4028b"
+    },
+    {
+      "path": "src/assets/team/team-member-01.jpg",
+      "bytes": 74694,
+      "sha256": "b93a9d2e638eb1643915cd4d534340a354eaeffa9f8c82f1ffac3c69fd717f63"
+    },
+    {
+      "path": "src/assets/team/team-member-02.jpg",
+      "bytes": 72533,
+      "sha256": "4630d0a5aa4ec19f787501c2419102d475b60a3cc91e3504961c232bbc9cd058"
+    },
+    {
+      "path": "src/assets/team/team-member-03.jpg",
+      "bytes": 87755,
+      "sha256": "211b15a51f95a13b7ff6f661c0277a2c1b043ff24608fc4da613e262a575c037"
+    },
+    {
+      "path": "src/assets/team/team-member-04.jpg",
+      "bytes": 71010,
+      "sha256": "65c4d718e3a0e1a278423c1d9ae2e04264324df3f5c955f3ee57e46038f9fca8"
+    },
+    {
+      "path": "src/assets/team/team-member-05.jpg",
+      "bytes": 75737,
+      "sha256": "53908ac228589ad2b36716e1f1e330041ad8b7ff672e9c9a7fd84b45b6370347"
+    },
+    {
+      "path": "src/assets/team/team-member-06.jpg",
+      "bytes": 70535,
+      "sha256": "be8f46ecd128e34613fe3cfe0524923118165a4c8af7f761d60fb4ccc8c2cdaa"
+    },
+    {
+      "path": "src/assets/team/team-member-07.jpg",
+      "bytes": 69925,
+      "sha256": "2a1fa6420a8fe7e572b377bf4cf203211b0b1c526f5bf5ead1b3766f437e8a2e"
+    },
+    {
+      "path": "src/assets/team/team-member-08.jpg",
+      "bytes": 70264,
+      "sha256": "2b5f98a419f4714bd2aea33ea471d17f82ec1b6180067a87b0cfb38bae227146"
+    },
+    {
+      "path": "src/assets/team/team-member-09.jpg",
+      "bytes": 71496,
+      "sha256": "2e99023deceb68d431c5fb807b2247cbead6fc00bec3df06131b38b0cfc65520"
+    },
+    {
+      "path": "src/assets/team/team-member-10.jpg",
+      "bytes": 67271,
+      "sha256": "70e35529abe08201de9342166f318eabcdb8e275d56507f6c0cc8552eb53ec42"
+    },
+    {
+      "path": "src/assets/team/team-member-11.jpg",
+      "bytes": 69401,
+      "sha256": "73a2269b3ab823d6de16c9db88fa82cb9fd5bee2b4e227719b5f564dc4ca107c"
+    },
+    {
+      "path": "src/assets/team/team-member-12.jpg",
+      "bytes": 71574,
+      "sha256": "df29554bb140cf211c55ae30924367a33200e3686894da9bb922e2cbf51256d4"
+    },
+    {
+      "path": "src/assets/team/team-member-13.jpg",
+      "bytes": 72784,
+      "sha256": "06d102685ac28b1b7dfa91a376e8a22298e0086ba50a9398e0f3c97a7d1283c5"
+    },
+    {
+      "path": "src/assets/team/team-member-14.jpg",
+      "bytes": 75138,
+      "sha256": "4abbbb8d04a7d5e8c1618039a54e309b700ca4cd768a7c8be7217466a47ad666"
+    },
+    {
+      "path": "src/assets/team/team-member-15.jpg",
+      "bytes": 63947,
+      "sha256": "5d018058a63d30dda6555ba5f709ddeee3871d98c66635d23ef6925160cf2398"
+    },
+    {
+      "path": "src/assets/team/team-member-16.jpg",
+      "bytes": 63109,
+      "sha256": "5168a46d4db072d5ac0584a722c5f44a083d67b7fa8f7bcedcad7f21b71463f0"
+    },
+    {
+      "path": "src/assets/team/team-member-17.jpg",
+      "bytes": 78560,
+      "sha256": "6fb130fa75efcf08939dfb76c45b06db4cd244cfe9a144cfd28b4e2126085e70"
+    }
+  ],
+  "unavailable_legacy_media": [
+    {
+      "pointer": "src/assets/dangdut-halloween-bumper-1080x1440.mp4.asset.json",
+      "filename": "dangdut-halloween-bumper-1080x1440.mp4",
+      "referenced_by": [
+        "src/apps/feed/components/DangdutHalloweenBumper.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/dangdut-halloween-bumper-1620x1080.mp4.asset.json",
+      "filename": "dangdut-halloween-bumper-1620x1080.mp4",
+      "referenced_by": [
+        "src/apps/feed/components/DangdutHalloweenBumper.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/family-gathering-300x100-v5-print.jpg.asset.json",
+      "filename": "1.jpg",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/family-gathering-300x100-v5-web.jpg.asset.json",
+      "filename": "0.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/NempoFamilyBannerSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/garut-beans/garut-beans-01-filosofi-logo.png.asset.json",
+      "filename": "garut-beans-01-filosofi-logo.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/garut-beans/garut-beans-logo.webp.asset.json",
+      "filename": "garut-beans-logo.webp",
+      "referenced_by": [
+        "src/apps/feed/components/GarutBeansOpeningSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/garut-beans/garut-beans-mountain-watercolor.webp.asset.json",
+      "filename": "garut-beans-mountain-watercolor.webp",
+      "referenced_by": [
+        "src/apps/feed/components/GarutBeansOpeningSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs/ggs-feed-46-bekam-promo-noframe.png.asset.json",
+      "filename": "ggs-feed-46-bekam-promo-noframe.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs/ggs-feed-46-bekam-promo-strip-noframe.png.asset.json",
+      "filename": "ggs-feed-46-bekam-promo-strip-noframe.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs/ggs-feed-46-bekam-promo-strip.png.asset.json",
+      "filename": "ggs-feed-46-bekam-promo-strip.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs/ggs-feed-46-bekam-promo.png.asset.json",
+      "filename": "ggs-feed-46-bekam-promo.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-cowok-02-customer-service.png.asset.json",
+      "filename": "ggs-cowok-02-customer-service-2x.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-cowok-06-colouring-warna-rambut.mp4.asset.json",
+      "filename": "ggs-cowok-06-colouring-warna-rambut.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-cowok-model-rambut.mp4.asset.json",
+      "filename": "ggs-cowok-model-rambut-hd.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-december-cat-eye.webp.asset.json",
+      "filename": "ggs-december-cat-eye.webp",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-december-cherry-art.webp.asset.json",
+      "filename": "ggs-december-cherry-art.webp",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-december-cherry-red.webp.asset.json",
+      "filename": "ggs-december-cherry-red.webp",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-december-daisy.webp.asset.json",
+      "filename": "ggs-december-daisy.webp",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-december-festive-nails-poster.jpg.asset.json",
+      "filename": "ggs-december-festive-nails-poster.jpg",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-december-festive-nails.mp4.asset.json",
+      "filename": "ggs-december-festive-nails.mp4",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-december-forest-green.webp.asset.json",
+      "filename": "ggs-december-forest-green.webp",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-december-french.webp.asset.json",
+      "filename": "ggs-december-french.webp",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-december-glitter-tips.webp.asset.json",
+      "filename": "ggs-december-glitter-tips.webp",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-december-marble-gold.webp.asset.json",
+      "filename": "ggs-december-marble-gold.webp",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-december-pearl-chrome.webp.asset.json",
+      "filename": "ggs-december-pearl-chrome.webp",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-feed-07-ratus-hq.mp4.asset.json",
+      "filename": "ggs-feed-07-ratus-hq.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-20-peduli-penampilan.png.asset.json",
+      "filename": "ggs-feed-20-peduli-penampilan.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-21-nail-art.mp4.asset.json",
+      "filename": "ggs-feed-21-nail-art.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-22-model-rambut.mp4.asset.json",
+      "filename": "ggs-feed-22-model-rambut.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-23-open-hours.mp4.asset.json",
+      "filename": "ggs-feed-23-open-hours.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-24-customer-service.png.asset.json",
+      "filename": "ggs-feed-24-customer-service.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-25-promo-nail-art.png.asset.json",
+      "filename": "ggs-feed-25-promo-nail-art.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-26-kids-hair-treatment.png.asset.json",
+      "filename": "ggs-feed-26-kids-hair-treatment.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-27-pahlawan-slideshow.mp4.asset.json",
+      "filename": "ggs-feed-27-pahlawan-slideshow.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-28-pedicure.png.asset.json",
+      "filename": "ggs-feed-28-pedicure.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-29-hair-treatment.png.asset.json",
+      "filename": "ggs-feed-29-hair-treatment.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-30-hari-ini-hari-pahlawan.png.asset.json",
+      "filename": "ggs-feed-30-hari-ini-hari-pahlawan.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-30-tim-cahaya.jpg.asset.json",
+      "filename": "ggs-feed-30-tim-cahaya.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/GgsPahlawanReminderSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-31-1111-pastel-sky.jpg.asset.json",
+      "filename": "ggs-feed-31-1111-pastel-sky.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/GgsDoubleDaySlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-31-double-day-sale-1111.png.asset.json",
+      "filename": "ggs-feed-31-double-day-sale-1111.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-32-nail-art-warna-polos.mp4.asset.json",
+      "filename": "ggs-feed-32-nail-art-warna-polos.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-32-nail-coaster.jpg.asset.json",
+      "filename": "ggs-feed-32-nail-coaster.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/GgsNailColorsSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-32-nail-gloss.png.asset.json",
+      "filename": "ggs-feed-32-nail-gloss.png",
+      "referenced_by": [
+        "src/apps/feed/components/GgsNailColorsSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-32-nail-mask.png.asset.json",
+      "filename": "ggs-feed-32-nail-mask.png",
+      "referenced_by": [
+        "src/apps/feed/components/GgsNailColorsSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-32-nail-shade.png.asset.json",
+      "filename": "ggs-feed-32-nail-shade.png",
+      "referenced_by": [
+        "src/apps/feed/components/GgsNailColorsSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-33-cat-eye-glitter.jpg.asset.json",
+      "filename": "ggs-feed-33-cat-eye-glitter.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/GgsCatEyeSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-33-glitter-mask.png.asset.json",
+      "filename": "ggs-feed-33-glitter-mask.png",
+      "referenced_by": [
+        "src/apps/feed/components/GgsCatEyeSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-33-nail-art-cat-eye.mp4.asset.json",
+      "filename": "ggs-feed-33-nail-art-cat-eye.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-34-nail-art-35000.png.asset.json",
+      "filename": "ggs-feed-34-nail-art-35000.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-34-nail-lamp.jpg.asset.json",
+      "filename": "ggs-feed-34-nail-lamp.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/GgsNailLampSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-35-red-mahogany.jpg.asset.json",
+      "filename": "ggs-feed-35-red-mahogany.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/GgsRedMahoganySlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-35-red-mahogany.png.asset.json",
+      "filename": "ggs-feed-35-red-mahogany.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-36-pov-customer-judes.jpg.asset.json",
+      "filename": "ggs-feed-36-pov-customer-judes.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/GgsPovJudesSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-36-pov-customer-judes.png.asset.json",
+      "filename": "ggs-feed-36-pov-customer-judes.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-37-ratus-promo.jpg.asset.json",
+      "filename": "ggs-feed-37-ratus-promo.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/GgsRatusPriceSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-37-ratus-promo.png.asset.json",
+      "filename": "ggs-feed-37-ratus-promo.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-38-rambut-berkilau.jpg.asset.json",
+      "filename": "ggs-feed-38-rambut-berkilau.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/GgsShinyHairSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-38-rambut-berkilau.png.asset.json",
+      "filename": "ggs-feed-38-rambut-berkilau.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-39-nail-art.jpg.asset.json",
+      "filename": "ggs-feed-39-nail-art.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/GgsNailArtSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-39-nail-art.png.asset.json",
+      "filename": "ggs-feed-39-nail-art.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-40-kuku-menarik.jpg.asset.json",
+      "filename": "ggs-feed-40-cantik-ujung-jari.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/GgsKukuMenarikSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-40-kuku-menarik.png.asset.json",
+      "filename": "ggs-feed-40-kuku-menarik.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-41-merah-mempesona.jpg.asset.json",
+      "filename": "ggs-feed-41-merah-mempesona.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/GgsMerahMempesonaSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-41-merah-mempesona.png.asset.json",
+      "filename": "ggs-feed-41-merah-mempesona.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-42-ratus-edukasi.png.asset.json",
+      "filename": "ggs-feed-42-ratus-edukasi.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-42-ratus-rempah.jpg.asset.json",
+      "filename": "ggs-feed-42-ratus-rempah.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/GgsRatusEduSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-42-terapis-ratus.jpg.asset.json",
+      "filename": "ggs-feed-42-anggi-deni-ratus-v3.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/GgsRatusTanyaSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-42-terapis-ratus.png.asset.json",
+      "filename": "ggs-feed-42-terapis-ratus.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-43-ratus-edukasi.png.asset.json",
+      "filename": "ggs-feed-43-ratus-edukasi.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-43-ratus-manfaat.jpg.asset.json",
+      "filename": "ggs-feed-43-ratus-manfaat.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/GgsRatusEduSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-44-ratus-cara.jpg.asset.json",
+      "filename": "ggs-feed-44-ratus-cara.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/GgsRatusEduSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-44-ratus-edukasi.png.asset.json",
+      "filename": "ggs-feed-44-ratus-edukasi.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-47-kenalan-terapis.png.asset.json",
+      "filename": "ggs-feed-47-kenalan-terapis.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-47-teh-siti-teh-anggi-photo.jpg.asset.json",
+      "filename": "ggs-feed-47-teh-siti-teh-anggi-photo.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/GgsTerapisKenalanSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-48-hair-loop.mp4.asset.json",
+      "filename": "ggs-feed-48-hair-loop.mp4",
+      "referenced_by": [
+        "src/apps/feed/components/GgsHairOpenSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-48-hair-poster.jpg.asset.json",
+      "filename": "ggs-feed-48-hair-poster.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/GgsHairOpenSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-48-we-are-open.mp4.asset.json",
+      "filename": "ggs-feed-48-we-are-open.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-49-pov-senyum-photo.jpg.asset.json",
+      "filename": "ggs-feed-49-pov-senyum-photo.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/GgsPovSenyumSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-49-pov-tetap-tersenyum.png.asset.json",
+      "filename": "ggs-feed-49-pov-tetap-tersenyum.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-50-himbauan-koran.jpg.asset.json",
+      "filename": "ggs-feed-50-himbauan-koran.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/GgsMalmingGarutSlide.tsx",
+        "src/apps/feed/components/GgsStoryHimbauanSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-50-himbauan-warga-garut.png.asset.json",
+      "filename": "ggs-feed-50-himbauan-warga-garut-diskon.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-51-undangan-kartu.jpg.asset.json",
+      "filename": "ggs-feed-51-undangan-kartu.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/GgsUndanganNailSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-51-undangan-nail-art.png.asset.json",
+      "filename": "ggs-feed-51-undangan-nail-art.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-52-open-nail-hands.jpg.asset.json",
+      "filename": "ggs-feed-52-open-nail-hands.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/GgsNailOpenSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-52-we-are-open.png.asset.json",
+      "filename": "ggs-feed-52-we-are-open.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-53-pov-playlist-owner.png.asset.json",
+      "filename": "ggs-feed-53-pov-playlist-owner.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-54-santa-rambut-berkilau.jpg.asset.json",
+      "filename": "ggs-feed-54-santa-rambut-berkilau.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/ggs-santa-hair.ts"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-54-santa-rambut-berkilau.png.asset.json",
+      "filename": "ggs-feed-54-santa-rambut-berkilau.png",
+      "referenced_by": [
+        "src/apps/feed/components/ggs-santa-hair.ts"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-55-santa-gelombang-berkilau.png.asset.json",
+      "filename": "ggs-feed-55-santa-gelombang-berkilau.png",
+      "referenced_by": [
+        "src/apps/feed/components/ggs-santa-hair.ts"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-55-santa-rambut-gelombang.jpg.asset.json",
+      "filename": "ggs-feed-55-santa-rambut-gelombang.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/ggs-santa-hair.ts"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-56-santa-balayage-glowing.png.asset.json",
+      "filename": "ggs-feed-56-santa-balayage-glowing.png",
+      "referenced_by": [
+        "src/apps/feed/components/ggs-santa-hair.ts"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-56-santa-balayage.jpg.asset.json",
+      "filename": "ggs-feed-56-santa-balayage-natural.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/ggs-santa-hair.ts"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-57-santa-copper-glossy.png.asset.json",
+      "filename": "ggs-feed-57-santa-copper-glossy.png",
+      "referenced_by": [
+        "src/apps/feed/components/ggs-santa-hair.ts"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-57-santa-rambut-copper.jpg.asset.json",
+      "filename": "ggs-feed-57-santa-rambut-copper.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/ggs-santa-hair.ts"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-58-santa-hitam-berkilau.png.asset.json",
+      "filename": "ggs-feed-58-santa-hitam-berkilau.png",
+      "referenced_by": [
+        "src/apps/feed/components/ggs-santa-hair.ts"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-58-santa-rambut-hitam.jpg.asset.json",
+      "filename": "ggs-feed-58-santa-rambut-hitam.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/ggs-santa-hair.ts"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-59-model-rambut-bob.jpg.asset.json",
+      "filename": "ggs-feed-59-model-rambut-bob.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/ggs-model-rambut.ts"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-59-model-rambut-butterfly.jpg.asset.json",
+      "filename": "ggs-feed-59-model-rambut-butterfly.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/ggs-model-rambut.ts"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-59-model-rambut-ccurl.jpg.asset.json",
+      "filename": "ggs-feed-59-model-rambut-ccurl.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/ggs-model-rambut.ts"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-59-model-rambut-himecut.jpg.asset.json",
+      "filename": "ggs-feed-59-model-rambut-himecut.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/ggs-model-rambut.ts"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-59-model-rambut-hushcut.jpg.asset.json",
+      "filename": "ggs-feed-59-model-rambut-hushcut.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/ggs-model-rambut.ts"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-59-model-rambut-keriting.jpg.asset.json",
+      "filename": "ggs-feed-59-model-rambut-keriting.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/ggs-model-rambut.ts"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-59-model-rambut-lurus.jpg.asset.json",
+      "filename": "ggs-feed-59-model-rambut-lurus.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/ggs-model-rambut.ts"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-59-model-rambut-octopus.jpg.asset.json",
+      "filename": "ggs-feed-59-model-rambut-octopus.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/ggs-model-rambut.ts"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-59-model-rambut-wavy.jpg.asset.json",
+      "filename": "ggs-feed-59-model-rambut-wavy.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/ggs-model-rambut.ts"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-59-model-rambut-wolfcut.jpg.asset.json",
+      "filename": "ggs-feed-59-model-rambut-wolfcut.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/ggs-model-rambut.ts"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-59-pilih-model-rambut.mp4.asset.json",
+      "filename": "ggs-feed-59-pilih-model-rambut.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-60-promo-akhir-tahun.png.asset.json",
+      "filename": "ggs-feed-60-promo-treatment-rambut.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-61-something-spesial.png.asset.json",
+      "filename": "ggs-feed-61-something-spesial.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-61-web-beranda.webp.asset.json",
+      "filename": "ggs-feed-61-web-beranda.webp",
+      "referenced_by": [
+        "src/apps/feed/components/GgsMenTeaserSpesialSlide.tsx",
+        "src/apps/feed/components/GgsTeaserSpesialSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-61-web-nail-art-panggilan.webp.asset.json",
+      "filename": "ggs-feed-61-web-nail-art-panggilan.webp",
+      "referenced_by": [
+        "src/apps/feed/components/GgsTeaserSpesialSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-62-treatment.jpg.asset.json",
+      "filename": "ggs-feed-62-treatment.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/GgsWeAreOpen62Slide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-62-we-are-open.png.asset.json",
+      "filename": "ggs-feed-62-we-are-open.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-63-catok.webp.asset.json",
+      "filename": "ggs-feed-63-catok.webp",
+      "referenced_by": [
+        "src/apps/feed/components/GgsUjungRambutKakiSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-63-creambath.webp.asset.json",
+      "filename": "ggs-feed-63-creambath.webp",
+      "referenced_by": [
+        "src/apps/feed/components/GgsUjungRambutKakiSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-63-lulur.webp.asset.json",
+      "filename": "ggs-feed-63-lulur.webp",
+      "referenced_by": [
+        "src/apps/feed/components/GgsUjungRambutKakiSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-63-pijat.webp.asset.json",
+      "filename": "ggs-feed-63-pijat.webp",
+      "referenced_by": [
+        "src/apps/feed/components/GgsUjungRambutKakiSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-63-ujung-rambut-kaki.png.asset.json",
+      "filename": "ggs-feed-63-ujung-rambut-kaki-v4.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-64-hari-guru-meja.webp.asset.json",
+      "filename": "ggs-feed-64-hari-guru-meja.webp",
+      "referenced_by": [
+        "src/apps/feed/components/GgsHariGuruSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-64-hari-guru.png.asset.json",
+      "filename": "ggs-feed-64-hari-guru.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-67-promos.png.asset.json",
+      "filename": "ggs-feed-67-promos.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-68-promos.png.asset.json",
+      "filename": "ggs-feed-68-promos.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-feed-69-december-nail-edit.png.asset.json",
+      "filename": "ggs-feed-69-december-nail-edit.png",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-feed-70-highlight-my-ggs-kuncir.png.asset.json",
+      "filename": "ggs-feed-70-highlight-my-ggs-kuncir.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx",
+        "src/apps/feed/components/GgsHighlightCoverSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-festive-candy-cane-restored.webp.asset.json",
+      "filename": "ggs-festive-candy-cane-restored.webp",
+      "referenced_by": [
+        "src/apps/feed/components/GgsDecemberNailsSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-festive-candy-cane.webp.asset.json",
+      "filename": "ggs-festive-candy-cane.webp",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-festive-christmas-tree-restored.webp.asset.json",
+      "filename": "ggs-festive-christmas-tree-restored.webp",
+      "referenced_by": [
+        "src/apps/feed/components/GgsDecemberNailsSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-festive-christmas-tree.webp.asset.json",
+      "filename": "ggs-festive-christmas-tree.webp",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-festive-fireworks-restored.webp.asset.json",
+      "filename": "ggs-festive-fireworks-restored.webp",
+      "referenced_by": [
+        "src/apps/feed/components/GgsDecemberNailsSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-festive-fireworks.webp.asset.json",
+      "filename": "ggs-festive-fireworks.webp",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-festive-gift-ribbon-restored.webp.asset.json",
+      "filename": "ggs-festive-gift-ribbon-restored.webp",
+      "referenced_by": [
+        "src/apps/feed/components/GgsDecemberNailsSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-festive-gift-ribbon.webp.asset.json",
+      "filename": "ggs-festive-gift-ribbon.webp",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-festive-gold-cat-eye-restored.webp.asset.json",
+      "filename": "ggs-festive-gold-cat-eye-restored.webp",
+      "referenced_by": [
+        "src/apps/feed/components/GgsDecemberNailsSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-festive-gold-cat-eye.webp.asset.json",
+      "filename": "ggs-festive-gold-cat-eye.webp",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-festive-gold-confetti-restored.webp.asset.json",
+      "filename": "ggs-festive-gold-confetti-restored.webp",
+      "referenced_by": [
+        "src/apps/feed/components/GgsDecemberNailsSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-festive-gold-confetti.webp.asset.json",
+      "filename": "ggs-festive-gold-confetti.webp",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-festive-silver-tips-restored.webp.asset.json",
+      "filename": "ggs-festive-silver-tips-restored.webp",
+      "referenced_by": [
+        "src/apps/feed/components/GgsDecemberNailsSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-festive-silver-tips.webp.asset.json",
+      "filename": "ggs-festive-silver-tips.webp",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-festive-snow-pearl-restored.webp.asset.json",
+      "filename": "ggs-festive-snow-pearl-restored.webp",
+      "referenced_by": [
+        "src/apps/feed/components/GgsDecemberNailsSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-festive-snow-pearl.webp.asset.json",
+      "filename": "ggs-festive-snow-pearl.webp",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-festive-snowflake-red-restored.webp.asset.json",
+      "filename": "ggs-festive-snowflake-red-restored.webp",
+      "referenced_by": [
+        "src/apps/feed/components/GgsDecemberNailsSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-festive-snowflake-red.webp.asset.json",
+      "filename": "ggs-festive-snowflake-red.webp",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-header-footer-owner.png.asset.json",
+      "filename": "ggs-header-footer-owner.png",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-header-footer-v2-rebuilt.webp.asset.json",
+      "filename": "ggs-header-footer-v2-rebuilt.webp",
+      "referenced_by": [
+        "src/apps/feed/components/GgsHariGuruSlide.tsx",
+        "src/apps/feed/components/GgsUjungRambutKakiSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-header-footer-v2.png.asset.json",
+      "filename": "ggs-header-footer-v2.png",
+      "referenced_by": [
+        "src/apps/feed/components/GgsBekamPromoSlide.tsx",
+        "src/apps/feed/components/GgsCatEyeSlide.tsx",
+        "src/apps/feed/components/GgsContactSlide.tsx",
+        "src/apps/feed/components/GgsDoubleDaySlide.tsx",
+        "src/apps/feed/components/GgsFeedKidSlide.tsx",
+        "src/apps/feed/components/GgsHairBeautySlide.tsx",
+        "src/apps/feed/components/GgsHairOpenSlide.tsx",
+        "src/apps/feed/components/GgsKidTreatmentSlide.tsx",
+        "src/apps/feed/components/GgsKukuMenarikSlide.tsx",
+        "src/apps/feed/components/GgsLokerSlide.tsx",
+        "src/apps/feed/components/GgsMalmingGarutSlide.tsx",
+        "src/apps/feed/components/GgsMerahMempesonaSlide.tsx",
+        "src/apps/feed/components/GgsModelRambutSlide.tsx",
+        "src/apps/feed/components/GgsNailArtSlide.tsx",
+        "src/apps/feed/components/GgsNailCardsSlide.tsx",
+        "src/apps/feed/components/GgsNailColorsSlide.tsx",
+        "src/apps/feed/components/GgsNailLampSlide.tsx",
+        "src/apps/feed/components/GgsNailOpenSlide.tsx",
+        "src/apps/feed/components/GgsOpenHoursSlide.tsx",
+        "src/apps/feed/components/GgsPahlawanPromoSlide.tsx",
+        "src/apps/feed/components/GgsPahlawanReminderSlide.tsx",
+        "src/apps/feed/components/GgsPedicureBeforeAfterSlide.tsx",
+        "src/apps/feed/components/GgsPovJudesSlide.tsx",
+        "src/apps/feed/components/GgsPovSenyumSlide.tsx",
+        "src/apps/feed/components/GgsPromoNailSlide.tsx",
+        "src/apps/feed/components/GgsRatusEduSlide.tsx",
+        "src/apps/feed/components/GgsRatusPriceSlide.tsx",
+        "src/apps/feed/components/GgsRatusTanyaSlide.tsx",
+        "src/apps/feed/components/GgsRedMahoganySlide.tsx",
+        "src/apps/feed/components/GgsSantaHairSlide.tsx",
+        "src/apps/feed/components/GgsServicesSlide.tsx",
+        "src/apps/feed/components/GgsShinyHairSlide.tsx",
+        "src/apps/feed/components/GgsTeaserSpesialSlide.tsx",
+        "src/apps/feed/components/GgsTerapisKenalanSlide.tsx",
+        "src/apps/feed/components/GgsUndanganNailSlide.tsx",
+        "src/apps/feed/components/GgsWeAreOpen62Slide.tsx",
+        "src/apps/feed/components/GgsWeAreOpenSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-header-footer.png.asset.json",
+      "filename": "ggs-header-footer.png",
+      "referenced_by": [
+        "src/apps/feed/components/GgsNailPahlawanSlide.tsx",
+        "src/apps/feed/components/GgsPromoSpesialSlide.tsx",
+        "src/apps/feed/components/GgsRatusBenefitSlide.tsx",
+        "src/apps/feed/components/GgsRatusPromoSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-men-03-diskon-1111.png.asset.json",
+      "filename": "GGS-Cowok-03-Diskon-1111.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-men-04-burst-fade-cover.png.asset.json",
+      "filename": "ggs-men-04-burst-fade-cover-elegan.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-men-05-perm-175000.png.asset.json",
+      "filename": "GGS-Cowok-05-Perm-175000.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-men-07-two-block-cover.png.asset.json",
+      "filename": "ggs-men-07-two-block-cover.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-men-08-pov-kacamata-photo.jpg.asset.json",
+      "filename": "ggs-men-08-pov-kacamata-photo.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/GgsMenPovSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-men-08-pov-lupa-kacamata.png.asset.json",
+      "filename": "ggs-men-08-pov-lupa-kacamata.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-men-09-giveaway-day-5.png.asset.json",
+      "filename": "ggs-men-09-giveaway-day-5.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-men-09-giveaway-day5-photo.jpg.asset.json",
+      "filename": "ggs-men-09-giveaway-day5-photo.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/GgsMenGiveawaySlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-men-10-undangan-malming.png.asset.json",
+      "filename": "ggs-men-10-undangan-malming.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-men-11-something-spesial.png.asset.json",
+      "filename": "ggs-men-11-something-spesial.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-men-header-footer.png.asset.json",
+      "filename": "ggs-men-header-footer.png",
+      "referenced_by": [
+        "src/apps/feed/components/GgsMenColouringPromoSlide.tsx",
+        "src/apps/feed/components/GgsMenContactSlide.tsx",
+        "src/apps/feed/components/GgsMenCutCoverSlide.tsx",
+        "src/apps/feed/components/GgsMenDoubleDaySlide.tsx",
+        "src/apps/feed/components/GgsMenGiveawaySlide.tsx",
+        "src/apps/feed/components/GgsMenHairCardsSlide.tsx",
+        "src/apps/feed/components/GgsMenPermPromoSlide.tsx",
+        "src/apps/feed/components/GgsMenPovSlide.tsx",
+        "src/apps/feed/components/GgsMenTeaserSpesialSlide.tsx",
+        "src/apps/feed/components/GgsMenUndanganSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-men-two-block-arch.jpg.asset.json",
+      "filename": "ggs-men-two-block-arch.jpg",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-open-hours-nail-coaster-poster.jpg.asset.json",
+      "filename": "ggs-open-hours-nail-coaster-poster.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/GgsOpenHoursSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-open-hours-nail-coaster.mp4.asset.json",
+      "filename": "ggs-open-hours-nail-coaster.mp4",
+      "referenced_by": [
+        "src/apps/feed/components/GgsOpenHoursSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-story-04-peduli-penampilan.png.asset.json",
+      "filename": "ggs-story-04-peduli-penampilan.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-story-05-peduli-penampilan-feed.png.asset.json",
+      "filename": "ggs-story-05-peduli-penampilan-feed.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-story-06-himbauan-warga-garut.png.asset.json",
+      "filename": "ggs-story-06-himbauan-warga-garut.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-story-07-kucing-menari-download.mp4.asset.json",
+      "filename": "ggs-story-07-kucing-menari-download.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-story-07-kucing-menari.mp4.asset.json",
+      "filename": "ggs-story-07-kucing-menari.mp4",
+      "referenced_by": [
+        "src/apps/feed/components/GgsStoryKucingSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-story-08-pijat-tangan-kaki-download.mp4.asset.json",
+      "filename": "ggs-story-08-massage-time.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-story-08-pijat-tangan-kaki.mp4.asset.json",
+      "filename": "ggs-story-08-pijat-tangan-kaki.mp4",
+      "referenced_by": [
+        "src/apps/feed/components/GgsStoryMassageSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-story-09-ai-nails.png.asset.json",
+      "filename": "ggs-story-09-ai-nails.png",
+      "referenced_by": [
+        "src/apps/feed/components/GgsFeedPromosSlide.tsx",
+        "src/apps/feed/components/GgsStoryPromosSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-story-09-daftar-promo.png.asset.json",
+      "filename": "3.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-story-10-ultah-ade-arka-hd.mp4.asset.json",
+      "filename": "2.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx",
+        "src/apps/feed/components/GgsStoryUltahArkaSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-story-11-family-gathering.png.asset.json",
+      "filename": "ggs-story-11-family-gathering-tanggal.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx",
+        "src/apps/feed/components/GgsStoryFamilyGatheringSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-story-12-creambath-photo-clean.png.asset.json",
+      "filename": "ggs-story-12-creambath-photo-clean.png",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-story-12-creambath-photo-original.jpg.asset.json",
+      "filename": "ggs-story-12-creambath-photo-original.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/GgsStoryReelsCoverSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-story-12-creambath-reels-cover.png.asset.json",
+      "filename": "ggs-story-12-creambath-reels-cover.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-story-13-creambath-photo-final.png.asset.json",
+      "filename": "ggs-story-13-creambath-photo-final.png",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-story-13-creambath-team-original.png.asset.json",
+      "filename": "ggs-story-13-creambath-team-original.png",
+      "referenced_by": [
+        "src/apps/feed/components/GgsStoryFrameSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-story-13-filled-photo.png.asset.json",
+      "filename": "ggs-story-13-filled-photo.png",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-story-13-footer-raised.png.asset.json",
+      "filename": "ggs-story-13-footer-raised.png",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-story-13-frame-identitas.png.asset.json",
+      "filename": "ggs-story-13-frame-identitas-crop.png",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-story-13-salon-3d-room-clean.png.asset.json",
+      "filename": "ggs-story-13-salon-3d-room-clean.png",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-story-13-salon-pink-hairdryer-up.png.asset.json",
+      "filename": "ggs-story-13-salon-pink-hairdryer-up.png",
+      "referenced_by": [
+        "src/apps/feed/components/GgsStoryFrameSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-story-13-salon-pink-refined.png.asset.json",
+      "filename": "ggs-story-13-salon-pink-refined.png",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-story-13-tanpa-ikon.png.asset.json",
+      "filename": "ggs-story-13-tanpa-ikon.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-story-14-massage-kaki.jpg.asset.json",
+      "filename": "ggs-story-14-massage-kaki.jpg",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-story-14-massage-punggung-bagus.jpg.asset.json",
+      "filename": "ggs-story-14-massage-punggung-bagus.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/GgsStoryFrameSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-story-14-massage-punggung.png.asset.json",
+      "filename": "ggs-story-14-massage-punggung.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-story-14-nail-art-oranye-hitam.png.asset.json",
+      "filename": "ggs-story-14-nail-art-oranye-hitam.png",
+      "referenced_by": [
+        "src/apps/feed/components/GgsStoryFrameSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-story-14-nail-art-tanpa-ikon.png.asset.json",
+      "filename": "ggs-story-14-nail-art-tanpa-ikon.png",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-story-15-nail-art-lengkung.png.asset.json",
+      "filename": "ggs-story-15-nail-art-lengkung.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-story-15-nail-art-pink-pita.jpg.asset.json",
+      "filename": "ggs-story-15-nail-art-pink-pita.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/GgsStoryFrameSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-story-16-judul-massage-bunga.webp.asset.json",
+      "filename": "ggs-story-16-judul-massage-bunga.webp",
+      "referenced_by": [
+        "src/apps/feed/components/GgsStoryFrameSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-story-16-latar-kepang-tajam.webp.asset.json",
+      "filename": "ggs-story-16-latar-kepang-tajam.webp",
+      "referenced_by": [
+        "src/apps/feed/components/GgsStoryFrameSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-story-16-massage-asli.jpg.asset.json",
+      "filename": "ggs-story-16-massage-asli.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/GgsStoryFrameSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-story-16-massage-kepang-bunga-2160.png.asset.json",
+      "filename": "ggs-story-16-massage-kepang-bunga-2160.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-story-17-judul-nail-art-bunga.webp.asset.json",
+      "filename": "ggs-story-17-judul-nail-art-bunga.webp",
+      "referenced_by": [
+        "src/apps/feed/components/GgsStoryFrameSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-story-17-nail-art-kepang-bunga-2160.png.asset.json",
+      "filename": "ggs-story-16-massage-kepang-bunga-2160.png",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/ggs-story-header-footer.png.asset.json",
+      "filename": "ggs-story-header-footer.png",
+      "referenced_by": [
+        "src/apps/feed/components/GgsStoryCoverSlide.tsx",
+        "src/apps/feed/components/GgsStoryHimbauanSlide.tsx",
+        "src/apps/feed/components/GgsStoryKucingSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/ggs-story-promo-logo.png.asset.json",
+      "filename": "ggs-story-promo-logo.png",
+      "referenced_by": [
+        "src/apps/feed/components/GgsFeedPromosSlide.tsx",
+        "src/apps/feed/components/GgsStoryPromosSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/good-story-cafe-SJL01871.jpg.asset.json",
+      "filename": "good-story-cafe-SJL01871.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/NempoBajidoranSlide.tsx",
+        "src/apps/feed/components/SlideThirtyOneBackground.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/good-story-cafe-SJL01883.jpg.asset.json",
+      "filename": "good-story-cafe-SJL01883.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/SlideThirtyOneBackground.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/good-story-cafe-SJL01886.jpg.asset.json",
+      "filename": "good-story-cafe-SJL01886.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/SlideThirtyOneBackground.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/good-story-cafe-SJL01887.jpg.asset.json",
+      "filename": "good-story-cafe-SJL01887.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/SlideThirtyOneBackground.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/good-story-cafe-SJL01893.jpg.asset.json",
+      "filename": "good-story-cafe-SJL01893.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/SlideThirtyOneBackground.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/good-story-cafe-SJL01896.jpg.asset.json",
+      "filename": "good-story-cafe-SJL01896.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/SlideThirtyOneBackground.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/good-story-cafe-SJL01898.jpg.asset.json",
+      "filename": "good-story-cafe-SJL01898.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/SlideThirtyOneBackground.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/good-story-cafe-SJL01945.jpg.asset.json",
+      "filename": "good-story-cafe-SJL01945.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/SlideThirtyOneBackground.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/good-story-cafe-SJL01955.jpg.asset.json",
+      "filename": "good-story-cafe-SJL01955.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/SlideThirtyOneBackground.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/good-story-cafe-SJL01959.jpg.asset.json",
+      "filename": "good-story-cafe-SJL01959.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/SlideThirtyOneBackground.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/good-story-cafe-SJL01965.jpg.asset.json",
+      "filename": "good-story-cafe-SJL01965.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/SlideThirtyOneBackground.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/good-story-cafe-SJL01970.jpg.asset.json",
+      "filename": "good-story-cafe-SJL01970.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/SlideThirtyOneBackground.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/good-story-cafe-SJL01970_2.jpg.asset.json",
+      "filename": "good-story-cafe-SJL01970_2.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/SlideThirtyOneBackground.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/good-story-cafe-SJL01974.jpg.asset.json",
+      "filename": "good-story-cafe-SJL01974.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/SlideThirtyOneBackground.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/good-story-cafe-SJL01980.jpg.asset.json",
+      "filename": "good-story-cafe-SJL01980.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/SlideThirtyOneBackground.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/momen-digital/momen-digital-foto-angkatan.webp.asset.json",
+      "filename": "momen-digital-foto-angkatan.webp",
+      "referenced_by": [
+        "src/apps/feed/components/NempoMomenDigitalSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/momen-digital/momen-digital-judul-cara-pesan-tanpa-bintang.webp.asset.json",
+      "filename": "momen-digital-judul-cara-pesan-tanpa-bintang.webp",
+      "referenced_by": [
+        "src/apps/feed/components/NempoMomenDigitalSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/momen-digital/momen-digital-judul-fitur-seru-tanpa-bintang.webp.asset.json",
+      "filename": "momen-digital-judul-fitur-seru-tanpa-bintang.webp",
+      "referenced_by": [
+        "src/apps/feed/components/NempoMomenDigitalSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/momen-digital/momen-digital-judul-intip-web-tanpa-bintang.webp.asset.json",
+      "filename": "momen-digital-judul-intip-web-tanpa-bintang.webp",
+      "referenced_by": [
+        "src/apps/feed/components/NempoMomenDigitalSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/momen-digital/momen-digital-judul-momen-digital-tanpa-bintang.webp.asset.json",
+      "filename": "momen-digital-judul-momen-digital-tanpa-bintang.webp",
+      "referenced_by": [
+        "src/apps/feed/components/NempoMomenDigitalSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/momen-digital/momen-digital-latar-kelas-tanpa-bintang.webp.asset.json",
+      "filename": "momen-digital-latar-kelas-tanpa-bintang.webp",
+      "referenced_by": [
+        "src/apps/feed/components/NempoMomenDigitalSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/momen-digital/momen-digital-latar-kelulusan.webp.asset.json",
+      "filename": "momen-digital-latar-kelulusan.webp",
+      "referenced_by": [
+        "src/apps/feed/components/NempoMomenDigitalSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/momen-digital/momen-digital-siswa-dimas.webp.asset.json",
+      "filename": "momen-digital-siswa-dimas.webp",
+      "referenced_by": [
+        "src/apps/feed/components/NempoMomenDigitalSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/momen-digital/momen-digital-siswa-nadia.webp.asset.json",
+      "filename": "momen-digital-siswa-nadia.webp",
+      "referenced_by": [
+        "src/apps/feed/components/NempoMomenDigitalSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/momen-digital/momen-digital-siswa-rayhan.webp.asset.json",
+      "filename": "momen-digital-siswa-rayhan.webp",
+      "referenced_by": [
+        "src/apps/feed/components/NempoMomenDigitalSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/momen-digital/momen-digital-siswa-salsa.webp.asset.json",
+      "filename": "momen-digital-siswa-salsa.webp",
+      "referenced_by": [
+        "src/apps/feed/components/NempoMomenDigitalSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/musicomedy-bumper.mp4.asset.json",
+      "filename": "musicomedy-bumper.mp4",
+      "referenced_by": [
+        "src/apps/feed/components/MusiComedyBumper.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-bumper/nempo-bar-bumper.mp4.asset.json",
+      "filename": "7.mp4",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/nempo-bumper/nempo-bumper-05-bajidoran-dj-anim.mp4.asset.json",
+      "filename": "nempo-bumper-05-bajidoran-dj-anim.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-bumper/nempo-bumper-06-saduli-ragap.mp4.asset.json",
+      "filename": "nempo-bumper-06-saduli-ragap.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-bumper/nempo-bumper-07-dj-mc.mp4.asset.json",
+      "filename": "nempo-bumper-07-dj-mc.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-bumper/nempo-rusa-bumper-kecil.mp4.asset.json",
+      "filename": "nempo-rusa-bumper-kecil.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx",
+        "src/apps/feed/components/NempoBarBumper.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-bumper/nempo-rusa-bumper-tirai.mp4.asset.json",
+      "filename": "6.mp4",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/nempo-bumper/nempo-rusa-bumper-v2.mp4.asset.json",
+      "filename": "5.mp4",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/nempo-bumper/nempo-rusa-bumper.mp4.asset.json",
+      "filename": "4.mp4",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/nempo-calendar/karakter-2027.png.asset.json",
+      "filename": "16.png",
+      "referenced_by": [
+        "src/apps/feed/components/NempoCalendarSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-calendar/penetapan-libur.png.asset.json",
+      "filename": "15.png",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/nempo-calendar/pengumuman-2027.jpg.asset.json",
+      "filename": "14.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/NempoCalendarSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-calendar/slide-65.png.asset.json",
+      "filename": "13.png",
+      "referenced_by": [
+        "src/apps/feed/components/NempoCalendarDownload.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-calendar/slide-66.png.asset.json",
+      "filename": "12.png",
+      "referenced_by": [
+        "src/apps/feed/components/NempoCalendarDownload.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-calendar/slide-67.png.asset.json",
+      "filename": "11.png",
+      "referenced_by": [
+        "src/apps/feed/components/NempoCalendarDownload.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-calendar/slide-68.png.asset.json",
+      "filename": "10.png",
+      "referenced_by": [
+        "src/apps/feed/components/NempoCalendarDownload.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-calendar/slide-69.png.asset.json",
+      "filename": "9.png",
+      "referenced_by": [
+        "src/apps/feed/components/NempoCalendarDownload.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-calendar/slide-70.png.asset.json",
+      "filename": "8.png",
+      "referenced_by": [
+        "src/apps/feed/components/NempoCalendarDownload.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-calendar/slide-71.png.asset.json",
+      "filename": "20.png",
+      "referenced_by": [
+        "src/apps/feed/components/NempoCalendarDownload.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-calendar/slide-72.png.asset.json",
+      "filename": "19.png",
+      "referenced_by": [
+        "src/apps/feed/components/NempoCalendarDownload.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-calendar/slide-73.png.asset.json",
+      "filename": "18.png",
+      "referenced_by": [
+        "src/apps/feed/components/NempoCalendarDownload.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-calendar/slide-74.png.asset.json",
+      "filename": "17.png",
+      "referenced_by": [
+        "src/apps/feed/components/NempoCalendarDownload.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-calendar/slide-75.png.asset.json",
+      "filename": "22.png",
+      "referenced_by": [
+        "src/apps/feed/components/NempoCalendarDownload.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-calendar/slide-76.png.asset.json",
+      "filename": "21.png",
+      "referenced_by": [
+        "src/apps/feed/components/NempoCalendarDownload.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-calendar/slide-77.png.asset.json",
+      "filename": "23.png",
+      "referenced_by": [
+        "src/apps/feed/components/NempoCalendarDownload.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-calendar/slide-78.png.asset.json",
+      "filename": "24.png",
+      "referenced_by": [
+        "src/apps/feed/components/NempoCalendarDownload.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-38-divisi-designer.png.asset.json",
+      "filename": "nempo-feed-38-divisi-designer.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-39-divisi-web-developer.png.asset.json",
+      "filename": "nempo-feed-39-divisi-web-developer.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-40-divisi-content-creator.png.asset.json",
+      "filename": "nempo-feed-40-divisi-content-creator.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-41-divisi-videografer-fotografer.png.asset.json",
+      "filename": "nempo-feed-41-divisi-videografer-fotografer.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-42-divisi-marketing.png.asset.json",
+      "filename": "nempo-feed-42-divisi-marketing.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-43-divisi-event-management.png.asset.json",
+      "filename": "nempo-feed-43-divisi-event-management.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-45-layanan-pelanggan.mp4.asset.json",
+      "filename": "nempo-feed-45-layanan-pelanggan.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-47-bajidoran-reel-download.mp4.asset.json",
+      "filename": "nempo-feed-47-bajidoran-reel-download.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-47-bajidoran-sato-menari.mp4.asset.json",
+      "filename": "nempo-feed-47-bajidoran-sato-menari.mp4",
+      "referenced_by": [
+        "src/apps/feed/components/NempoBajidoranReelSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-48-bajidoran-sawer-download.mp4.asset.json",
+      "filename": "nempo-feed-48-bajidoran-sawer-download-20s.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-48-bajidoran-sawer-hd.mp4.asset.json",
+      "filename": "nempo-feed-48-bajidoran-sawer-hd.mp4",
+      "referenced_by": [
+        "src/apps/feed/components/NempoBajidoranSawerSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-49-dj-cover.jpg.asset.json",
+      "filename": "nempo-feed-49-dj-dityar-cover-first.jpg",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-49-dj.mp4.asset.json",
+      "filename": "nempo-feed-49-dj-dityar-cover-first.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-51-ajak-request-lagu.mp4.asset.json",
+      "filename": "nempo-id-51-ajak-request-lagu.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-52-hari-ini.mp4.asset.json",
+      "filename": "nempo-feed-52-hari-ini.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-52-stage-frame-no-ribbons.webp.asset.json",
+      "filename": "nempo-stage-frame-no-ribbons.webp",
+      "referenced_by": [
+        "src/apps/feed/components/NempoHariIniSlide.tsx",
+        "src/apps/feed/components/NempoTerimaKasihSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-53/nempo-feed-53-hatur-nuhun-transparan.png.asset.json",
+      "filename": "nempo-feed-53-hatur-nuhun-transparan.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-54/nempo-feed-54-malam-minggu.png.asset.json",
+      "filename": "nempo-feed-54-malam-minggu.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-55/nempo-feed-55-calling-cafe-wisata.png.asset.json",
+      "filename": "nempo-feed-55-calling-cafe-wisata.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-55/nempo-feed-56-cara-kolaborasi.png.asset.json",
+      "filename": "nempo-feed-56-cara-kolaborasi.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-56/nempo-feed-56-judul-emas.webp.asset.json",
+      "filename": "nempo-feed-56-judul-emas.webp",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/nempo-feed-56/nempo-feed-56-judul-putih.webp.asset.json",
+      "filename": "nempo-feed-56-judul-putih.webp",
+      "referenced_by": [
+        "src/apps/feed/components/NempoKolaborasiPosterSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-56/nempo-feed-56-panggung-film.jpg.asset.json",
+      "filename": "nempo-feed-56-panggung-film.jpg",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/nempo-feed-56/nempo-feed-56-panggung-kelapa.webp.asset.json",
+      "filename": "nempo-feed-56-panggung-kelapa.webp",
+      "referenced_by": [
+        "src/apps/feed/components/NempoKolaborasiPosterSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-57/nempo-feed-57-car-free-day.png.asset.json",
+      "filename": "nempo-feed-57-car-free-day.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-57/nempo-feed-57-car-free-day.webp.asset.json",
+      "filename": "nempo-feed-57-car-free-day.webp",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/nempo-feed-57/nempo-feed-57-cfd-latar.webp.asset.json",
+      "filename": "nempo-feed-57-cfd-latar.webp",
+      "referenced_by": [
+        "src/apps/feed/components/NempoCarFreeDaySlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-57/nempo-feed-57-judul-putih.webp.asset.json",
+      "filename": "nempo-feed-57-judul-putih.webp",
+      "referenced_by": [
+        "src/apps/feed/components/NempoCarFreeDaySlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-58/nempo-feed-58-cfd-gunung.webp.asset.json",
+      "filename": "nempo-feed-58-cfd-gunung.webp",
+      "referenced_by": [
+        "src/apps/feed/components/NempoCfdInfoSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-58/nempo-feed-58-cfd-info.png.asset.json",
+      "filename": "nempo-feed-58-cfd-info.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-58/nempo-feed-58-cfd-keramaian.webp.asset.json",
+      "filename": "nempo-feed-58-cfd-keramaian.webp",
+      "referenced_by": [
+        "src/apps/feed/components/NempoCfdInfoSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-59-62/nempo-feed-59-momen-digital.png.asset.json",
+      "filename": "nempo-feed-59-momen-digital.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-59-62/nempo-feed-60-momen-digital.png.asset.json",
+      "filename": "nempo-feed-60-momen-digital.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-59-62/nempo-feed-61-momen-digital.png.asset.json",
+      "filename": "nempo-feed-61-momen-digital.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-59-62/nempo-feed-62-momen-digital.png.asset.json",
+      "filename": "nempo-feed-62-momen-digital.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-63/nempo-feed-63-bajidoran-dj.png.asset.json",
+      "filename": "nempo-feed-63-bajidoran-dj.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx",
+        "src/apps/feed/components/NempoBajidoranFestSlide.tsx",
+        "src/apps/feed/components/NempoStoryTodaySlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-63/nempo-feed-63-dj-dityar.png.asset.json",
+      "filename": "nempo-feed-63-dj-dityar.png",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/nempo-feed-63/nempo-feed-63-dj-hoodie-x.webp.asset.json",
+      "filename": "nempo-feed-63-dj-hoodie-x.webp",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/nempo-feed-63/nempo-feed-63-dj-kaos-hijau.webp.asset.json",
+      "filename": "nempo-feed-63-dj-kaos-hijau.webp",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/nempo-feed-63/nempo-feed-63-judul-bajidoran-dj.webp.asset.json",
+      "filename": "nempo-feed-63-judul-bajidoran-dj.webp",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/nempo-feed-63/nempo-feed-63-kendang.webp.asset.json",
+      "filename": "nempo-feed-63-kendang.webp",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/nempo-feed-63/nempo-feed-63-latar-festival.webp.asset.json",
+      "filename": "nempo-feed-63-latar-festival.webp",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/nempo-feed-63/nempo-feed-63-penari.webp.asset.json",
+      "filename": "nempo-feed-63-penari.webp",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/nempo-feed-64/nempo-feed-64-guru.png.asset.json",
+      "filename": "nempo-feed-64-guru.png",
+      "referenced_by": [
+        "src/apps/feed/components/NempoHariGuruSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-64/nempo-feed-64-hari-guru.png.asset.json",
+      "filename": "nempo-feed-64-hari-guru.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-64/nempo-feed-64-latar-merah.png.asset.json",
+      "filename": "nempo-feed-64-latar-merah.png",
+      "referenced_by": [
+        "src/apps/feed/components/NempoHariGuruSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-65/nempo-feed-65-bajidoran-stage.png.asset.json",
+      "filename": "25.png",
+      "referenced_by": [
+        "src/apps/feed/components/NempoBajidoranFestSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-65/nempo-feed-65-bajidoran-story.png.asset.json",
+      "filename": "26.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-79/nempo-feed-79-tahun-baru-neon-kembang-api.png.asset.json",
+      "filename": "nempo-feed-79-tahun-baru-neon-kembang-api.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-slide-32.mp4.asset.json",
+      "filename": "nempo-feed-slide-32.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-slide-33.mp4.asset.json",
+      "filename": "nempo-feed-slide-33.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-slide-34.mp4.asset.json",
+      "filename": "nempo-feed-slide-34.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-slide-35.mp4.asset.json",
+      "filename": "nempo-feed-35-kala-muda-team-cover.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-slide-35.png.asset.json",
+      "filename": "nempo-feed-35-kala-muda-team.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-slide-36.mp4.asset.json",
+      "filename": "nempo-feed-36-kala-muda-daftar-web.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-slide-36.png.asset.json",
+      "filename": "nempo-feed-36-kala-muda-daftar-web.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-slide-37.mp4.asset.json",
+      "filename": "nempo-feed-slide-37-review-meeting-v4.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx",
+        "src/apps/feed/components/KalaMudaActivitiesSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-slide-37.png.asset.json",
+      "filename": "nempo-feed-slide-37-review-meeting-v4-cover.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx",
+        "src/apps/feed/components/KalaMudaActivitiesSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-slide-44-loop.mp4.asset.json",
+      "filename": "nempo-pahlawan-tugu-loop.mp4",
+      "referenced_by": [
+        "src/apps/feed/components/NempoPahlawanSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-slide-44-poster.jpg.asset.json",
+      "filename": "nempo-pahlawan-tugu-poster.jpg",
+      "referenced_by": [
+        "src/apps/feed/components/NempoPahlawanSlide.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-slide-44.mp4.asset.json",
+      "filename": "nempo-feed-slide-44-hari-pahlawan.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-slide-44.png.asset.json",
+      "filename": "nempo-feed-slide-44-hari-pahlawan.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-slide-45.png.asset.json",
+      "filename": "nempo-feed-slide-45-layanan-pelanggan.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-slide-46.png.asset.json",
+      "filename": "nempo-feed-slide-46-saduli.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-feed-slide-50.png.asset.json",
+      "filename": "nempo-feed-slide-50.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-opening-logo.mp4.asset.json",
+      "filename": "nempo-opening-logo.mp4",
+      "referenced_by": [
+        "src/apps/feed/components/NempoLogoOpening.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-story/nempo-story-02-bajidoran-lampu.mp4.asset.json",
+      "filename": "nempo-story-02-bajidoran-lampu-hq.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-story/nempo-story-02-bajidoran.png.asset.json",
+      "filename": "nempo-story-02-bajidoran-v3.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-story/nempo-story-02-live-report.png.asset.json",
+      "filename": "nempo-story-02-live-report.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-story/nempo-story-03-ajakan-lampu.mp4.asset.json",
+      "filename": "nempo-story-03-ajakan-lampu.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/nempo-story/nempo-story-03-ajakan.png.asset.json",
+      "filename": "nempo-story-03-ajakan.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/videos/ggs-december-nail-inspiration-poster.jpg.asset.json",
+      "filename": "ggs-december-nail-inspiration-poster.jpg",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/videos/ggs-december-nail-inspiration-v10-poster.png.asset.json",
+      "filename": "ggs-december-nail-inspiration-v10-poster.png",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/videos/ggs-december-nail-inspiration-v10.mp4.asset.json",
+      "filename": "ggs-december-nail-inspiration-v10.mp4",
+      "referenced_by": [
+        "src/apps/feed/App.tsx"
+      ]
+    },
+    {
+      "pointer": "src/assets/videos/ggs-december-nail-inspiration-v2-poster.png.asset.json",
+      "filename": "ggs-december-nail-inspiration-v2-poster.png",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/videos/ggs-december-nail-inspiration-v2.mp4.asset.json",
+      "filename": "ggs-december-nail-inspiration-v2.mp4",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/videos/ggs-december-nail-inspiration-v3-poster.png.asset.json",
+      "filename": "ggs-december-nail-inspiration-v3-poster.png",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/videos/ggs-december-nail-inspiration-v3.mp4.asset.json",
+      "filename": "ggs-december-nail-inspiration-v3.mp4",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/videos/ggs-december-nail-inspiration-v4-poster.png.asset.json",
+      "filename": "ggs-december-nail-inspiration-v4-poster.png",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/videos/ggs-december-nail-inspiration-v4.mp4.asset.json",
+      "filename": "ggs-december-nail-inspiration-v4.mp4",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/videos/ggs-december-nail-inspiration-v5-poster.png.asset.json",
+      "filename": "ggs-december-nail-inspiration-v5-poster.png",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/videos/ggs-december-nail-inspiration-v5.mp4.asset.json",
+      "filename": "ggs-december-nail-inspiration-v5.mp4",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/videos/ggs-december-nail-inspiration-v6-poster.png.asset.json",
+      "filename": "ggs-december-nail-inspiration-v6-poster.png",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/videos/ggs-december-nail-inspiration-v6b.mp4.asset.json",
+      "filename": "ggs-december-nail-inspiration-v6b.mp4",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/videos/ggs-december-nail-inspiration-v7-poster.png.asset.json",
+      "filename": "ggs-december-nail-inspiration-v7-poster.png",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/videos/ggs-december-nail-inspiration-v7.mp4.asset.json",
+      "filename": "ggs-december-nail-inspiration-v7.mp4",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/videos/ggs-december-nail-inspiration-v8-poster.png.asset.json",
+      "filename": "ggs-december-nail-inspiration-v8-poster.png",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/videos/ggs-december-nail-inspiration-v8.mp4.asset.json",
+      "filename": "ggs-december-nail-inspiration-v8.mp4",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/videos/ggs-december-nail-inspiration-v9-poster.png.asset.json",
+      "filename": "ggs-december-nail-inspiration-v9-poster.png",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/videos/ggs-december-nail-inspiration-v9.mp4.asset.json",
+      "filename": "ggs-december-nail-inspiration-v9.mp4",
+      "referenced_by": []
+    },
+    {
+      "pointer": "src/assets/videos/ggs-december-nail-inspiration.mp4.asset.json",
+      "filename": "ggs-december-nail-inspiration.mp4",
+      "referenced_by": []
+    },
+    {
+      "pointer": "scripts/ggs-feed/ggs-feed-70-my-ggs-kuncir-square.png.asset.json",
+      "filename": "ggs-feed-70-my-ggs-kuncir-square.png",
+      "referenced_by": []
+    }
+  ]
+}
