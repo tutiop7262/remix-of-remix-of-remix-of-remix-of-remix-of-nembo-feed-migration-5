@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] GGS Feed 72: perkenalan Teh Siti, Teh Anggi dan A Deni memakai kartu foto asli di bingkai kepang; PNG tertanam dan unduhan sesuai.
+
 - [x] Perbaiki tanggal akhir promo GGS Story 19 dan Feed 71 menjadi 31 Desember 2026, termasuk gambar unduhan.
 - [x] GGS Feed slide 71: versi ukuran feed 3:4 dari promo GGS Story 19, bingkai rambut utuh dan unduhan sesuai.
 - [x] GGS Story slide 19: seluruh desain promo di dalam bingkai rambut utuh, tidak dipotong.
