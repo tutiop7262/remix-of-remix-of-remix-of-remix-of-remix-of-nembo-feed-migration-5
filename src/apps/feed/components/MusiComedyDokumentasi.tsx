@@ -1,4 +1,4 @@
-import logoAsset from '@/assets/musicomedy-night-logo.png.asset.json';
+import logoAsset from '@/assets/musicomedy-night-logo.png';
 
 // Rundown page 3 — photo & video reference for the documentation team.
 // The wording is a draft for the owner to adjust; every fact inside it (times, venue,
@@ -102,7 +102,7 @@ export function MusiComedyDokumentasi() {
       aria-label="Acuan dokumentasi foto dan video MusiComedy Night"
     >
       <header className="mc-a5-head">
-        <img src={logoAsset.url} alt="MusiComedy Night" className="mc-a5-logo" />
+        <img src={logoAsset} alt="MusiComedy Night" className="mc-a5-logo" />
         <div className="mc-a5-title">
           <b>ACUAN DOKUMENTASI</b>
           <span>Tim Foto &amp; Video · MusiComedy Night</span>

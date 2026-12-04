@@ -1,6 +1,6 @@
 import frameImage from '@/assets/nempo-feed-slide-31-gamelan-frame-transparent.png';
 import logoImage from '@/assets/musicomedy-night-logo.png';
-import groupAsset from '@/assets/musicomedy-group.webp.asset.json';
+import groupAsset from '@/assets/musicomedy-group.webp';
 import bgImage from '@/assets/nempo-feed-slide-31-bg.jpg';
 import cafeToast from '@/assets/good-story-cafe-SJL01955.jpg.asset.json';
 import cafeWomen from '@/assets/good-story-cafe-SJL01945.jpg.asset.json';
@@ -99,7 +99,7 @@ export function SlideThirtyOneBackground({
         style={{ aspectRatio: '1068 / 1529' }}
       >
         <img
-          src={groupAsset.url}
+          src={groupAsset}
           alt="Para pengisi acara MusiComedy Night berbusana adat Sunda"
           className="absolute inset-0 h-full w-full object-contain"
           style={{
@@ -117,8 +117,8 @@ export function SlideThirtyOneBackground({
             background:
               'linear-gradient(180deg, rgba(255,200,120,0.45) 0%, rgba(255,140,60,0.2) 45%, rgba(120,20,10,0.45) 100%)',
             mixBlendMode: 'soft-light',
-            WebkitMaskImage: `url(${groupAsset.url})`,
-            maskImage: `url(${groupAsset.url})`,
+            WebkitMaskImage: `url(${groupAsset})`,
+            maskImage: `url(${groupAsset})`,
             WebkitMaskSize: 'contain',
             maskSize: 'contain',
             WebkitMaskRepeat: 'no-repeat',

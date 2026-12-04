@@ -1,6 +1,6 @@
 import { Fragment, type RefObject } from 'react';
 import { Globe, Instagram } from 'lucide-react';
-import logoAsset from '@/assets/musicomedy-night-logo.png.asset.json';
+import logoAsset from '@/assets/musicomedy-night-logo.png';
 import { MusiComedyDokumentasi } from './MusiComedyDokumentasi';
 import { MusiComedySapaan } from './MusiComedySapaan';
 
@@ -101,7 +101,7 @@ export function MusiComedyRundown({ exportRef }: { exportRef: RefObject<HTMLElem
         aria-label="Rundown MusiComedy Night"
       >
       <header className="mc-a5-head">
-        <img src={logoAsset.url} alt="MusiComedy Night" className="mc-a5-logo" />
+        <img src={logoAsset} alt="MusiComedy Night" className="mc-a5-logo" />
         <div className="mc-a5-title">
           <b>RUNDOWN ACARA</b>
           <span>MusiComedy Night</span>

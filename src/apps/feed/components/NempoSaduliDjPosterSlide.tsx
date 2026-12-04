@@ -6,7 +6,7 @@ import bgImage from '@/assets/nempo-feed-slide-50-bg.jpg';
 import frameImage from '@/assets/nempo-feed-50-stage-truss-frame.webp';
 import titleLettering from '@/assets/nempo-feed-50-title-graffiti-dj-large.png';
 import djCutout from '@/assets/nempo-feed-50-dj-dityar-tilted.png';
-import groupAsset from '@/assets/musicomedy-group.webp.asset.json';
+import groupAsset from '@/assets/musicomedy-group.webp';
 import { nempoSaduliDj as P } from './nempo-saduli-dj';
 import './NempoSaduliDjPosterSlide.css';
 
@@ -28,7 +28,7 @@ export function NempoSaduliDjPosterSlide({ exportRef }: { exportRef?: RefObject<
 
       <img
         className="nsd-dancers"
-        src={groupAsset.url}
+        src={groupAsset}
         alt={`Para pengisi ${talent.dancers} berbusana adat Sunda`}
         width={1068}
         height={1529}

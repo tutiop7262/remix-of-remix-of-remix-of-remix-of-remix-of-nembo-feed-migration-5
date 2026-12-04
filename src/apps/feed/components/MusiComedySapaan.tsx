@@ -1,4 +1,4 @@
-import logoAsset from '@/assets/musicomedy-night-logo.png.asset.json';
+import logoAsset from '@/assets/musicomedy-night-logo.png';
 
 // Rundown page 2 — greeting reference for the reception team (penerima tamu).
 // The wording is a draft for the owner to adjust; every fact inside it (times, venue,
@@ -52,7 +52,7 @@ export function MusiComedySapaan() {
       aria-label="Acuan sapaan penerima tamu MusiComedy Night"
     >
       <header className="mc-a5-head">
-        <img src={logoAsset.url} alt="MusiComedy Night" className="mc-a5-logo" />
+        <img src={logoAsset} alt="MusiComedy Night" className="mc-a5-logo" />
         <div className="mc-a5-title">
           <span className="mc-a5-kicker">Halaman 2</span>
           <b>ACUAN SAPAAN</b>
