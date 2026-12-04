@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] GGS Story slide 20: foto FullSizeRender, desain bingkai kepang sebelumnya, tulisan botanical “Smoothing” di plakat bawah dengan ukuran sama; PNG tajam tertanam dan unduhan sesuai.
+
+- [x] Feed 72: baju Teh Siti dan Teh Anggi menjadi pink serta A Deni menjadi cream; wajah asli tidak berubah, pratinjau dan unduhan tetap sama.
+
 - [x] Percantik Feed 72 dengan tiga kartu potret bersusun dan tulisan botanical “Terapis Kami” di plakat bawah; wajah tetap asli.
 
 - [x] GGS Feed 72: perkenalan Teh Siti, Teh Anggi dan A Deni memakai kartu foto asli di bingkai kepang; PNG tertanam dan unduhan sesuai.

@@ -37,14 +37,15 @@ def text(x,y,label,size=60,face='bold',color='accent',anchor='mt'):
     draw.text((x,y),label,font=font,fill=PALETTE[color],anchor=anchor)
 
 def card(name,label,number,x,y,angle,crop=None,scale=1):
-    source = ImageOps.exif_transpose(Image.open(HERE/'therapist-inputs'/f'{name}.jpeg')).convert('RGB')
+    portrait_files = {'siti': 'siti-pink.png', 'anggi': 'anggi-pink.png', 'deni': 'deni-cream.png'}
+    source = ImageOps.exif_transpose(Image.open(HERE/'therapist-inputs'/portrait_files[name])).convert('RGB')
     if crop:
         source = source.crop(crop)
     w,h = 660,1030
     panel = Image.new('RGBA',(w,h))
     pd = ImageDraw.Draw(panel)
     pd.rounded_rectangle((0,0,w-1,h-1),radius=18,fill=PALETTE['white'],outline=PALETTE['line'],width=4)
-    # No generation, face replacement, skin smoothing or colour changes.
+    # Clothing colours are prepared separately; every portrait keeps its original facial pixels.
     photo = ImageOps.fit(source,(612,822),method=Image.Resampling.LANCZOS,centering=(.5,.40))
     photo = photo.filter(ImageFilter.UnsharpMask(radius=1.2,percent=75,threshold=4))
     pm = Image.new('L',photo.size)
