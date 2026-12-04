@@ -1,5 +1,6 @@
 # Roadmap
 
+- [x] GGS Story slide 19: seluruh desain promo di dalam bingkai rambut utuh, tidak dipotong.
 - [x] GGS Story slide 19: hilangkan foto pudar di atas dan gunakan bingkai rambut kepang dari slide sebelumnya.
 - [x] GGS Story slide 19: daftar promo dari kedua foto, Massage 85.000 / 60 menit, Nail Art start 35.000, Creambath start 80.000; PNG 2160×3840 dan unduhan terverifikasi identik.
 

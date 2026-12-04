@@ -58,3 +58,4 @@ use the editor.
 - GGS Story slide 18 is slide 17's braid look for Massage: one composed 2160x3840 PNG `public/ggs-story/ggs-story-18-massage.png` (owner's photo unwhitened, lettering redrawn from slide-16 reference) built by `scripts/ggs-story/compose18.py`; why: preview must match download.
 - After recomposing the botanical cover artwork for Story 17–19, run `scripts/ggs-story/normalize_titles.py` using its embedded original title crops; never run it on the separate Story 19 promo poster; why: cover lettering stays consistent without overwriting a different poster.
 - GGS Story 19's promo is built by `scripts/ggs-story/build_promo19.py` from tested `promo19.json` and embedded composition inputs; both preview and download use `public/ggs-story/ggs-story-19-promo.png`; why: the price list remains reproducible and survives remixing.
+- Story 19's builder fits the promo inside a full cover-derived braid mask; why: preserve the uncut frame in preview and download.

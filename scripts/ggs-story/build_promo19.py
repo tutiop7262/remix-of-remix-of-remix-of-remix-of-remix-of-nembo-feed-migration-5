@@ -1,7 +1,7 @@
 """Compose the embedded Story 19 promo from tested data and local source material."""
 import json
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import numpy as np
 from scipy.spatial import ConvexHull
 
@@ -29,7 +29,7 @@ other = Image.open(ROOT/'public/ggs-story/ggs-story-18-massage.png').convert('RG
 opening = np.max(np.abs(np.asarray(cover).astype(int) - np.asarray(other).astype(int)), axis=2) > 24
 # Fill identical-colour islands in the photos without extending into the braid.
 edges = []
-for y in range(500,1560):
+for y in range(500,3184):
     xs = np.flatnonzero(opening[y])
     if xs.size:
         edges.extend([(int(xs[0]), y), (int(xs[-1]), y)])
@@ -38,8 +38,17 @@ hull = ConvexHull(edges)
 mask = Image.new('L', cover.size)
 ImageDraw.Draw(mask).polygon([edges[i] for i in hull.vertices], fill=255)
 cover.paste(Image.new('RGB', cover.size, COLORS['paper']), (0,0), mask)
-header = cover.crop((0,500,2160,1560)).resize((2160,740),Image.Resampling.LANCZOS)
-canvas.paste(header,(0,0))
+# Remove the cover's emblem while retaining its satin background.
+pixels = np.asarray(cover).copy()
+blend = np.linspace(0,1,360)[None,:,None]
+fill = pixels[80:420,900:901] * (1-blend) + pixels[80:420,1259:1260] * blend
+patch = Image.fromarray(fill.astype('uint8'))
+feather = Image.new('L',patch.size)
+ImageDraw.Draw(feather).rectangle((12,12,348,328),fill=255)
+feather = feather.filter(ImageFilter.GaussianBlur(8))
+cover.paste(patch,(900,80),feather)
+# Keep the original lower plaque as part of the uncut frame, without its title.
+ImageDraw.Draw(cover).rounded_rectangle((330,2976,1830,3328),radius=52,fill=COLORS['paper'])
 center(105,'GGS Beauty',38,'bold','accent')
 center(150,'your style, your crown',24,'title','accent')
 box((354,198,726,248),'accent',25)
@@ -72,6 +81,13 @@ center(1597,DATA['package']['period'],24,'bold','accent')
 center(1720,'BOOKING NOW',37,'bold','accent')
 center(1783,DATA['instagram'],28,'bold')
 center(1833,DATA['phone'],31,'bold','accent')
+# Fit all promo content inside the complete arch; never crop the hair frame.
+inner = canvas.resize((1500,2667),Image.Resampling.LANCZOS)
+layer = Image.new('RGB',cover.size,COLORS['paper'])
+layer.paste(inner,(330,650))
+ImageDraw.Draw(mask).rounded_rectangle((330,2976,1830,3328),radius=52,fill=255)
+cover.paste(layer,(0,0),mask)
+canvas = cover
 output=ROOT/'public/ggs-story/ggs-story-19-promo.png'
 canvas.save(output,optimize=True)
 print(output,canvas.size,output.stat().st_size)
