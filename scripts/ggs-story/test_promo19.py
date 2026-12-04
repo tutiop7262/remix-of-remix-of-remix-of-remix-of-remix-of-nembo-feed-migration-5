@@ -27,7 +27,7 @@ class Promo19Tests(unittest.TestCase):
     def test_package_lulur_duration(self):
         self.assertEqual(DATA['package']['lulur_minutes'],30)
     def test_package_period_ends_december_2026(self):
-        self.assertEqual(DATA['package']['period'], '24 November – 31 Desember 2026')
+        self.assertEqual(DATA['package']['period'], '31 Desember 2026')
 
 if __name__ == '__main__':
     unittest.main()

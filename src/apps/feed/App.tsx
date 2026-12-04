@@ -167,8 +167,8 @@ import ggsStoryNailArtLengkung from '@/assets/ggs-story-15-nail-art-lengkung.png
 import ggsStoryMassageRambut from '@/assets/ggs-story-16-massage-kepang-bunga-2160.png.asset.json';
 const GGS_STORY_17_PNG = '/ggs-story/ggs-story-17-nail-art.png?v=4';
 const GGS_STORY_18_PNG = '/ggs-story/ggs-story-18-massage.png?v=2';
-const GGS_STORY_19_PNG = '/ggs-story/ggs-story-19-promo.png?v=5';
-const GGS_FEED_71_PNG = '/ggs-feed/ggs-feed-71-promo.png?v=2';
+const GGS_STORY_19_PNG = '/ggs-story/ggs-story-19-promo.png?v=6';
+const GGS_FEED_71_PNG = '/ggs-feed/ggs-feed-71-promo.png?v=3';
 import ggsStoryReelsCover from '@/assets/ggs-story-12-creambath-reels-cover.png.asset.json';
 import ggsStoryUltahArka from '@/assets/ggs-story-10-ultah-ade-arka-hd.mp4.asset.json';
 import ggsStoryPromosPng from '@/assets/ggs-story-09-daftar-promo.png.asset.json';
