@@ -1,5 +1,6 @@
 # Roadmap
 
+- [x] Perbaiki tanggal akhir promo GGS Story 19 dan Feed 71 menjadi 31 Desember 2026, termasuk gambar unduhan.
 - [x] GGS Feed slide 71: versi ukuran feed 3:4 dari promo GGS Story 19, bingkai rambut utuh dan unduhan sesuai.
 - [x] GGS Story slide 19: seluruh desain promo di dalam bingkai rambut utuh, tidak dipotong.
 - [x] GGS Story slide 19: hilangkan foto pudar di atas dan gunakan bingkai rambut kepang dari slide sebelumnya.
