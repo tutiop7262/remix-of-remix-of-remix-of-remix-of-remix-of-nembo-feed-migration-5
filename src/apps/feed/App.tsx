@@ -165,7 +165,7 @@ import ggsStoryFrameIdentitas from '@/assets/ggs-story-13-tanpa-ikon.png.asset.j
 import ggsStoryPromoMassage from '@/assets/ggs-story-14-massage-punggung.png.asset.json';
 import ggsStoryNailArtLengkung from '@/assets/ggs-story-15-nail-art-lengkung.png.asset.json';
 import ggsStoryMassageRambut from '@/assets/ggs-story-16-massage-kepang-bunga-2160.png.asset.json';
-import ggsStoryNailArtKepang from '@/assets/ggs-story-17-nail-art-kepang-bunga-2160.png.asset.json';
+const GGS_STORY_17_PNG = '/ggs-story/ggs-story-17-nail-art.png?v=1';
 import ggsStoryReelsCover from '@/assets/ggs-story-12-creambath-reels-cover.png.asset.json';
 import ggsStoryUltahArka from '@/assets/ggs-story-10-ultah-ade-arka-hd.mp4.asset.json';
 import ggsStoryPromosPng from '@/assets/ggs-story-09-daftar-promo.png.asset.json';
@@ -3103,7 +3103,11 @@ function ClientFeedArtwork({
     return <GgsStoryFrameSlide exportRef={exportRef} offer="massageHair" />;
   }
   if (isStory && slide === 17) {
-    return <GgsStoryFrameSlide exportRef={exportRef} offer="nailArtHair" />;
+    return (
+      <section ref={exportRef} aria-label="GGS Story Nail Art GGS Beauty (bingkai kepang)" style={{ aspectRatio: '9 / 16', width: '100%' }}>
+        <img src={GGS_STORY_17_PNG} alt="Nail Art GGS Beauty — tangan dengan nail art pink berpita dalam bingkai kepang" style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover' }} />
+      </section>
+    );
   }
 
   if (isStory && slide === 9) {
@@ -4460,7 +4464,7 @@ function App() {
             ) : isGgsStory && activeClientSlide === 17 ? (
               <PrebuiltPngDownload
                 key="ggs-story-17"
-                src={ggsStoryNailArtKepang.url}
+                src={GGS_STORY_17_PNG}
                 fileName="GGS-Story-17-Nail-Art.png"
                 label="Download PNG"
                 className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
