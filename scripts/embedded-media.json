@@ -431,6 +431,11 @@
       "sha256": "222848769c38fc82da87cbe0e3d857022de69d26908aec4596f4ce208aa46184"
     },
     {
+      "path": "public/ggs-story/ggs-story-19-promo.png",
+      "bytes": 777376,
+      "sha256": "48ec8c80a756b3461dfa226552b271955741fae7a3e01e075fa12610019ad9ec"
+    },
+    {
       "path": "public/ggs-story/ggs-story-19-reflexy.png",
       "bytes": 6713308,
       "sha256": "f6984f8be3464322e90b9183fc326eeeb014f9172b6715b26ef23e8a86b5db2c"

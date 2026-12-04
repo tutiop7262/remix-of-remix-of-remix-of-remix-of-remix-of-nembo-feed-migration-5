@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] GGS Story slide 19: daftar promo dari kedua foto, Massage 85.000 / 60 menit, Nail Art start 35.000, Creambath start 80.000; PNG 2160×3840 dan unduhan terverifikasi identik.
+
 - [x] GGS Story slide 16: foto pijat dengan kulit dicerahkan, tampilan seperti slide 15 (hanya judul, tanpa kontak)
 - [x] Coba bingkai tengah berbentuk helaian rambut di slide 16 (slide 15 tetap bingkai lengkung)
 - [x] Slide 16: bingkai rambut disatukan warnanya dan menyambung dengan latar

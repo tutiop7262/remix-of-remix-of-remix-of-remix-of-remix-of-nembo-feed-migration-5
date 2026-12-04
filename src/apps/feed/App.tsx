@@ -167,7 +167,7 @@ import ggsStoryNailArtLengkung from '@/assets/ggs-story-15-nail-art-lengkung.png
 import ggsStoryMassageRambut from '@/assets/ggs-story-16-massage-kepang-bunga-2160.png.asset.json';
 const GGS_STORY_17_PNG = '/ggs-story/ggs-story-17-nail-art.png?v=4';
 const GGS_STORY_18_PNG = '/ggs-story/ggs-story-18-massage.png?v=2';
-const GGS_STORY_19_PNG = '/ggs-story/ggs-story-19-reflexy.png?v=4';
+const GGS_STORY_19_PNG = '/ggs-story/ggs-story-19-promo.png?v=1';
 import ggsStoryReelsCover from '@/assets/ggs-story-12-creambath-reels-cover.png.asset.json';
 import ggsStoryUltahArka from '@/assets/ggs-story-10-ultah-ade-arka-hd.mp4.asset.json';
 import ggsStoryPromosPng from '@/assets/ggs-story-09-daftar-promo.png.asset.json';
@@ -3106,8 +3106,8 @@ function ClientFeedArtwork({
   }
   if (isStory && slide === 19) {
     return (
-      <section ref={exportRef} aria-label="GGS Story Reflexy GGS Beauty (bingkai kepang)" style={{ aspectRatio: '9 / 16', width: '100%' }}>
-        <img src={GGS_STORY_19_PNG} alt="Reflexy GGS Beauty — pijat refleksi kaki dalam bingkai kepang" style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover' }} />
+      <section ref={exportRef} aria-label="GGS Story Daftar Promo GGS Beauty" style={{ aspectRatio: '9 / 16', width: '100%' }}>
+        <img src={GGS_STORY_19_PNG} alt="Daftar Promo GGS Beauty: Massage Rp85.000 selama 60 menit, Nail Art start Rp35.000, Creambath start Rp80.000, promo kuku dan Paket Happy Rp250.000" style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover' }} />
       </section>
     );
   }
@@ -4481,7 +4481,7 @@ function App() {
               <PrebuiltPngDownload
                 key="ggs-story-19"
                 src={GGS_STORY_19_PNG}
-                fileName="GGS-Story-19-Reflexy.png"
+                fileName="GGS-Story-19-Daftar-Promo.png"
                 label="Download PNG"
                 className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               />
