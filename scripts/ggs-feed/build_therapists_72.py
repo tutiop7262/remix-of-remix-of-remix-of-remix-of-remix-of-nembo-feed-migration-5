@@ -36,37 +36,53 @@ def text(x,y,label,size=60,face='bold',color='accent',anchor='mt'):
     font = ImageFont.truetype(str(FONTS/(face+'.ttf')),size)
     draw.text((x,y),label,font=font,fill=PALETTE[color],anchor=anchor)
 
-def portrait(name,rect,crop=None):
+def card(name,label,number,x,y,angle,crop=None,scale=1):
     source = ImageOps.exif_transpose(Image.open(HERE/'therapist-inputs'/f'{name}.jpeg')).convert('RGB')
     if crop:
         source = source.crop(crop)
-    x,y,w,h = rect
+    w,h = 660,1030
+    panel = Image.new('RGBA',(w,h))
+    pd = ImageDraw.Draw(panel)
+    pd.rounded_rectangle((0,0,w-1,h-1),radius=18,fill=PALETTE['white'],outline=PALETTE['line'],width=4)
     # No generation, face replacement, skin smoothing or colour changes.
-    photo = ImageOps.fit(source,(w,h),method=Image.Resampling.LANCZOS,centering=(.5,.40))
+    photo = ImageOps.fit(source,(612,822),method=Image.Resampling.LANCZOS,centering=(.5,.40))
     photo = photo.filter(ImageFilter.UnsharpMask(radius=1.2,percent=75,threshold=4))
-    layer.paste(photo,(x,y))
+    pm = Image.new('L',photo.size)
+    ImageDraw.Draw(pm).rounded_rectangle((0,0,611,821),radius=170,fill=255)
+    panel.paste(photo,(24,24),pm)
+    pd.text((330,883),label,font=ImageFont.truetype(str(FONTS/'title.ttf'),72),fill=PALETTE['accent'],anchor='mt')
+    pd.line((210,980,450,980),fill=PALETTE['line'],width=3)
+    pd.ellipse((43,42,133,132),fill=PALETTE['paper'],outline=PALETTE['line'],width=3)
+    pd.text((88,66),number,font=ImageFont.truetype(str(FONTS/'bold.ttf'),32),fill=PALETTE['accent'],anchor='mt')
+    if scale != 1:
+        panel=panel.resize((round(w*scale),round(h*scale)),Image.Resampling.LANCZOS)
+    panel=panel.rotate(angle,Image.Resampling.BICUBIC,expand=True)
+    alpha=panel.getchannel('A')
+    shadow=Image.new('RGBA',panel.size,PALETTE['shadow'])
+    shadow.putalpha(alpha.point(lambda a: int(a*.35)))
+    shadow=shadow.filter(ImageFilter.GaussianBlur(18))
+    layer.paste(shadow,(x+12,y+26),shadow)
+    layer.paste(panel,(x,y),panel)
 
 text(1080,720,'GGS BEAUTY',46)
-text(1080,808,'Kenalan dengan',88,'title')
-text(1080,922,'Terapis Kami',140,'title')
-draw.line((855,1098,1305,1098),fill=PALETTE['line'],width=5)
-for name,label,x in [('siti','Teh Siti',390),('anggi','Teh Anggi',1110)]:
-    y,w,h = 1190,660,1060
-    draw.rounded_rectangle((x+10,y+16,x+w+10,y+h+16),radius=16,fill=PALETTE['shadow'])
-    draw.rounded_rectangle((x,y,x+w,y+h),radius=16,fill=PALETTE['white'],outline=PALETTE['line'],width=3)
-    portrait(name,(x+22,y+22,w-44,866))
-    text(x+w//2,y+928,label,66)
-    text(x+w//2,y+1011,'TERAPIS GGS BEAUTY',24,'body','ink')
-# A broad third card keeps Deni's face as readable as the two upper portraits.
-draw.rounded_rectangle((400,2320,1780,2930),radius=16,fill=PALETTE['shadow'])
-draw.rounded_rectangle((390,2304,1770,2914),radius=16,fill=PALETTE['white'],outline=PALETTE['line'],width=3)
-portrait('deni',(412,2326,510,566),(90,35,680,880))
-text(1350,2488,'A Deni',86)
-text(1350,2610,'TERAPIS',35,'body','ink')
-text(1350,2662,'GGS BEAUTY',35,'body','ink')
-text(1080,3050,'Kenal lebih dekat,',48,'title')
-text(1080,3123,'nyaman saat perawatan.',48,'title')
-text(1080,3221,'@ggsbeauty.hair.co',32,'bold','ink')
+text(1080,820,'Kenalan',135,'title')
+text(1080,978,'lebih dekat',80,'title')
+draw.line((855,1096,1305,1096),fill=PALETTE['line'],width=5)
+# A fanned portrait collection: equal photo scale, no horizontal empty card.
+card('siti','Teh Siti','01',335,1180,5)
+card('anggi','Teh Anggi','02',1085,1180,-5)
+card('deni','A Deni','03',842,2260,0,(90,35,680,1060),.72)
+# Key the lettering's white plate without modifying the botanical colours.
+art=Image.open(HERE/'therapist-inputs/terapis-botanical.png').convert('RGBA')
+ap=np.asarray(art).copy()
+alpha=np.clip((255-ap[:,:,:3].min(axis=2).astype(float))*5,0,255).astype('uint8')
+ap[:,:,3]=alpha
+art=Image.fromarray(ap)
+bounds=art.getbbox()
+if bounds:
+    art=art.crop(bounds)
+art.thumbnail((1350,306),Image.Resampling.LANCZOS)
+layer.paste(art,((2160-art.width)//2,3020),art)
 cover.paste(layer,(0,0),mask)
 feed = cover.crop((0,430,2160,3430)).resize((2160,2880),Image.Resampling.LANCZOS)
 output = ROOT/'public/ggs-feed/ggs-feed-72-terapis.png'

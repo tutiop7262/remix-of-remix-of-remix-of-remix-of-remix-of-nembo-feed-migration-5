@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Percantik Feed 72 dengan tiga kartu potret bersusun dan tulisan botanical “Terapis Kami” di plakat bawah; wajah tetap asli.
+
 - [x] GGS Feed 72: perkenalan Teh Siti, Teh Anggi dan A Deni memakai kartu foto asli di bingkai kepang; PNG tertanam dan unduhan sesuai.
 
 - [x] Perbaiki tanggal akhir promo GGS Story 19 dan Feed 71 menjadi 31 Desember 2026, termasuk gambar unduhan.
