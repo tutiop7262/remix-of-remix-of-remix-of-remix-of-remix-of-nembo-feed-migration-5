@@ -9,3 +9,5 @@ Preview and `PrebuiltPngDownload` share `/ggs-story/ggs-story-19-promo.png`. The
 The complete embedded hair-braid frame from covers 17 and 18 surrounds all promo content, without cropping. Their photo difference supplies the opening mask; the logo is removed with interpolated background pixels and the old title plaque is cleared. Regenerate after changing either source cover.
 
 Verified at 491×666: selected GGS Story, selected slide 19, decoded the 2160×3840 image, downloaded through the visible button, and compared the saved file byte-for-byte with the project PNG.
+
+The same build exports Feed 71 to `public/ggs-feed/ggs-feed-71-promo.png` at 2160×2880 (3:4), removing only outer satin space while retaining the entire braid and plaque. Both its preview and download use this embedded file. Verified through the GGS Feed tab and download at 491×666.

@@ -91,3 +91,9 @@ canvas = cover
 output=ROOT/'public/ggs-story/ggs-story-19-promo.png'
 canvas.save(output,optimize=True)
 print(output,canvas.size,output.stat().st_size)
+# Feed keeps the entire braid and plaque, trimming only outer satin bands.
+feed = canvas.crop((0,430,2160,3430)).resize((2160,2880),Image.Resampling.LANCZOS)
+feed_output = ROOT/'public/ggs-feed/ggs-feed-71-promo.png'
+feed_output.parent.mkdir(parents=True,exist_ok=True)
+feed.save(feed_output,optimize=True)
+print(feed_output,feed.size,feed_output.stat().st_size)
