@@ -17,7 +17,8 @@ Satu PNG tertanam menjadi pratinjau sekaligus unduhan:
 
 Jalankan `python3 scripts/ggs-story/compose19.py` dari root proyek. Skrip mengambil mask
 lengkung dari perbedaan slide 17 dan 18, memasang foto refleksi, menggambar ulang plakat pada
-x318/y2964, ukuran 1534x380, lalu memusatkan lettering berukuran 1001x334.
+x318/y2964, ukuran 1534x380, lalu memusatkan lettering berukuran 1001x334. Mask bagian bawah
+tidak diperlebar ke seluruh bounding box agar foto tidak menimpa kepang di sudut bingkai.
 
 Hasil sudah diperiksa secara visual: tulisan terbaca `Reflexy`, seluruhnya berada di dalam
 plakat, jari kaki terlihat, dan tidak ada tulisan Massage yang tertinggal.

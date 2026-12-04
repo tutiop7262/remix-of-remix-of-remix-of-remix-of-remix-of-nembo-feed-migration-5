@@ -13,6 +13,7 @@
 - [x] GGS Story slide 18: Massage dengan bingkai kepang seperti slide 17
 - [x] GGS Story slide 19: Reflexy dengan bingkai kepang seperti slide 18, foto asli dan PNG 2160x3840
 - [x] GGS Story slide 19: foto dinaikkan sedikit agar bagian kaki tidak terpotong
+- [x] GGS Story slide 19: batas bawah dirapikan agar foto tidak keluar bingkai
 - [x] Ganti tautan lama yang punya file asli dengan gambar tertanam dan simpan font halaman di proyek
 - [x] Catat seluruh file tertanam dan file lama yang belum tersedia agar pemulihan bisa diperiksa
 - [ ] Lengkapi file lama yang masih berupa pointer: menunggu ZIP gambar/video asli yang tidak tersedia di proyek maupun tautannya

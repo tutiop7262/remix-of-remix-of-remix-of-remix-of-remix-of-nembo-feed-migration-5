@@ -20,12 +20,9 @@ lab, _ = label(region)
 sizes = np.bincount(lab.ravel())
 sizes[0] = 0
 win = binary_fill_holes(lab == sizes.argmax())
-# A dark, nearly identical strip in the two source photos ends at y=3160;
-# the approved white-plate geometry continues to y=3184.
-has_opening = win[:3160].any(axis=0)
-win[3160:3184] = has_opening[None, :]
-ys, xs = np.where(win)
-x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+# Keep the conservative recovered mask: extending it to the full bounding box
+# makes the photo spill over the braid at the bottom corners.
+x0, x1, y0, y1 = 193, 1977, 631, 3184
 print('window', x0, x1, y0, y1)
 
 # Owner's original reflexology photo: colour unchanged, only resize and sharpen.
