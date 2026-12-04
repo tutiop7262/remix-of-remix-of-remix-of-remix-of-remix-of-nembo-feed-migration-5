@@ -165,7 +165,7 @@ import ggsStoryFrameIdentitas from '@/assets/ggs-story-13-tanpa-ikon.png.asset.j
 import ggsStoryPromoMassage from '@/assets/ggs-story-14-massage-punggung.png.asset.json';
 import ggsStoryNailArtLengkung from '@/assets/ggs-story-15-nail-art-lengkung.png.asset.json';
 import ggsStoryMassageRambut from '@/assets/ggs-story-16-massage-kepang-bunga-2160.png.asset.json';
-const GGS_STORY_17_PNG = '/ggs-story/ggs-story-17-nail-art.png?v=2';
+const GGS_STORY_17_PNG = '/ggs-story/ggs-story-17-nail-art.png?v=3';
 import ggsStoryReelsCover from '@/assets/ggs-story-12-creambath-reels-cover.png.asset.json';
 import ggsStoryUltahArka from '@/assets/ggs-story-10-ultah-ade-arka-hd.mp4.asset.json';
 import ggsStoryPromosPng from '@/assets/ggs-story-09-daftar-promo.png.asset.json';
