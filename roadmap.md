@@ -1,5 +1,6 @@
 # Roadmap
 
+- [x] GGS Feed 73: Promo Malam Minggu dalam bingkai kepang Feed 71; tiga paket dan harga sesuai pesanan, PNG tertanam dengan pratinjau/unduhan identik.
 - [x] GGS Story slide 20: foto FullSizeRender, desain bingkai kepang sebelumnya, tulisan botanical “Smoothing” di plakat bawah dengan ukuran sama; PNG tajam tertanam dan unduhan sesuai.
 
 - [x] Feed 72: baju Teh Siti dan Teh Anggi menjadi pink serta A Deni menjadi cream; wajah asli tidak berubah, pratinjau dan unduhan tetap sama.

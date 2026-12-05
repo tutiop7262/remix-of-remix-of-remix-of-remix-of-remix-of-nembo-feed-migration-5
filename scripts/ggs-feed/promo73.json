@@ -1,0 +1,31 @@
+{
+  "eyebrow": "PROMO MALAM MINGGU",
+  "title": "Malam Minggu,",
+  "tagline": "Waktunya Dimanja!",
+  "subtitle": "Rileks dari rambut sampai kaki. Pilih paket favoritmu.",
+  "offers": [
+    {
+      "name": "Creambath + Reflexy Kaki",
+      "detail": "Pijat reflexy kaki 30 menit",
+      "minutes": 30,
+      "original_price": 175000,
+      "price": 150000
+    },
+    {
+      "name": "Creambath + Pijat Kepala",
+      "detail": "Pijat kepala 30 menit",
+      "minutes": 30,
+      "original_price": null,
+      "price": 120000
+    },
+    {
+      "name": "Creambath + Pedicure",
+      "detail": "Rambut segar, kuku kaki rapi",
+      "minutes": null,
+      "original_price": 200000,
+      "price": 170000
+    }
+  ],
+  "instagram": "@ggsbeauty.hair.co",
+  "phone": "0823-4277-7723"
+}
