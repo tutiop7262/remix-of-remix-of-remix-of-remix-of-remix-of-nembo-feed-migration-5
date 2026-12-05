@@ -23,7 +23,8 @@ COLORS = {
 }
 
 
-PHOTOS = ["reflexy.jpg", "hair.jpg", "nails.jpg"]
+# AI-generated service illustrations (owner asked for AI art instead of reused photos).
+PHOTOS = ["reflexy-ai.jpg", "hair-ai.jpg", "pedicure-ai.jpg"]
 
 
 def font(size, face="body"):
@@ -81,26 +82,31 @@ def build(output=ROOT / "public/ggs-feed/ggs-feed-73-promo-malam-minggu.png"):
         # Offset blush layer and fine border give each package a card-like lift.
         rounded((378, y + 18, 1800, y + 368), "soft", 42)
         rounded((360, y, 1782, y + 350), "white", 42, COLORS["line"], 4)
-        photo = Image.open(HERE / "promo73-inputs" / PHOTOS[index]).convert("RGB").resize((290, 290))
+        photo = Image.open(HERE / "promo73-inputs" / PHOTOS[index]).convert("RGB").resize((290, 290), Image.Resampling.LANCZOS)
         round_mask = Image.new("L", (290, 290))
         ImageDraw.Draw(round_mask).rounded_rectangle((0, 0, 290, 290), radius=36, fill=255)
         content.paste(photo, (390, y + 30), round_mask)
-        text(720, y + 52, offer["name"].replace("Creambath + ", "+ "), 60, "bold")
-        text(720, y + 135, "Creambath" + (" · 30 menit" if offer["minutes"] else ""), 40, "body", "muted")
+        # "Creambath" is the headline of every package (owner asked for it larger).
+        text(720, y + 26, "Creambath", 84, "bold", "accent")
+        addon = offer["name"].replace("Creambath + ", "+ ")
+        text(720, y + 136, addon, 50, "bold")
+        if offer["minutes"]:
+            addon_width = draw.textlength(addon, font=font(50, "bold"))
+            text(720 + addon_width + 24, y + 147, f"· {offer['minutes']} menit", 38, "body", "muted")
         if offer["original_price"] is not None:
             old = money(offer["original_price"])
             old_font = font(36)
-            text(720, y + 228, old, 36, "body", "muted")
+            text(720, y + 242, old, 36, "body", "muted")
             old_width = draw.textlength(old, font=old_font)
-            draw.line((714, y + 253, 726 + old_width, y + 253), fill=COLORS["accent"], width=4)
-            rounded((1010, y + 210, 1205, y + 280), "soft", 32)
-            text(1107, y + 226, "HEMAT", 29, "bold", "accent", "ma")
+            draw.line((714, y + 267, 726 + old_width, y + 267), fill=COLORS["accent"], width=4)
+            rounded((1010, y + 228, 1205, y + 294), "soft", 32)
+            text(1107, y + 243, "HEMAT", 29, "bold", "accent", "ma")
             price_size = 68
         else:
-            rounded((720, y + 218, 1015, y + 282), "soft", 30)
-            text(867, y + 232, "HARGA PAKET", 28, "bold", "accent", "ma")
+            rounded((720, y + 230, 1015, y + 294), "soft", 30)
+            text(867, y + 244, "HARGA PAKET", 28, "bold", "accent", "ma")
             price_size = 68
-        text(1720, y + 222, money(offer["price"]), price_size, "bold", "accent", "ra")
+        text(1720, y + 228, money(offer["price"]), price_size, "bold", "accent", "ra")
 
     # Compact booking panel, leaving the complete lower braid and plaque visible.
     rounded((430, 2140, 1730, 2530), "accent", 48)
