@@ -61,4 +61,4 @@ use the editor.
 - Story 19's builder fits the promo inside a full cover-derived braid mask; why: preserve the uncut frame in preview and download.
 - The Story 19 promo builder also exports `public/ggs-feed/ggs-feed-71-promo.png` at 2160×2880, retaining the full braid and shared data; why: Feed 71 preview and download must match the Story promo.
 - Feed 72 uses build_therapists_72.py and embedded portraits for one preview/download PNG; why: faces stay original and remix-safe.
-- Feed 73: `scripts/ggs-feed/build_promo_73.py` + tested `promo73.json` + AI pictures in `promo73-inputs/` (owner rejected reused photos), "Creambath" as card headline; one PNG for preview/download; why: must match and survive remixing.
+- Feed 73: build_promo_73.py + promo73.json, AI pictures only, one preview/download PNG; why: owner rejected reused photos.
