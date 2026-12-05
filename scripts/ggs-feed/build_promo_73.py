@@ -23,6 +23,9 @@ COLORS = {
 }
 
 
+PHOTOS = ["reflexy.jpg", "hair.jpg", "nails.jpg"]
+
+
 def font(size, face="body"):
     return ImageFont.truetype(str(STORY / "promo-inputs" / f"{face}.ttf"), size)
 
@@ -72,39 +75,39 @@ def build(output=ROOT / "public/ggs-feed/ggs-feed-73-promo-malam-minggu.png"):
     center(365, DATA["eyebrow"], 42, "bold", "muted")
     center(445, DATA["title"], 126, "title", "accent")
     center(605, DATA["tagline"], 76, "bold", "ink")
-    center(710, DATA["subtitle"], 37, "body", "muted")
 
     for index, offer in enumerate(DATA["offers"]):
         y = 815 + index * 425
         # Offset blush layer and fine border give each package a card-like lift.
         rounded((378, y + 18, 1800, y + 368), "soft", 42)
         rounded((360, y, 1782, y + 350), "white", 42, COLORS["line"], 4)
-        draw.ellipse((408, y + 52, 516, y + 160), fill=COLORS["soft"])
-        text(462, y + 78, f"{index + 1:02}", 40, "bold", "accent", "ma")
-        text(560, y + 48, offer["name"], 57, "bold")
-        text(560, y + 132, offer["detail"], 40, "body", "muted")
+        photo = Image.open(HERE / "promo73-inputs" / PHOTOS[index]).convert("RGB").resize((290, 290))
+        round_mask = Image.new("L", (290, 290))
+        ImageDraw.Draw(round_mask).rounded_rectangle((0, 0, 290, 290), radius=36, fill=255)
+        content.paste(photo, (390, y + 30), round_mask)
+        text(720, y + 52, offer["name"].replace("Creambath + ", "+ "), 60, "bold")
+        text(720, y + 135, "Creambath" + (" · 30 menit" if offer["minutes"] else ""), 40, "body", "muted")
         if offer["original_price"] is not None:
             old = money(offer["original_price"])
             old_font = font(36)
-            text(560, y + 228, old, 36, "body", "muted")
+            text(720, y + 228, old, 36, "body", "muted")
             old_width = draw.textlength(old, font=old_font)
-            draw.line((554, y + 253, 566 + old_width, y + 253), fill=COLORS["accent"], width=4)
-            rounded((850, y + 210, 1045, y + 280), "soft", 32)
-            text(947, y + 226, "HEMAT", 29, "bold", "accent", "ma")
+            draw.line((714, y + 253, 726 + old_width, y + 253), fill=COLORS["accent"], width=4)
+            rounded((1010, y + 210, 1205, y + 280), "soft", 32)
+            text(1107, y + 226, "HEMAT", 29, "bold", "accent", "ma")
             price_size = 68
         else:
-            rounded((560, y + 218, 855, y + 282), "soft", 30)
-            text(707, y + 232, "HARGA PAKET", 28, "bold", "accent", "ma")
+            rounded((720, y + 218, 1015, y + 282), "soft", 30)
+            text(867, y + 232, "HARGA PAKET", 28, "bold", "accent", "ma")
             price_size = 68
         text(1720, y + 222, money(offer["price"]), price_size, "bold", "accent", "ra")
 
     # Compact booking panel, leaving the complete lower braid and plaque visible.
-    rounded((430, 2140, 1730, 2555), "accent", 48)
-    center(2200, "BOOKING SEKARANG", 54, "bold", "white")
-    center(2290, "Akhiri minggu dengan relaksasi yang kamu suka.", 36, "body", "white")
-    rounded((600, 2380, 1560, 2460), "white", 40)
-    center(2398, DATA["phone"], 45, "bold", "accent")
-    center(2492, DATA["instagram"], 39, "bold", "white")
+    rounded((430, 2140, 1730, 2530), "accent", 48)
+    center(2195, "BOOKING SEKARANG", 54, "bold", "white")
+    rounded((600, 2290, 1560, 2370), "white", 40)
+    center(2308, DATA["phone"], 45, "bold", "accent")
+    center(2410, DATA["instagram"], 39, "bold", "white")
 
     result = frame.copy()
     result.paste(content, (0, 0), mask)
