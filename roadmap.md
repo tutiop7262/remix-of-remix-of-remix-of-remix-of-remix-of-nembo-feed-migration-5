@@ -38,3 +38,4 @@
 - [x] GGS Story 19 & GGS Feed 71: pill tanggal hanya menampilkan 31 Desember 2026
 - [x] GGS Feed 74: We Are Open 09.00–21.00, model AI rambut layer + nail art, bingkai kepang
 - [x] GGS Feed 75: Home Service, terapis cowok + cewek naik motor GGS (AI), jadwal & booking di link bio Instagram
+- Story 25: video 15 detik di dalam bingkai kepang
