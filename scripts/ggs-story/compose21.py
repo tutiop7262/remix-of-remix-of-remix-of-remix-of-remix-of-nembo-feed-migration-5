@@ -22,6 +22,7 @@ POV_LINE_2 = ("butuh ", "dimanjain", " di GGS")  # middle part is highlighted
 PLUM = (92, 22, 58)
 MAGENTA = (214, 36, 110)
 BLUSH = (253, 240, 245)
+PLAQUE_LIFT = 150  # owner found the POV plaque too close to the bottom of the story
 
 
 def font(size, face="bold"):
@@ -56,9 +57,21 @@ def build():
     img = Image.fromarray((full * (1 - mask[..., None]) + layer * mask[..., None]).astype("uint8"))
 
     # Same plaque geometry and colours as Story 17-20.
-    pw, ph = int(bw * 0.86), 430  # taller than Story 17-20 so the caption has room below
+    pw, ph = int(bw * 0.86), 400
     px0 = (x0 + x1 - pw) // 2
-    py0 = min(y1 - 270, 3000)  # bottom edge stays where Story 17-20 have it
+    py0 = min(y1 - 220, 3000) - PLAQUE_LIFT
+    # The base still carries Story 18's plaque lower down: cover the part that would
+    # peek out below the lifted plaque with a mirror of the plain background under it.
+    arr = np.asarray(img).astype(float)
+    clean_row = min(y1 - 220, 3000) + 380 + 24 + 50  # plain background below the old plaque
+    top = py0 + ph - 40
+    fill = arr.copy()
+    fill[top:clean_row] = gaussian_filter(arr[clean_row:clean_row + 12].mean(axis=0), (40, 0))[None]
+    cover = np.zeros((H, W))
+    cover[top:clean_row - 20, px0 - 10:px0 + pw + 10] = 1
+    cover = np.clip(gaussian_filter(cover, 14) * 1.6 - 0.2, 0, 1)[..., None]
+    arr = (arr * (1 - cover) + fill * cover).astype("uint8")
+    img = Image.fromarray(arr)
     draw = ImageDraw.Draw(img)
     draw.rounded_rectangle((px0, py0 + 24, px0 + pw, py0 + ph + 24), radius=68, fill=(196, 30, 96))
     draw.rounded_rectangle((px0, py0 + 14, px0 + pw, py0 + ph + 14), radius=68, fill=(244, 150, 190))
@@ -80,13 +93,13 @@ def build():
     draw = ImageDraw.Draw(img)
     cx = px0 + pw // 2
     f1 = font(96)
-    draw.text((cx, py0 + 138), POV_LINE_1, font=f1, fill=PLUM, anchor="mm")
+    draw.text((cx, py0 + 130), POV_LINE_1, font=f1, fill=PLUM, anchor="mm")
     f2 = font(88)
     pad = 26
     widths = [draw.textlength(part, font=f2) for part in POV_LINE_2]
     total = sum(widths) + 2 * pad
     x = cx - total / 2
-    y = py0 + 270
+    y = py0 + 256
     draw.text((x, y), POV_LINE_2[0], font=f2, fill=PLUM, anchor="lm")
     x += widths[0]
     draw.rounded_rectangle((x, y - 62, x + widths[1] + 2 * pad, y + 62), radius=28, fill=MAGENTA)
