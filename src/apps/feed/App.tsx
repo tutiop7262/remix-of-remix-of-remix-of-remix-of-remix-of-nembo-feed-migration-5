@@ -170,6 +170,7 @@ const GGS_STORY_18_PNG = '/ggs-story/ggs-story-18-massage.png?v=2';
 const GGS_STORY_19_PNG = '/ggs-story/ggs-story-19-promo.png?v=6';
 const GGS_STORY_20_PNG = '/ggs-story/ggs-story-20-smoothing.png?v=1';
 const GGS_STORY_21_PNG = '/ggs-story/ggs-story-21-pov.png?v=3';
+const GGS_STORY_22_PNG = '/ggs-story/ggs-story-22-pov-creambath.png?v=1';
 const GGS_FEED_71_PNG = '/ggs-feed/ggs-feed-71-promo.png?v=3';
 const GGS_FEED_72_PNG = '/ggs-feed/ggs-feed-72-terapis.png?v=3';
 const GGS_FEED_73_PNG = '/ggs-feed/ggs-feed-73-promo-malam-minggu.png?v=4';
@@ -3130,6 +3131,13 @@ function ClientFeedArtwork({
   if (isStory && slide === 16) {
     return <GgsStoryFrameSlide exportRef={exportRef} offer="massageHair" />;
   }
+  if (isStory && slide === 22) {
+    return (
+      <section ref={exportRef} aria-label="GGS Story POV creambath sambil reflexy (bingkai kepang)" style={{ aspectRatio: '9 / 16', width: '100%' }}>
+        <img src={GGS_STORY_22_PNG} alt="POV: Creambath sambil reflexy, dimanjain dobel di GGS — dalam bingkai kepang" style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover' }} />
+      </section>
+    );
+  }
   if (isStory && slide === 21) {
     return (
       <section ref={exportRef} aria-label="GGS Story POV capek butuh dimanjain (bingkai kepang)" style={{ aspectRatio: '9 / 16', width: '100%' }}>
@@ -3739,7 +3747,7 @@ function App() {
       ? []
       : isGgsFeed
       ? isGgsStory
-        ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+        ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
         : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73]
       : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, ...DIVISION_SLIDES, NEMPO_PAHLAWAN_SLIDE, NEMPO_CS_SLIDE, NEMPO_BAJIDORAN_SLIDE, NEMPO_BAJIDORAN_REEL_SLIDE, NEMPO_BAJIDORAN_SAWER_SLIDE, 49, NEMPO_SADULI_DJ_SLIDE, NEMPO_AJAK_REQUEST_SLIDE, NEMPO_HARI_INI_SLIDE, NEMPO_TERIMA_KASIH_SLIDE, NEMPO_MALAM_MINGGU_SLIDE, NEMPO_KOLABORASI_SLIDE, NEMPO_KOLABORASI_CARA_SLIDE, NEMPO_CAR_FREE_DAY_SLIDE, NEMPO_CFD_INFO_SLIDE, ...NEMPO_MOMEN_DIGITAL_SLIDES, NEMPO_BAJIDORAN_FEST_SLIDE, NEMPO_HARI_GURU_SLIDE, ...CALENDAR_SLIDES, NEMPO_TAHUN_BARU_SLIDE];
   const selectedSlide =
@@ -4538,6 +4546,14 @@ function App() {
                 key="ggs-feed-71"
                 src={GGS_FEED_71_PNG}
                 fileName="GGS-Feed-71-Daftar-Promo.png"
+                label="Download PNG"
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              />
+            ) : isGgsStory && activeClientSlide === 22 ? (
+              <PrebuiltPngDownload
+                key="ggs-story-22"
+                src={GGS_STORY_22_PNG}
+                fileName="GGS-Story-22-POV-Creambath-Reflexy.png"
                 label="Download PNG"
                 className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               />

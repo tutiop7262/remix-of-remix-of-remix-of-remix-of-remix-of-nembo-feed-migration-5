@@ -1,0 +1,1 @@
+- GGS Story POV covers (21, 22) each have their own `scripts/ggs-story/composeNN.py` + embedded reel-frame photo and one preview/download PNG; never run `normalize_titles.py` on them; why: they carry a typed POV caption, not botanical lettering.
