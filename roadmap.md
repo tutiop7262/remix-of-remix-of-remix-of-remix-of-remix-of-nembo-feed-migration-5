@@ -34,3 +34,4 @@
 - [x] Catat seluruh file tertanam dan file lama yang belum tersedia agar pemulihan bisa diperiksa
 - [ ] Lengkapi file lama yang masih berupa pointer: menunggu ZIP gambar/video asli yang tidak tersedia di proyek maupun tautannya
 - [x] GGS Story 19 & GGS Feed 71: pill tanggal hanya menampilkan 31 Desember 2026
+- [x] GGS Feed 74: We Are Open 09.00–21.00, model AI rambut layer + nail art, bingkai kepang

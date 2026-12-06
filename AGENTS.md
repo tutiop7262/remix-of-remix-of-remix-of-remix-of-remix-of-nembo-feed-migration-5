@@ -60,5 +60,3 @@ use the editor.
 - GGS Story 19's promo is built by `scripts/ggs-story/build_promo19.py` from tested `promo19.json` and embedded composition inputs; both preview and download use `public/ggs-story/ggs-story-19-promo.png`; why: the price list remains reproducible and survives remixing.
 - Story 19's builder fits the promo inside a full cover-derived braid mask; why: preserve the uncut frame in preview and download.
 - The Story 19 promo builder also exports `public/ggs-feed/ggs-feed-71-promo.png` at 2160×2880, retaining the full braid and shared data; why: Feed 71 preview and download must match the Story promo.
-- Feed 72 uses build_therapists_72.py and embedded portraits for one preview/download PNG; why: faces stay original and remix-safe.
-- Feed 73: build_promo_73.py + promo73.json, AI pictures only, one preview/download PNG; why: owner rejected reused photos.
