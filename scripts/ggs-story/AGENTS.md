@@ -1,2 +1,2 @@
 - GGS Story POV covers (21, 22) each have their own `scripts/ggs-story/composeNN.py` + embedded reel-frame photo and one preview/download PNG; never run `normalize_titles.py` on them; why: they carry a typed POV caption, not botanical lettering.
-- GGS Story 23 (`compose23.py`) puts Story 17's botanical lettering via `prepare_title` on the lifted Story 22 plaque; never run `normalize_titles.py` on it; why: its plaque sits higher than Story 17–20's.
+- GGS Story 23 and 24 (`compose23.py`, `compose24.py`) put Story 17's botanical lettering via `prepare_title` on the lifted Story 22 plaque; never run `normalize_titles.py` on them; why: their plaque sits higher than Story 17–20's.
