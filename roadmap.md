@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] GGS Story 25: video Nail Art dibuat ulang AI 8 detik 1080×1920, pratinjau dan MP4 sama; versi sebelumnya disimpan.
+
 - [x] GGS Feed 73: Promo Malam Minggu dalam bingkai kepang Feed 71; tiga paket dan harga sesuai pesanan, PNG tertanam dengan pratinjau/unduhan identik.
 - [x] GGS Story slide 20: foto FullSizeRender, desain bingkai kepang sebelumnya, tulisan botanical “Smoothing” di plakat bawah dengan ukuran sama; PNG tajam tertanam dan unduhan sesuai.
 

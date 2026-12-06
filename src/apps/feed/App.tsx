@@ -173,7 +173,7 @@ const GGS_STORY_21_PNG = '/ggs-story/ggs-story-21-pov.png?v=3';
 const GGS_STORY_22_PNG = '/ggs-story/ggs-story-22-pov-creambath.png?v=1';
 const GGS_STORY_23_PNG = '/ggs-story/ggs-story-23-nail-art.png?v=1';
 const GGS_STORY_24_PNG = '/ggs-story/ggs-story-24-nail-art.png?v=1';
-const GGS_STORY_25_MP4 = '/ggs-story/ggs-story-25-nail-art.mp4?v=1';
+const GGS_STORY_25_MP4 = '/ggs-story/ggs-story-25-nail-art.mp4?v=2';
 const GGS_FEED_71_PNG = '/ggs-feed/ggs-feed-71-promo.png?v=3';
 const GGS_FEED_72_PNG = '/ggs-feed/ggs-feed-72-terapis.png?v=3';
 const GGS_FEED_73_PNG = '/ggs-feed/ggs-feed-73-promo-malam-minggu.png?v=4';
@@ -3153,7 +3153,7 @@ function ClientFeedArtwork({
   if (isStory && slide === 25) {
     return (
       <section ref={exportRef} aria-label="GGS Story video Nail Art" style={{ aspectRatio: '9 / 16', width: '100%' }}>
-        <video aria-label="Video proses Nail Art" src={GGS_STORY_25_MP4} poster="/ggs-story/ggs-story-25-poster.jpg" controls playsInline preload="none" style={{ display: 'block', width: '100%', height: '100%', objectFit: 'contain' }} />
+        <video aria-label="Video proses Nail Art" src={GGS_STORY_25_MP4} poster="/ggs-story/ggs-story-25-poster.jpg?v=2" controls playsInline preload="none" style={{ display: 'block', width: '100%', height: '100%', objectFit: 'contain' }} />
       </section>
     );
   }
