@@ -7,44 +7,90 @@ from PIL import Image, ImageDraw, ImageFilter
 from build_promo_73 import COLORS, HEIGHT, ROOT, WIDTH, font, make_frame
 
 HERE = Path(__file__).resolve().parent
+INPUTS = HERE / "open74-inputs"
 DATA = json.loads((HERE / "open74.json").read_text())
-PHOTO_BOTTOM = 1800  # the info panel starts here, over the photo's lower edge
+CX = WIDTH // 2 - 20
+CARD_TOP = 1800
+
+
+def trimmed(name):
+    image = Image.open(INPUTS / name).convert("RGBA")
+    return image.crop(image.getchannel("A").point(lambda v: 255 if v > 12 else 0).getbbox())
+
+
+def backdrop():
+    """Plain pink studio backdrop: the owner asked for no photo background."""
+    top, bottom = (255, 214, 230), (255, 240, 246)
+    base = Image.new("RGB", (WIDTH, HEIGHT))
+    px = ImageDraw.Draw(base)
+    for y in range(HEIGHT):
+        t = min(1, y / CARD_TOP)
+        px.line((0, y, WIDTH, y), fill=tuple(round(a + (b - a) * t) for a, b in zip(top, bottom)))
+    glow = Image.new("L", (WIDTH, HEIGHT))
+    g = ImageDraw.Draw(glow)
+    g.ellipse((CX - 760, 330, CX + 760, 1850), fill=235)
+    glow = glow.filter(ImageFilter.GaussianBlur(70))
+    base.paste(Image.new("RGB", (WIDTH, HEIGHT), "#fff7fa"), (0, 0), glow)
+    ring = ImageDraw.Draw(base)
+    ring.ellipse((CX - 800, 290, CX + 800, 1890), outline="#f7a9c8", width=6)
+    ring.ellipse((CX - 850, 240, CX + 850, 1940), outline="#fbd0e0", width=3)
+    return base
+
+
+def sparkle(draw, x, y, r, color):
+    draw.polygon([(x, y - r), (x + r * 0.22, y - r * 0.22), (x + r, y), (x + r * 0.22, y + r * 0.22),
+                  (x, y + r), (x - r * 0.22, y + r * 0.22), (x - r, y), (x - r * 0.22, y - r * 0.22)], fill=color)
 
 
 def build(output=ROOT / "public/ggs-feed/ggs-feed-74-we-are-open.png"):
     frame, mask = make_frame()
-    content = Image.new("RGB", (WIDTH, HEIGHT), COLORS["paper"])
-    # AI portrait (owner asked for an AI model: Indonesian face, layered hair, nail art shown).
-    photo = Image.open(HERE / "open74-inputs/model-ai.png").convert("RGB")
-    size = 1860
-    photo = photo.resize((size, size), Image.Resampling.LANCZOS).filter(
-        ImageFilter.UnsharpMask(radius=3, percent=60, threshold=2)
-    )
-    content.paste(photo, ((WIDTH - size) // 2 - 20, 130))
+    content = backdrop().convert("RGBA")
     draw = ImageDraw.Draw(content)
+    for x, y, r in [(330, 620, 46), (410, 760, 22), (1790, 520, 40), (1730, 690, 20), (300, 1480, 26), (1820, 1420, 30)]:
+        sparkle(draw, x, y, r, COLORS["white"] if r > 28 else COLORS["pink"])
 
-    def center(y, value, size, face="body", color="ink"):
-        draw.text((WIDTH // 2 - 20, y), value, font=font(size, face), fill=COLORS[color], anchor="ma")
+    # AI model cut out of her background (Indonesian face, layered hair, nail art shown).
+    model = trimmed("model-cutout.png")
+    width = 1700
+    model = model.resize((width, round(model.height * width / model.width)), Image.Resampling.LANCZOS)
+    shadow = Image.new("RGBA", content.size)
+    shadow.paste(Image.new("RGBA", model.size, (150, 30, 80, 90)), (CX - width // 2 + 18, 252), model)
+    content.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(28)))
+    content.alpha_composite(model, (CX - width // 2, 228))
 
-    cx = WIDTH // 2 - 20
-    # Solid panel with a soft arched top edge instead of a fade.
-    draw.rounded_rectangle((100, PHOTO_BOTTOM, 2060, HEIGHT), radius=120, fill=COLORS["paper"])
-    draw.rounded_rectangle((cx - 250, PHOTO_BOTTOM - 48, cx + 250, PHOTO_BOTTOM + 48), radius=48, fill=COLORS["accent"])
-    center(PHOTO_BOTTOM - 27, "GGS Beauty", 46, "bold", "white")
+    # Info card with soft shadow, rising over the model's waist.
+    card = Image.new("RGBA", content.size)
+    ImageDraw.Draw(card).rounded_rectangle((150, CARD_TOP + 14, 1970, HEIGHT), radius=150, fill=(150, 30, 80, 110))
+    content.alpha_composite(card.filter(ImageFilter.GaussianBlur(30)))
+    draw = ImageDraw.Draw(content)
+    draw.rounded_rectangle((150, CARD_TOP, 1970, HEIGHT), radius=150, fill=COLORS["paper"])
 
-    center(1890, DATA["title"], 150, "title", "accent")
-    center(2100, DATA["days"], 44, "bold", "muted")
-    center(2165, f"{DATA['open']} – {DATA['close']}", 132, "bold", "ink")
-    center(2335, DATA["services"], 44, "bold", "accent")
+    title = trimmed("title-botanical.png")
+    tw = 1500
+    title = title.resize((tw, round(title.height * tw / title.width)), Image.Resampling.LANCZOS)
+    content.alpha_composite(title, (CX - tw // 2, CARD_TOP - 70))
+    y = CARD_TOP - 70 + title.height + 40
 
-    draw.rounded_rectangle((cx - 620, 2470, cx + 620, 2655), radius=48, fill=COLORS["accent"])
-    draw.rounded_rectangle((cx - 560, 2490, cx + 20, 2570), radius=40, fill=COLORS["white"])
-    draw.text((cx - 270, 2507), DATA["phone"], font=font(42, "bold"), fill=COLORS["accent"], anchor="ma")
-    draw.text((cx + 310, 2507), "BOOKING NOW", font=font(42, "bold"), fill=COLORS["white"], anchor="ma")
-    center(2583, DATA["instagram"], 38, "bold", "white")
+    label = font(46, "bold")
+    lw = draw.textlength(DATA["days"], font=label)
+    draw.rounded_rectangle((CX - lw / 2 - 60, y, CX + lw / 2 + 60, y + 88), radius=44, fill=COLORS["soft"])
+    draw.text((CX, y + 18), DATA["days"], font=label, fill=COLORS["accent"], anchor="ma")
+    for side in (-1, 1):
+        x0 = CX + side * (lw / 2 + 90)
+        draw.line((x0, y + 44, x0 + side * 330, y + 44), fill=COLORS["line"], width=5)
+    y += 112
+    draw.text((CX, y), f"{DATA['open']} – {DATA['close']}", font=font(170, "bold"), fill=COLORS["ink"], anchor="ma")
+    y += 235
+
+    draw.rounded_rectangle((CX - 640, y, CX + 640, y + 190), radius=95, fill=COLORS["accent"])
+    draw.rounded_rectangle((CX - 600, y + 28, CX - 10, y + 108), radius=40, fill=COLORS["white"])
+    draw.text((CX - 305, y + 44), DATA["phone"], font=font(44, "bold"), fill=COLORS["accent"], anchor="ma")
+    draw.text((CX + 310, y + 44), "BOOKING NOW", font=font(44, "bold"), fill=COLORS["white"], anchor="ma")
+    draw.text((CX, y + 124), DATA["instagram"], font=font(38, "bold"), fill=COLORS["white"], anchor="ma")
+    print("bar bottom", y + 190)
 
     result = frame.copy()
-    result.paste(content, (0, 0), mask)
+    result.paste(content.convert("RGB"), (0, 0), mask)
     output.parent.mkdir(parents=True, exist_ok=True)
     result.save(output, optimize=True)
     print(output, result.size, output.stat().st_size)
