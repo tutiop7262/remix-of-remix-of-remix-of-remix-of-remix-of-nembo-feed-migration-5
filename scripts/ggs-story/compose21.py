@@ -56,9 +56,9 @@ def build():
     img = Image.fromarray((full * (1 - mask[..., None]) + layer * mask[..., None]).astype("uint8"))
 
     # Same plaque geometry and colours as Story 17-20.
-    pw, ph = int(bw * 0.86), 380
+    pw, ph = int(bw * 0.86), 430  # taller than Story 17-20 so the caption has room below
     px0 = (x0 + x1 - pw) // 2
-    py0 = min(y1 - 220, 3000)
+    py0 = min(y1 - 270, 3000)  # bottom edge stays where Story 17-20 have it
     draw = ImageDraw.Draw(img)
     draw.rounded_rectangle((px0, py0 + 24, px0 + pw, py0 + ph + 24), radius=68, fill=(196, 30, 96))
     draw.rounded_rectangle((px0, py0 + 14, px0 + pw, py0 + ph + 14), radius=68, fill=(244, 150, 190))
@@ -80,13 +80,13 @@ def build():
     draw = ImageDraw.Draw(img)
     cx = px0 + pw // 2
     f1 = font(96)
-    draw.text((cx, py0 + 128), POV_LINE_1, font=f1, fill=PLUM, anchor="mm")
+    draw.text((cx, py0 + 138), POV_LINE_1, font=f1, fill=PLUM, anchor="mm")
     f2 = font(88)
     pad = 26
     widths = [draw.textlength(part, font=f2) for part in POV_LINE_2]
     total = sum(widths) + 2 * pad
     x = cx - total / 2
-    y = py0 + 258
+    y = py0 + 270
     draw.text((x, y), POV_LINE_2[0], font=f2, fill=PLUM, anchor="lm")
     x += widths[0]
     draw.rounded_rectangle((x, y - 62, x + widths[1] + 2 * pad, y + 62), radius=28, fill=MAGENTA)

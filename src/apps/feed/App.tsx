@@ -169,7 +169,7 @@ const GGS_STORY_17_PNG = '/ggs-story/ggs-story-17-nail-art.png?v=4';
 const GGS_STORY_18_PNG = '/ggs-story/ggs-story-18-massage.png?v=2';
 const GGS_STORY_19_PNG = '/ggs-story/ggs-story-19-promo.png?v=6';
 const GGS_STORY_20_PNG = '/ggs-story/ggs-story-20-smoothing.png?v=1';
-const GGS_STORY_21_PNG = '/ggs-story/ggs-story-21-pov.png?v=1';
+const GGS_STORY_21_PNG = '/ggs-story/ggs-story-21-pov.png?v=2';
 const GGS_FEED_71_PNG = '/ggs-feed/ggs-feed-71-promo.png?v=3';
 const GGS_FEED_72_PNG = '/ggs-feed/ggs-feed-72-terapis.png?v=3';
 const GGS_FEED_73_PNG = '/ggs-feed/ggs-feed-73-promo-malam-minggu.png?v=4';
