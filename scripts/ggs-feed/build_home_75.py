@@ -4,7 +4,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter
 
-from build_open_74 import CX, backdrop, sparkle
+from build_open_74 import CX, backdrop
 from build_promo_73 import COLORS, HEIGHT, ROOT, WIDTH, font, make_frame
 
 HERE = Path(__file__).resolve().parent
@@ -22,15 +22,13 @@ def build(output=ROOT / "public/ggs-feed/ggs-feed-75-home-service.png"):
     frame, mask = make_frame()
     content = backdrop().convert("RGBA")
     draw = ImageDraw.Draw(content)
-    for x, y, r in [(340, 640, 44), (420, 780, 22), (1780, 560, 38), (1700, 420, 20), (1010, 330, 30)]:
-        sparkle(draw, x, y, r, COLORS["white"] if r > 28 else COLORS["pink"])
     # Speed lines behind the scooter.
     for y, x0, x1 in [(1120, 250, 520), (1230, 220, 440), (1340, 270, 560)]:
         draw.rounded_rectangle((x0, y, x1, y + 14), radius=7, fill="#f7a9c8")
 
     # AI picture: male and female therapist on the GGS scooter, cut out (no photo background).
     motor = trimmed("motor-ai.png")
-    width = 1640
+    width = 1380
     motor = motor.resize((width, round(motor.height * width / motor.width)), Image.Resampling.LANCZOS)
     top = CARD_TOP + 40 - motor.height
     ground = Image.new("RGBA", content.size)

@@ -177,7 +177,7 @@ const GGS_FEED_71_PNG = '/ggs-feed/ggs-feed-71-promo.png?v=3';
 const GGS_FEED_72_PNG = '/ggs-feed/ggs-feed-72-terapis.png?v=3';
 const GGS_FEED_73_PNG = '/ggs-feed/ggs-feed-73-promo-malam-minggu.png?v=4';
 const GGS_FEED_74_PNG = '/ggs-feed/ggs-feed-74-we-are-open.png?v=2';
-const GGS_FEED_75_PNG = '/ggs-feed/ggs-feed-75-home-service.png?v=1';
+const GGS_FEED_75_PNG = '/ggs-feed/ggs-feed-75-home-service.png?v=2';
 import ggsStoryReelsCover from '@/assets/ggs-story-12-creambath-reels-cover.png.asset.json';
 import ggsStoryUltahArka from '@/assets/ggs-story-10-ultah-ade-arka-hd.mp4.asset.json';
 import ggsStoryPromosPng from '@/assets/ggs-story-09-daftar-promo.png.asset.json';

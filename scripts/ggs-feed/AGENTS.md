@@ -1,3 +1,4 @@
 - Feed 72 uses build_therapists_72.py and embedded portraits for one preview/download PNG; why: faces stay original and remix-safe.
 - Feed 73: build_promo_73.py + promo73.json, AI pictures only, one preview/download PNG; why: owner rejected reused photos.
 - Feed 74: build_open_74.py + open74.json (reuses build_promo_73 frame helpers); AI model cut out on a plain pink backdrop (owner rejected a photo background) plus botanical title art, one preview/download PNG; why: hours stay tested and preview matches download.
+- Feed 75 uses build_home_75.py and home75.json for a single embedded preview/download PNG; keep the scooter cutout within the braid opening and omit star decorations because the owner wants clear headroom.
